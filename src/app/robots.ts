@@ -13,15 +13,17 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/api/', '/_next/'],
       },
-      // Generative Engine Optimization (GEO): Explicitly grant access to AI Search Engines & LLM Crawlers
+      // Generative Engine Optimization (GEO): Explicitly grant access to AI Search & LLM Crawlers
       {
         userAgent: [
           'GPTBot',
           'ChatGPT-User',
           'OAI-SearchBot',
           'PerplexityBot',
+          'Perplexity-User',
           'ClaudeBot',
-          'anthropic-ai',
+          'Claude-SearchBot',
+          'Claude-User',
           'Google-Extended',
           'Applebot-Extended',
           'cohere-ai',
@@ -33,9 +35,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: [
-      `${baseUrl}/sitemap.xml`,
-      'https://25phongsusu.github.io/rockylens/sitemap.xml',
-    ],
+    sitemap: [`${baseUrl}/sitemap.xml`],
   };
 }

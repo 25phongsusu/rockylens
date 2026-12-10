@@ -1,7 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   Factory,
   TrendingUp,
@@ -9,18 +8,15 @@ import {
   Headphones,
   Download,
   Phone,
-  Mail,
   ShieldCheck,
-  CheckCircle2,
-  ArrowRight,
   ArrowUpRight,
-  HelpCircle,
-  Award,
 } from 'lucide-react';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import SectionHeading from '@/components/shared/SectionHeading';
 import ContactCTA from '@/components/shared/ContactCTA';
+import FaqAccordion from '@/components/shared/FaqAccordion';
 import { constructMetadata } from '@/lib/seo/metadata';
+import { FAQItem } from '@/lib/seo/structured-data';
 import { siteConfig } from '@/config/site';
 import { CATEGORIES } from '@/features/products/product-types';
 import { assetUrl } from '@/lib/utils';
@@ -37,22 +33,22 @@ export const metadata: Metadata = constructMetadata({
   ],
 });
 
-const partnerFaqs = [
+const partnerFaqs: FAQItem[] = [
   {
     question: 'Thời gian gia công các toa kính Lab RX phức tạp là bao lâu?',
-    answer: 'Với hệ thống máy mài phay kỹ thuật số Schneider đặt tại tổng kho TP.HCM và Hà Nội, thời gian hoàn thiện các toa kính đặt đặc biệt (độ cận cao, loạn cao, đa tròng cá nhân hóa) chỉ từ 24 đến 48 giờ làm việc trước khi giao cho đối tác.',
+    answer: 'Với hệ thống máy phay kỹ thuật số Freeform hiện đại đặt tại tổng kho TP.HCM và Hà Nội, thời gian hoàn thiện các toa kính đặt đánh (độ cận cao, loạn cao, đa tròng cá nhân hóa) từ 24 đến 48 giờ làm việc trước khi giao cho đối tác.',
   },
   {
     question: 'Rocky Lens có hỗ trợ thiết bị demo và vật phẩm POSM tại điểm bán không?',
-    answer: 'Có. Tất cả đại lý chính thức đều được trang bị trọn bộ vật phẩm quảng bá bao gồm: Khay trưng bày tròng mẫu, đèn thử nghiệm ánh sáng xanh UV420, máy kiểm tra tròng đổi màu nhanh, bảng tra độ dày chiết suất và tài liệu catalogue in màu chuyên nghiệp.',
+    answer: 'Có. Tất cả đại lý chính thức đều được trang bị trọn bộ vật phẩm trưng bày gồm: khay tròng mẫu, đèn thử ánh sáng xanh UV420, đèn kiểm tra tròng đổi màu nhanh, bảng tra độ dày chiết suất và catalogue in màu.',
   },
   {
     question: 'Chính sách bảo hành lớp phủ cho khách hàng của đại lý thế nào?',
-    answer: 'Tất cả các dòng tròng kính phủ váng Nano SHMC của Rocky Lens đều được áp dụng chính sách bảo hành bong tróc váng 12 tháng chính hãng Canada Opticians, tạo sự yên tâm tuyệt đối cho cửa hàng khi tư vấn cho người tiêu dùng.',
+    answer: 'Các dòng tròng kính phủ váng Nano SHMC của Rocky Lens được áp dụng chính sách bảo hành bong tróc váng phủ 24 tháng chính hãng Canada Opticians, giúp cửa hàng yên tâm khi tư vấn cho người đeo kính.',
   },
   {
     question: 'Cửa hàng mới mở có được hướng dẫn kỹ thuật mài lắp tròng không?',
-    answer: 'Đội ngũ chuyên viên kỹ thuật của Rocky Lens luôn sẵn sàng tập huấn trực tiếp hoặc từ xa về kỹ thuật mài lắp gọng khoan ốc (vật liệu MR-8), cách lấy tâm đồng tử PD chuẩn xác và quy trình tư vấn kính đa tròng cho người mới đeo.',
+    answer: 'Đội ngũ chuyên viên kỹ thuật của Rocky Lens hỗ trợ tập huấn trực tiếp hoặc từ xa về kỹ thuật mài lắp gọng khoan ốc (vật liệu MR-8), cách lấy tâm đồng tử PD và quy trình tư vấn kính đa tròng cho người mới đeo.',
   },
 ];
 
@@ -77,18 +73,16 @@ export default function PartnerPage() {
             </h1>
 
             <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
-              Thiết lập chuỗi cung ứng quang học tin cậy, chuẩn xác quang học từng micromet cùng dịch vụ Lab RX kỹ thuật số tốc độ cao, giúp đối tác gia tăng doanh thu và uy tín thương hiệu.
+              Nguồn hàng tròng kính quang học ổn định, chứng từ đầy đủ và dịch vụ Lab RX kỹ thuật số hoàn thiện trong 24–48 giờ, giúp cửa hàng mở rộng danh mục sản phẩm và tối ưu biên lợi nhuận.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-4">
-              <a
-                href={siteConfig.zalo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button-primary px-6 py-3.5 rounded-xl font-bold text-sm shadow-md transition-all inline-flex items-center gap-2"
-              >
-                <span>Liên Hệ Hợp Tác Đại Lý</span>
-                <ArrowUpRight className="w-4 h-4" />
+              <a
+                href={`tel:${siteConfig.phones.hotline}`}
+                className="button-primary px-6 py-3.5 rounded-xl font-bold text-sm shadow-md transition-all inline-flex items-center gap-2"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Gọi Hotline B2B: {siteConfig.phones.hotlineDisplay}</span>
               </a>
 
               <a
@@ -118,6 +112,7 @@ export default function PartnerPage() {
       {/* 2. Giới thiệu định hướng hợp tác */}
       <section className="py-16 bg-[var(--site-bg-start)] border-b border-[var(--color-border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <h2 className="sr-only">Lợi thế hợp tác nguồn hàng tròng kính Rocky Lens</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-6 rounded-2xl card-surface">
               <div className="text-primary font-extrabold text-3xl mb-2">01</div>
@@ -139,7 +134,7 @@ export default function PartnerPage() {
               <div className="text-primary font-extrabold text-3xl mb-2">03</div>
               <h3 className="text-base font-bold text-heading mb-2">Bảo Vệ Thị Trường Đại Lý</h3>
               <p className="text-xs text-brand-muted leading-relaxed">
-                Chính sách phân vùng khu vực rõ ràng, không cạnh tranh bán phá giá, hỗ trợ tối đa lợi nhuận biên cho cửa hàng đối tác.
+                Chính sách phân vùng khu vực rõ ràng, không cạnh tranh bán phá giá, bảo vệ lợi nhuận biên cho cửa hàng đối tác.
               </p>
             </div>
           </div>
@@ -152,7 +147,7 @@ export default function PartnerPage() {
           <SectionHeading
             badge="Danh Mục Bán Sỉ"
             title="Các Dòng Tròng Kính Trọng Tâm Dành Cho Đại Lý"
-            description="Được phân loại khoa học theo chiết suất và công năng để cửa hàng dễ dàng tư vấn theo ngân sách và độ khúc xạ của từng khách hàng."
+            description="Phân loại rõ theo chiết suất và công năng để cửa hàng tư vấn nhanh theo ngân sách và độ khúc xạ của từng khách hàng."
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -184,7 +179,7 @@ export default function PartnerPage() {
           <SectionHeading
             badge="Giá Trị Hợp Tác"
             title="Hệ Thống Dịch Vụ Hậu Cần &amp; Kỹ Thuật Toàn Diện"
-            description="Rocky Lens không chỉ cung cấp tròng kính, chúng tôi là đối tác kỹ thuật đứng sau thành công của cửa hàng bạn."
+            description="Rocky Lens đồng hành cùng cửa hàng từ khâu tư vấn sản phẩm, cung cấp bộ demo đến gia công toa RX phức tạp."
             dark
           />
 
@@ -193,7 +188,7 @@ export default function PartnerPage() {
               <Factory className="w-8 h-8 text-[var(--button-start)] mb-4" />
               <h3 className="text-base font-bold text-white mb-2">Gia Công Lab RX 24h</h3>
               <p className="text-xs text-slate-200 leading-relaxed">
-                Máy phay kỹ thuật số mặt sau Freeform gia công chuẩn xác toa kính phức tạp trong 24h.
+                Máy phay kỹ thuật số mặt sau Freeform gia công chuẩn xác toa kính phức tạp trong 24–48h.
               </p>
             </div>
 
@@ -209,7 +204,7 @@ export default function PartnerPage() {
               <Building2 className="w-8 h-8 text-[var(--button-start)] mb-4" />
               <h3 className="text-base font-bold text-white mb-2">Gói Tài Trợ POSM</h3>
               <p className="text-xs text-slate-200 leading-relaxed">
-                Cung cấp trọn bộ khay tròng mẫu, đèn test UV, máy kích hoạt đổi màu và biển hiệu điểm bán.
+                Cung cấp trọn bộ khay tròng mẫu, đèn test UV, đèn kích hoạt đổi màu và biển hiệu điểm bán.
               </p>
             </div>
 
@@ -217,7 +212,7 @@ export default function PartnerPage() {
               <Headphones className="w-8 h-8 text-[var(--button-start)] mb-4" />
               <h3 className="text-base font-bold text-white mb-2">Đào Tạo Khúc Xạ</h3>
               <p className="text-xs text-slate-200 leading-relaxed">
-                Tập huấn kỹ năng tư vấn đa tròng và kỹ thuật ráp kính gọng bắt ốc không nứt vỡ từ các chuyên gia.
+                Tập huấn kỹ năng tư vấn đa tròng và kỹ thuật ráp kính gọng bắt ốc không nứt vỡ từ chuyên viên kỹ thuật.
               </p>
             </div>
           </div>
@@ -226,26 +221,14 @@ export default function PartnerPage() {
 
       {/* 7. Giải đáp các câu hỏi hợp tác phổ biến */}
       <section className="py-20 bg-[var(--site-bg-start)] border-b border-[var(--color-border)]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
           <SectionHeading
             badge="Hỏi Đáp B2B"
             title="Câu Hỏi Phổ Biến Của Các Cửa Hàng Kính Mắt"
             description="Những thắc mắc thường gặp về quy trình đặt hàng, tiến độ gia công Lab RX và chính sách bảo hành."
           />
 
-          <div className="space-y-4">
-            {partnerFaqs.map((faq, idx) => (
-              <div key={idx} className="p-6 rounded-2xl card-surface shadow-2xs">
-                <h3 className="font-bold text-heading text-sm mb-2 flex items-start space-x-2">
-                  <span className="text-primary font-bold">Q:</span>
-                  <span>{faq.question}</span>
-                </h3>
-                <p className="text-xs text-brand-muted leading-relaxed pl-5">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={partnerFaqs} variant="card" />
         </div>
       </section>
 

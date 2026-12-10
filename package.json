@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "next dev",
     "check": "node scripts/check_site.mjs",
+    "rag:build": "node scripts/build_rag_index.mjs",
+    "llms:build": "node scripts/build_llms_full.mjs",
+    "chat:proxy": "node server/chat-proxy.mjs",
     "build": "next build",
     "build:directadmin": "python scripts/build_for_directadmin.py",
     "deploy": "python scripts/deploy_to_github.py --push",

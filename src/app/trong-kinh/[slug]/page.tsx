@@ -18,6 +18,7 @@ import LazyVideoPlayer from '@/components/products/LazyVideoPlayer';
 import { getProductTheme } from '@/features/products/product-themes';
 import { constructMetadata } from '@/lib/seo/metadata';
 import { productSchema } from '@/lib/seo/structured-data';
+import { siteConfig } from '@/config/site';
 import { assetUrl } from '@/lib/utils';
 
 interface ProductDetailPageProps {
@@ -186,18 +187,18 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </p>
               ) : null}
 
-              {/* GEO Definition Snippet: AI Quick Overview / Định nghĩa chuẩn quang học */}
+              {/* Quick Summary & Optical Standards */}
               <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EFF8FC] via-white to-[#F0FAFD] border border-[#BEE1EC] shadow-[0_3px_15px_rgba(18,86,106,0.05)] space-y-2.5">
                 <div className="flex items-center gap-1.5 text-[#12586D] font-black text-xs uppercase tracking-wider">
                   <Sparkles className="w-3.5 h-3.5 text-[#1D7E9A]" />
-                  <span>Tóm Tắt Định Nghĩa & Chuẩn Y Khoa (AI Overview)</span>
+                  <span>Tổng Quan Nhanh &amp; Tiêu Chuẩn Quang Học</span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
-                  <strong>{product.name}</strong> là dòng tròng kính thuốc chuẩn quang học Bắc Mỹ phát triển bởi <strong>Rocky Canada Opticians</strong>, phân phối chính hãng tại Việt Nam qua <strong>Clearly Vietnam</strong>. {product.shortDescription}
+                  <strong>{product.name}</strong> thuộc danh mục tròng kính <strong>Rocky Canada Opticians</strong>, phân phối chính hãng tại Việt Nam qua <strong>{siteConfig.legalName}</strong>. {product.shortDescription}
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-bold text-[#12586D]">
                   <span className="inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-md border border-[#BEE1EC]">
-                    <ShieldCheck className="w-3 h-3 text-[#1D7E9A]" /> Chuẩn y khoa CE & FDA
+                    <ShieldCheck className="w-3 h-3 text-[#1D7E9A]" /> Chuẩn ISO 13485 &amp; CE/FDA
                   </span>
                   {product.refractiveIndex && (
                     <span className="bg-white px-2.5 py-1 rounded-md border border-[#BEE1EC]">
@@ -233,7 +234,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </div>
 
             {/* Shopee-style Variant Selector & Pricing Box */}
-            <ShopeeProductSelector product={product} />
+            <ShopeeProductSelector key={product.slug} product={product} />
 
             {/* Lazy-loaded Product Video Demo (Drive / YouTube Facade) */}
             {product.videoUrl && (
@@ -251,9 +252,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           <div className="mt-16 pt-12 border-t border-[var(--color-border)]/40">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h3 className="text-xl font-bold text-heading">
+                <h2 className="text-xl font-bold text-heading">
                   Sản Phẩm Cùng Phân Khúc Quang Học
-                </h3>
+                </h2>
                 <p className="text-xs text-[var(--color-muted)] mt-1">
                   Khám phá thêm các tùy chọn chiết suất và công nghệ tương đương
                 </p>

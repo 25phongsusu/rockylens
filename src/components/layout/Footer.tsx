@@ -21,7 +21,49 @@ export default function Footer() {
               Thương hiệu tròng kính quang học Canada, phân phối độc quyền tại Việt Nam bởi {siteConfig.legalName}.
             </p>
             <div className="text-base text-slate-400 font-medium">
-              Giấy phép kinh doanh số: 0316499823 do Sở Kế hoạch và Đầu tư TP.HCM cấp.
+              Giấy phép kinh doanh số: {siteConfig.taxId} do Sở Kế hoạch và Đầu tư TP.HCM cấp.
+            </div>
+            <div className="pt-2 space-y-2.5 text-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                {siteConfig.social.facebook && (
+                  <a
+                    href={siteConfig.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors"
+                  >
+                    Facebook
+                  </a>
+                )}
+                {siteConfig.social.youtube && (
+                  <a
+                    href={siteConfig.social.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors"
+                  >
+                    YouTube
+                  </a>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={siteConfig.apps.googlePlay}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg border border-white/20 hover:bg-white/15 text-slate-200 hover:text-white font-semibold transition-colors"
+                >
+                  Google Play
+                </a>
+                <a
+                  href={siteConfig.apps.appStore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg border border-white/20 hover:bg-white/15 text-slate-200 hover:text-white font-semibold transition-colors"
+                >
+                  App Store
+                </a>
+              </div>
             </div>
           </div>
 
@@ -65,9 +107,9 @@ export default function Footer() {
               <p><strong>Hotline B2B:</strong> {siteConfig.phones.hotlineDisplay}</p>
               <p><strong>Email Đại Lý:</strong> {siteConfig.emails.b2b}</p>
               <p><strong>Zalo Hợp Tác:</strong> {siteConfig.phones.hotlineDisplay}</p>
-              <p><strong>Trung Tâm Kho:</strong> {siteConfig.addresses[0]?.street || 'TP. Hồ Chí Minh & Hà Nội'}</p>
+              <p><strong>Trung Tâm Kho:</strong> TP. Hồ Chí Minh &amp; Hà Nội</p>
               <p className="text-base text-slate-400 font-medium pt-2">
-                Tiếp nhận yêu cầu đại lý: 8:00 - 18:00 (Thứ 2 - Thứ 7)
+                Giờ làm việc: 08:00 - 17:30 (Thứ 2 - Thứ 7)
               </p>
             </div>
           </div>
@@ -76,9 +118,9 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-base text-slate-400 font-medium">
           <div>
-            &copy; 2026 {siteConfig.name} &amp; Clearly Vietnam. Bảo lưu mọi quyền.
+            &copy; 2026 {siteConfig.name} &mdash; {siteConfig.legalName}. Bảo lưu mọi quyền.
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <Link href="/ve-chung-toi/" className="text-slate-400 font-medium hover:text-white transition-colors">
               Về chúng tôi
             </Link>
@@ -87,6 +129,9 @@ export default function Footer() {
             </Link>
             <Link href="/danh-cho-doi-tac/" className="text-slate-400 font-medium hover:text-white transition-colors">
               Chính sách đối tác
+            </Link>
+            <Link href="/chinh-sach-bao-mat/" className="text-slate-400 font-medium hover:text-white transition-colors">
+              Bảo mật &amp; Bảo hành
             </Link>
           </div>
         </div>

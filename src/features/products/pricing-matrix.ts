@@ -30,3 +30,25 @@ export const PRICING_SCHEMAS: Record<string, ProductPricingSchema> = {
 export function getProductPricingConfig(slug: string): ProductPricingSchema | null {
   return PRICING_SCHEMAS[slug] || null;
 }
+
+export function getProductPriceRange(slug: string): {
+  lowPrice: number;
+  highPrice: number;
+  offerCount: number;
+} | null {
+  const config = PRICING_SCHEMAS[slug];
+  if (!config || !config.variants || config.variants.length === 0) {
+    return null;
+  }
+  const prices = config.variants
+    .map((v) => v.price)
+    .filter((p) => typeof p === 'number' && Number.isFinite(p) && p > 0);
+  if (prices.length === 0) {
+    return null;
+  }
+  return {
+    lowPrice: Math.min(...prices),
+    highPrice: Math.max(...prices),
+    offerCount: prices.length,
+  };
+}

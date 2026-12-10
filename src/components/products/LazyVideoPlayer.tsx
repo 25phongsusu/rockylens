@@ -11,20 +11,32 @@ interface LazyVideoPlayerProps {
   posterImage?: string;
 }
 
-export function getEmbedVideoUrl(url: string): string {
-  // Google Drive: https://drive.google.com/file/d/<ID>/view... -> /preview
-  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-  if (driveMatch && driveMatch[1]) {
-    return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
-  }
+export function getEmbedVideoUrl(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:') return null;
 
-  // YouTube: watch?v=<ID> or youtu.be/<ID>
-  const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&?/]+)/);
-  if (ytMatch && ytMatch[1]) {
-    return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
-  }
+    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+    if (driveMatch && driveMatch[1]) {
+      return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+    }
 
-  return url;
+    const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&?/]+)/);
+    if (ytMatch && ytMatch[1]) {
+      return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+    }
+
+    if (
+      parsed.hostname === 'drive.google.com' ||
+      parsed.hostname === 'www.youtube.com' ||
+      parsed.hostname === 'youtube.com'
+    ) {
+      return url;
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 export default function LazyVideoPlayer({
@@ -34,6 +46,7 @@ export default function LazyVideoPlayer({
 }: LazyVideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const embedUrl = getEmbedVideoUrl(videoUrl);
+  if (!embedUrl) return null;
 
   return (
     <div className="rounded-2xl border border-[var(--color-border)] bg-white p-4 sm:p-5 shadow-xs space-y-3">

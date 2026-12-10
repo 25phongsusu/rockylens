@@ -3,10 +3,13 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import ArticleCard from '@/components/content/ArticleCard';
 import { ArticleMeta } from '@/features/articles/article-types';
+import { getAllArticles } from '@/lib/content/load-articles';
 import homeContent from '@/../content/home_content.json';
 
 export default function BlogSection() {
   const { blog } = homeContent;
+  const allArticles = getAllArticles();
+  const articleMap = new Map(allArticles.map((a) => [a.slug, a]));
 
   return (
     <section id="blog-insights" className="relative py-16 sm:py-20 px-6 bg-transparent overflow-hidden">
@@ -31,20 +34,22 @@ export default function BlogSection() {
         <div className="w-full">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
             {blog.articles.map((article) => {
+              const fullArticle = articleMap.get(article.slug);
               const cardData: ArticleMeta = {
-                id: article.slug,
+                id: fullArticle?.id || article.slug,
                 slug: article.slug,
                 title: article.title,
                 description: article.desc,
-                category: 'kien-thuc',
+                category: fullArticle?.category || 'kien-thuc',
                 categoryName: article.category,
                 coverImage: article.image,
-                publishedAt: '2025-03-05',
-                author: 'Rocky Lens Canada',
-                readTime: '5 phút đọc',
-                relatedProductIds: [],
-                relatedArticleIds: [],
-                tags: [],
+                publishedAt: fullArticle?.publishedAt || '2025-03-05',
+                updatedAt: fullArticle?.updatedAt,
+                author: fullArticle?.author || 'Rocky Lens',
+                readTime: fullArticle?.readTime || '5 phút đọc',
+                relatedProductIds: fullArticle?.relatedProductIds || [],
+                relatedArticleIds: fullArticle?.relatedArticleIds || [],
+                tags: fullArticle?.tags || [],
               };
               return <ArticleCard key={article.slug} article={cardData} />;
             })}

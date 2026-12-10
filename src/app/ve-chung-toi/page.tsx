@@ -11,7 +11,9 @@ import {
   FileCheck,
 } from 'lucide-react';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
+import { siteConfig } from '@/config/site';
 import { constructMetadata } from '@/lib/seo/metadata';
+import { CANADIAN_OPTICIANS, opticianTeamSchema } from '@/lib/seo/structured-data';
 import { assetUrl } from '@/lib/utils';
 
 export const metadata: Metadata = constructMetadata({
@@ -58,7 +60,7 @@ const rockyValues = [
   {
     letter: 'Y',
     title: 'YOU MATTER',
-    desc: 'Đây là năm giá trị cùng định hình tinh thần, bản sắc và hành trình phát triển của chúng tôi.',
+    desc: 'Đặt sức khỏe thị lực và trải nghiệm thực tế của người đeo kính làm trọng tâm.',
   },
 ];
 
@@ -66,11 +68,11 @@ const journeyStories = [
   {
     chapter: 'CÂU CHUYỆN 01',
     location: 'Wetzlar, Germany • 26/10/2026',
-    title: 'Bước Ngoặt Công Nghệ Cùng Satisloh (EssilorLuxottica) — Ra Mắt Trung Tâm CanRx',
+    title: 'Hợp Tác Công Nghệ Cùng Satisloh (EssilorLuxottica) — Ra Mắt Trung Tâm CanRx',
     paragraphs: [
-      'Không dừng lại ở việc phân phối tròng kính chất lượng cao, hành trình của Rocky luôn hướng tới mục tiêu đưa công nghệ gia công quang học đỉnh cao thế giới về phục vụ trực tiếp cho thị lực người Việt.',
-      'Tại thành phố Wetzlar (Đức) — cái nôi của ngành công nghệ quang học chính xác toàn cầu, Rocky (Canada Opticians) đã chính thức ký kết hợp tác chiến lược và chuyển giao công nghệ sản xuất tròng kính cùng Satisloh (thuộc tập đoàn EssilorLuxottica), đánh dấu sự ra đời của Trung tâm Công nghệ Canada RX Freeform (CanRx).',
-      'Cột mốc này mở ra kỷ nguyên mới cho tròng kính cá nhân hóa tại Việt Nam: mỗi cặp tròng được tính toán và mài phay kỹ thuật số theo từng thông số độ khúc xạ, độ cong gọng và thói quen nhìn riêng biệt của từng người đeo.',
+      'Bên cạnh hoạt động phân phối tròng kính chất lượng cao, Rocky hướng tới mục tiêu đưa công nghệ gia công quang học hiện đại về phục vụ trực tiếp người đeo kính tại Việt Nam.',
+      'Tại thành phố Wetzlar (Đức) — trung tâm công nghệ quang học chính xác của Châu Âu, Rocky (Canada Opticians) đã ký kết hợp tác chiến lược và chuyển giao công nghệ sản xuất tròng kính cùng Satisloh (thuộc tập đoàn EssilorLuxottica), đánh dấu sự ra đời của Trung tâm Công nghệ Canada RX Freeform (CanRx).',
+      'Trung tâm CanRx giúp mài phay kỹ thuật số tròng kính cá nhân hóa theo từng thông số độ khúc xạ, độ cong gọng và thói quen nhìn của từng người đeo.',
     ],
     image: '/images/company/partner-satisloh-canrx-2026.jpg',
     imageAlt: 'Lễ ký kết hợp tác chiến lược và chuyển giao công nghệ giữa Satisloh (EssilorLuxottica) và Rocky (Canada Opticians)',
@@ -79,11 +81,11 @@ const journeyStories = [
   {
     chapter: 'CÂU CHUYỆN 02',
     location: 'TP. Hồ Chí Minh • 2026',
-    title: 'Kết Nối Tinh Hoa Kính Mắt Châu Âu Cùng IOVES (Italy)',
+    title: 'Kết Nối Gọng Kính Châu Âu Cùng IOVES (Italy)',
     paragraphs: [
-      'Một cặp kính hoàn hảo là sự kết hợp hài hòa giữa thấu kính chuẩn xác và chiếc gọng kính tinh tế, bền bỉ. Trên hành trình hoàn thiện trải nghiệm thị giác toàn diện, Rocky đã chính thức ký kết hợp tác chiến lược cùng IOVES — nhà thiết kế và sản xuất mắt kính danh tiếng từ Ý.',
-      'Sự đồng hành này đưa những dòng gọng kính mang đậm tinh thần chế tác Châu Âu như Orisee, Ossé, Mustang, Amarcord và West hòa quyện cùng công nghệ tròng kính Rocky chuẩn Canada tại thị trường Việt Nam.',
-      'Đây không chỉ là bước tiến mở rộng hệ sinh thái sản phẩm cho hệ thống 500+ đối tác cửa hàng mắt kính trên toàn quốc, mà còn là cam kết của Rocky trong việc mang đến những sản phẩm chuẩn quốc tế với giá trị bền vững cho người tiêu dùng Việt.',
+      'Một cặp kính phù hợp cần sự đồng bộ giữa thấu kính chính xác và gọng kính nhẹ, bền bỉ. Trên hành trình mở rộng giải pháp thị giác, Rocky đã ký kết hợp tác chiến lược cùng IOVES — nhà thiết kế và sản xuất mắt kính đến từ Ý.',
+      'Sự hợp tác này đưa các dòng gọng kính Châu Âu như Orisee, Ossé, Mustang, Amarcord và West kết hợp cùng công nghệ tròng kính Rocky chuẩn Canada tại thị trường Việt Nam.',
+      'Nhờ đó, hệ thống hơn 500 đối tác cửa hàng mắt kính trên toàn quốc có thêm lựa chọn gọng kính đồng bộ, dễ tư vấn và bền bỉ cho người tiêu dùng Việt.',
     ],
     image: '/images/company/partner-ioves-2026.jpg',
     imageAlt: 'Lễ ký kết hợp tác chiến lược giữa Rocky (Canada Opticians) và IOVES (Italy) tại TP. Hồ Chí Minh',
@@ -99,8 +101,14 @@ const certImages = [
 ];
 
 export default function AboutUsPage() {
+  const teamJsonLd = opticianTeamSchema();
+
   return (
     <div className="site-background min-h-screen text-slate-800">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(teamJsonLd) }}
+      />
       <Breadcrumbs items={[{ label: 'Về chúng tôi', href: '/ve-chung-toi/' }]} />
 
       {/* =========================================================
@@ -153,13 +161,10 @@ export default function AboutUsPage() {
             {/* Narrative & 4 Feature Cards */}
             <div className="lg:col-span-8 space-y-4 sm:space-y-5 text-base sm:text-[17px] leading-relaxed text-slate-700">
               <h2 className="text-3xl sm:text-4xl font-black text-[#12566A] tracking-tight">
-                Rocky Canada Opticians
+                Rocky Canada Opticians Là Ai?
               </h2>
               <p>
-                Được phát triển bởi đội ngũ chuyên gia khúc xạ tại Canada, Rocky mang tinh hoa quang học Canada về phục vụ cộng đồng Việt Nam. Chúng tôi kết hợp nền tảng chuyên môn vững chắc với khát vọng nâng cao sức khỏe thị lực, mang đến những giải pháp tròng kính đạt chuẩn quốc tế, phù hợp với nhu cầu và điều kiện sống của người Việt.
-              </p>
-              <p>
-                Hiện Rocky đã có mặt tại 34 tỉnh thành với hệ thống phân phối rộng khắp, cam kết mang lại trải nghiệm dịch vụ nhanh chóng, chính xác và tận tâm.
+                Rocky Lens (Rocky Canada Opticians) là thương hiệu tròng kính quang học được phát triển bởi đội ngũ chuyên gia khúc xạ đăng ký hành nghề tại Canada và phân phối độc quyền tại Việt Nam bởi <strong>{siteConfig.legalName}</strong> (Clearly Vietnam, MST: {siteConfig.taxId}). Danh mục gồm 24 dòng tròng kính trải đủ 4 chiết suất phổ biến gồm 1.56, 1.60 MR-8 (chỉ số Abbe 41 chuyên gọng khoan), 1.67 và 1.74 siêu mỏng, kết hợp lớp váng phủ Nano SHMC đạt độ truyền quang 99.8%, góc trượt nước trên 115° và bảo hành lớp phủ chính hãng 24 tháng. Toàn bộ sản phẩm tuân thủ tiêu chuẩn ISO 13485:2016, ISO 9001:2015, CE và FDA, hiện có mặt tại 34 tỉnh thành thông qua hơn 500 cửa hàng mắt kính và phòng khám nhãn khoa đối tác cùng hai tổng kho tại TP. Hồ Chí Minh và Hà Nội.
               </p>
 
               {/* 4 Feature Cards Grid */}
@@ -191,6 +196,7 @@ export default function AboutUsPage() {
           ========================================================= */}
       <section className="py-10 sm:py-16 px-4 sm:px-6 space-y-16 sm:space-y-24">
         <div className="max-w-6xl mx-auto space-y-16 sm:space-y-24">
+          <h2 className="sr-only">Các Cột Mốc Hợp Tác Chiến Lược Quốc Tế</h2>
           {journeyStories.map((story, idx) => (
             <div
               key={idx}
@@ -257,6 +263,64 @@ export default function AboutUsPage() {
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
                   {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-slate-600 font-medium">
+            Đây là năm giá trị cùng định hình tinh thần, bản sắc và hành trình phát triển của Rocky Lens.
+          </p>
+        </div>
+      </section>
+
+      {/* =========================================================
+          4.5. ĐỘI NGŨ CHUYÊN GIA KHÚC XẠ CANADA (REGISTERED OPTICIANS)
+          ========================================================= */}
+      <section id="doi-ngu-chuyen-gia" className="py-12 sm:py-16 px-4 sm:px-6 bg-white/80 border-t border-[var(--color-border)]">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--color-primary)] mb-2">
+                <Award className="w-4 h-4" />
+                <span>Chứng Chỉ Hành Nghề Quang Học Canada</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#12566A]">
+                Đội Ngũ Chuyên Gia Khúc Xạ Cố Vấn Chuyên Môn
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Nền tảng kỹ thuật sản phẩm và quy trình kiểm duyệt nội dung quang học của Rocky Lens được đồng hành bởi các chuyên gia khúc xạ có chứng chỉ đăng ký tại The College of Opticians of Ontario (COO) và Hiệp hội NACOR (Canada). Mọi thông số kỹ thuật, hướng dẫn chọn chiết suất và bài viết trên website đều được đối chiếu theo chuẩn thực hành khúc xạ minh bạch.
+              </p>
+            </div>
+            <Link
+              href="/chinh-sach-bao-mat/"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#12566A] hover:underline shrink-0"
+            >
+              <span>Xem tiêu chuẩn biên tập &amp; bảo hành</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {CANADIAN_OPTICIANS.map((opt) => (
+              <div
+                key={opt.name}
+                className="rounded-2xl bg-white border border-[var(--color-border)] p-5 shadow-xs flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-50 border border-slate-100 mb-4">
+                    <Image
+                      src={assetUrl(opt.certImage)}
+                      alt={`Chứng chỉ hành nghề Optician tại Canada của ${opt.name}`}
+                      fill
+                      className="object-contain p-2"
+                      sizes="(max-width: 768px) 100vw, 260px"
+                    />
+                  </div>
+                  <h3 className="text-base font-black text-[#12566A]">{opt.name}</h3>
+                  <p className="text-xs font-bold text-[var(--color-primary)] mt-0.5">{opt.role}</p>
+                </div>
+                <p className="text-xs text-slate-600 mt-2.5 pt-2.5 border-t border-slate-100 leading-relaxed">
+                  {opt.credential}
                 </p>
               </div>
             ))}

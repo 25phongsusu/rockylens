@@ -1,9 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, MessageCircle, Clock, ShieldCheck, ArrowUpRight, Building2, Store } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle, Clock, ShieldCheck, ArrowUpRight, Building2 } from 'lucide-react';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
-import SectionHeading from '@/components/shared/SectionHeading';
 import { constructMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from '@/config/site';
 
@@ -28,7 +27,7 @@ export default function ContactPage() {
       <section className="b2b-gradient text-white py-16 sm:py-20 px-4 sm:px-6 relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-[var(--button-start)]/20 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto relative z-10 text-center max-w-3xl">
+        <div className="max-w-3xl mx-auto relative z-10 text-center">
           <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-4">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Hệ Thống Phân Phối &amp; Hỗ Trợ Chính Thức</span>
@@ -72,7 +71,7 @@ export default function ContactPage() {
               <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 mb-6">
                 <Phone className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-heading mb-2">Hotline Hỗ Trợ Khách Hàng</h3>
+              <h2 className="text-lg font-bold text-heading mb-2">Hotline Hỗ Trợ Khách Hàng</h2>
               <p className="text-xs text-[var(--color-muted)] mb-4">Tư vấn thông số tròng kính, giải đáp khúc xạ và chỉ dẫn đại lý mắt kính gần nhất.</p>
               <div className="space-y-1">
                 <div className="text-xs text-[var(--color-muted)] font-semibold">Hotline Chăm Sóc Khách Hàng:</div>
@@ -107,7 +106,7 @@ export default function ContactPage() {
               <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white mb-6">
                 <MessageCircle className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-white mb-2">Zalo Tư Vấn &amp; Toa Kính RX</h3>
+              <h2 className="text-lg font-bold text-white mb-2">Zalo Tư Vấn &amp; Toa Kính RX</h2>
               <p className="text-xs text-white/80 mb-4">Kênh hỗ trợ giải đáp nhanh về tính năng tròng, tiếp nhận toa kính phức tạp và tra cứu điểm bán.</p>
               <div className="space-y-1">
                 <div className="text-xs text-white/90 font-semibold">Zalo Tư Vấn &amp; Lab RX:</div>
@@ -133,7 +132,7 @@ export default function ContactPage() {
               <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-6">
                 <Mail className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-heading mb-2">Email Hỗ Trợ &amp; Hợp Tác</h3>
+              <h2 className="text-lg font-bold text-heading mb-2">Email Hỗ Trợ &amp; Hợp Tác</h2>
               <p className="text-xs text-[var(--color-muted)] mb-4">Tiếp nhận thông tin bảo hành, hồ sơ hợp tác phân phối và ý kiến đóng góp của khách hàng.</p>
               <div className="space-y-2">
                 <div>
@@ -190,6 +189,57 @@ export default function ContactPage() {
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-[var(--color-border)]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="font-bold text-sm text-heading">Kênh Truyền Thông &amp; Ứng Dụng Rocky Chính Thức</h3>
+              <p className="text-xs text-[var(--color-muted)] mt-0.5">
+                Theo dõi video chuyên môn khúc xạ và tải ứng dụng Rocky trên Android / iOS:
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {siteConfig.social.youtube && (
+                <a
+                  href={siteConfig.social.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-[var(--color-border)] text-heading hover:border-[var(--color-primary)] transition-colors"
+                >
+                  <span>YouTube @RockyLens</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-primary)]" />
+                </a>
+              )}
+              {siteConfig.social.facebook && (
+                <a
+                  href={siteConfig.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-[var(--color-border)] text-heading hover:border-[var(--color-primary)] transition-colors"
+                >
+                  <span>Facebook Rocky Lens</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-primary)]" />
+                </a>
+              )}
+              <a
+                href={siteConfig.apps.googlePlay}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-[var(--color-border)] text-heading hover:border-[var(--color-primary)] transition-colors"
+              >
+                <span>Google Play</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-primary)]" />
+              </a>
+              <a
+                href={siteConfig.apps.appStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-[var(--color-border)] text-heading hover:border-[var(--color-primary)] transition-colors"
+              >
+                <span>App Store</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-primary)]" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -11,6 +11,17 @@ interface MetadataProps {
   image?: string;
   keywords?: string[];
   noIndex?: boolean;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+}
+
+function inferImageMimeType(imageUrl: string): string {
+  const clean = imageUrl.split('?')[0].toLowerCase();
+  if (clean.endsWith('.png')) return 'image/png';
+  if (clean.endsWith('.webp')) return 'image/webp';
+  return 'image/jpeg';
 }
 
 export function constructMetadata({
@@ -33,17 +44,63 @@ export function constructMetadata({
     'đại lý tròng kính',
   ],
   noIndex = false,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  authors,
 }: MetadataProps = {}): Metadata {
   const fullTitle = title
     ? (title.includes(siteConfig.name) ? title : `${title} | ${siteConfig.name}`)
     : `${siteConfig.name} - ${siteConfig.slogan}`;
   const effectiveOgTitle = ogTitle || fullTitle;
   const effectiveOgDescription = ogDescription || description;
-  const targetPath = canonicalPath ?? path;
-  const canonicalUrl = `${siteConfig.url}${targetPath.startsWith('/') ? targetPath : `/${targetPath}`}`;
+  const rawPath = canonicalPath ?? path;
+  const normalizedPath = !rawPath || rawPath === '/' ? '/' : (rawPath.startsWith('/') ? rawPath : `/${rawPath}`);
+  const baseUrl = siteConfig.url.replace(/\/+$/, '');
+  const canonicalUrl = `${baseUrl}${normalizedPath}`;
   const absoluteImageUrl = image.startsWith('http')
     ? image
-    : `${siteConfig.url}${image.startsWith('/') ? image : `/${image}`}`;
+    : `${baseUrl}${image.startsWith('/') ? image : `/${image}`}`;
+
+  const openGraph: NonNullable<Metadata['openGraph']> =
+    type === 'article'
+      ? {
+          title: effectiveOgTitle,
+          description: effectiveOgDescription,
+          url: canonicalUrl,
+          siteName: siteConfig.name,
+          images: [
+            {
+              url: absoluteImageUrl,
+              width: 1200,
+              height: 630,
+              alt: effectiveOgTitle,
+              type: inferImageMimeType(absoluteImageUrl),
+            },
+          ],
+          locale: 'vi_VN',
+          type: 'article',
+          publishedTime,
+          modifiedTime,
+          authors,
+        }
+      : {
+          title: effectiveOgTitle,
+          description: effectiveOgDescription,
+          url: canonicalUrl,
+          siteName: siteConfig.name,
+          images: [
+            {
+              url: absoluteImageUrl,
+              width: 1200,
+              height: 630,
+              alt: effectiveOgTitle,
+              type: inferImageMimeType(absoluteImageUrl),
+            },
+          ],
+          locale: 'vi_VN',
+          type: 'website',
+        };
 
   return {
     title: fullTitle,
@@ -56,23 +113,7 @@ export function constructMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
-    openGraph: {
-      title: effectiveOgTitle,
-      description: effectiveOgDescription,
-      url: canonicalUrl,
-      siteName: siteConfig.name,
-      images: [
-        {
-          url: absoluteImageUrl,
-          width: 1200,
-          height: 630,
-          alt: effectiveOgTitle,
-          type: 'image/jpeg',
-        },
-      ],
-      locale: 'vi_VN',
-      type: 'website',
-    },
+    openGraph,
     twitter: {
       card: 'summary_large_image',
       title: effectiveOgTitle,

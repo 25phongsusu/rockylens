@@ -24,7 +24,6 @@ export default function BrandPhilosophy() {
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                  priority
                 />
               </div>
               <div className="absolute top-4 left-4">

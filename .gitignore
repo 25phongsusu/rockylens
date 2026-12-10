@@ -12,6 +12,13 @@ preview_sections/
 scratch/
 .taste-skill/
 
+# Local secrets & runtime configs (NEVER commit)
+.env
+.env.local
+.env.*.local
+public/api/.env
+public/api/config.local.php
+
 # Next.js & Node
 node_modules/
 .next/

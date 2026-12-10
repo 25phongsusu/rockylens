@@ -21,6 +21,7 @@ import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import FaqAccordion from '@/components/shared/FaqAccordion';
 import { constructMetadata } from '@/lib/seo/metadata';
 import { FAQItem } from '@/lib/seo/structured-data';
+import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = constructMetadata({
   title: 'Trung Tâm Gia Công Lab RX Freeform & Đặt Đánh Theo Đơn',
@@ -216,7 +217,7 @@ export default function RxLabPage() {
           {/* Action Buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href="https://zalo.me/0933102653"
+              href={siteConfig.zalo.url}
               target="_blank"
               rel="noopener noreferrer"
               className="button-primary px-6 py-3 rounded-full text-base font-bold shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-95 inline-flex items-center gap-2"
@@ -224,11 +225,11 @@ export default function RxLabPage() {
               <span>Tư Vấn Kỹ Thuật Lab RX</span>
             </a>
             <a
-              href="tel:0933102653"
+              href={`tel:${siteConfig.phones.hotline}`}
               className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 text-base font-semibold backdrop-blur-md transition-all inline-flex items-center gap-2"
             >
               <Phone className="w-4 h-4 text-[var(--button-start)]" />
-              <span>Hotline Kỹ Thuật: 0933 102 653</span>
+              <span>Hotline Kỹ Thuật: {siteConfig.phones.hotlineDisplay}</span>
             </a>
           </div>
         </div>
@@ -455,7 +456,7 @@ export default function RxLabPage() {
           </div>
           <div className="p-4 bg-slate-50/60 border-t border-slate-100 text-xs text-brand-muted flex flex-wrap items-center justify-between gap-2">
             <span>* Đối với các toa lăng kính Prism &gt; 5Δ hoặc độ viễn trên +10.00D, vui lòng liên hệ trực tiếp kỹ sư Lab để tính toán biên dạng tròng riêng biệt.</span>
-            <span className="font-bold text-[var(--color-primary)]">Hỗ trợ kỹ thuật 24/7 qua Zalo: 0933 102 653</span>
+            <span className="font-bold text-[var(--color-primary)]">Hỗ trợ kỹ thuật 24/7 qua Zalo: {siteConfig.phones.hotlineDisplay}</span>
           </div>
         </div>
       </section>
@@ -506,13 +507,13 @@ export default function RxLabPage() {
               </p>
               <div className="pt-2">
                 <a
-                  href="https://zalo.me/0933102653"
+                  href={siteConfig.zalo.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3.5 rounded-full button-primary text-sm font-bold shadow-md cursor-pointer hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 active:scale-95"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Gửi Toa Tư Vấn Kỹ Thuật Qua Zalo (0933 102 653)</span>
+                  <span>Gửi Toa Tư Vấn Kỹ Thuật Qua Zalo ({siteConfig.phones.hotlineDisplay})</span>
                 </a>
               </div>
             </div>

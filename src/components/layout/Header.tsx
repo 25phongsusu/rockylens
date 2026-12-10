@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronRight, Phone, MessageSquare } from 'lucide-react';
 import { mainNavigation } from '@/config/navigation';
+import { siteConfig } from '@/config/site';
 import { assetUrl } from '@/lib/utils';
 
 export default function Header() {
@@ -18,21 +19,27 @@ export default function Header() {
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-[var(--b2b-end)] focus:font-bold focus:shadow-lg"
+      >
+        Chuyển đến nội dung chính
+      </a>
       {/* TOP SLIM BAR: OFFICIAL IDENTITY & CONTACT */}
       <div className="bg-[var(--b2b-end)] text-white py-1 px-6 text-base">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="text-[var(--button-start)] font-semibold text-base">Rocky Lens Canada</span>
             <span className="text-slate-300 font-medium text-base hidden sm:inline">
-              Phân phối độc quyền bởi Clearly Vietnam
+              Phân phối độc quyền bởi {siteConfig.legalName}
             </span>
           </div>
           <div className="flex items-center gap-6 text-base font-medium">
-            <a href="tel:0933102653" className="text-white hover:text-[var(--button-start)] transition-colors">
-              Hotline: 0933 102 653
+            <a href={`tel:${siteConfig.phones.hotline}`} className="text-white hover:text-[var(--button-start)] transition-colors">
+              Hotline: {siteConfig.phones.hotlineDisplay}
             </a>
             <a
-              href="https://zalo.me/0933102653"
+              href={siteConfig.zalo.url}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--button-start)] hover:text-white transition-colors"
@@ -93,7 +100,8 @@ export default function Header() {
               type="button"
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-200/60 transition-colors"
-              aria-label="Menu"
+              aria-label={isMobileOpen ? 'Đóng menu' : 'Mở menu'}
+              aria-expanded={isMobileOpen}
             >
               {isMobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -132,12 +140,12 @@ export default function Header() {
                 Tìm Đại Lý Gần Nhất
               </Link>
               <div className="flex items-center justify-around text-sm font-medium text-slate-600 pt-1">
-                <a href="tel:0933102653" className="flex items-center gap-1.5 hover:text-[var(--color-primary)]">
+                <a href={`tel:${siteConfig.phones.hotline}`} className="flex items-center gap-1.5 hover:text-[var(--color-primary)]">
                   <Phone className="w-4 h-4 text-[var(--color-primary)]" />
-                  <span>Hotline: 0933 102 653</span>
+                  <span>Hotline: {siteConfig.phones.hotlineDisplay}</span>
                 </a>
                 <a
-                  href="https://zalo.me/0933102653"
+                  href={siteConfig.zalo.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"

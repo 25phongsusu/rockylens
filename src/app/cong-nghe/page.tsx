@@ -126,7 +126,7 @@ const refractiveIndexTable = [
     type: 'CR-39 Biến Tính',
     diopter: '0.00 đến -2.50 Diop',
     thickness: 'Độ dày tiêu chuẩn',
-    abbe: '36',
+    abbe: '38',
     frames: 'Gọng nguyên khung (kim loại hoặc nhựa acetate)',
   },
   {
@@ -134,7 +134,7 @@ const refractiveIndexTable = [
     type: 'Mitsui MR-8 (Japan)',
     diopter: '-2.50 đến -5.00 Diop',
     thickness: 'Mỏng hơn 15% - 20%',
-    abbe: '42 (Sắc nét cao)',
+    abbe: '41 (Sắc nét cao)',
     frames: 'Lý tưởng cho gọng khoan ốc, gọng cước & gọng thanh mảnh',
   },
   {
@@ -204,7 +204,7 @@ export default function CongNghePage() {
           </h1>
 
           <p className="mt-3 text-slate-200 text-sm sm:text-base max-w-3xl leading-relaxed">
-            Hội tụ tinh hoa nghiên cứu nhãn khoa Canada với 3 trụ cột vững chắc: Phôi vật liệu Mitsui tinh khiết, Hệ màng phủ chân không Nano Sapphire đa năng, và Thiết kế quang học số Freeform 4K chính xác từng micromet.
+            Ba trụ cột trong hệ thống tròng kính Rocky Lens Canada: phôi vật liệu Mitsui có độ truyền quang cao, lớp phủ chân không Nano SHMC đa tầng và công nghệ phay kỹ thuật số Freeform 4K chính xác từng micromet.
           </p>
 
           {/* Sleek Metrics Bar */}
@@ -218,7 +218,7 @@ export default function CongNghePage() {
               <div className="text-xs text-slate-300">Góc trượt nước lá sen</div>
             </div>
             <div>
-              <div className="text-xl sm:text-2xl font-black text-white">Abbe 42</div>
+              <div className="text-xl sm:text-2xl font-black text-white">Abbe 41</div>
               <div className="text-xs text-slate-300">Chuẩn sắc nét phôi MR-8</div>
             </div>
             <div>
@@ -402,7 +402,7 @@ export default function CongNghePage() {
             <div>
               <div className="text-xs font-semibold text-slate-500 uppercase">Danh Mục Sản Phẩm</div>
               <div className="text-base font-bold text-heading group-hover:text-[var(--color-primary)] transition-colors">
-                Xem toàn bộ 12 giải pháp tròng kính Rocky &rarr;
+                Xem toàn bộ hệ sinh thái tròng kính Rocky &rarr;
               </div>
             </div>
             <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-[var(--color-primary)] group-hover:translate-x-1 transition-all" />

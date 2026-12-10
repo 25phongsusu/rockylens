@@ -33,6 +33,13 @@ server {
     root /var/www/rockylens;
     index index.html;
 
+    # SECURITY HEADERS
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://www.youtube.com https://drive.google.com; connect-src 'self' https://openrouter.ai; object-src 'none'; base-uri 'self'; frame-ancestors 'self'" always;
+
     # 301 MIGRATION REDIRECTS TABLE
     rewrite ^/san-pham/?$ /trong-kinh/ permanent;
     rewrite ^/san-pham/(.*)$ /trong-kinh/$1 permanent;
@@ -79,6 +86,15 @@ server {
         expires 1y;
         add_header Cache-Control "public, max-age=31536000, immutable";
         try_files $uri =404;
+    }
+
+    # AI CHAT RAG PROXY (Node chat-proxy.mjs)
+    location /api/chat {
+        proxy_pass http://127.0.0.1:8787/api/chat;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_read_timeout 25s;
     }
 
     # SSG ROUTING

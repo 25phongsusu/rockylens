@@ -34,17 +34,28 @@ def run_cmd(cmd, env_vars=None):
 
 
 def main():
-    print_step("BƯỚC 1: KIỂM TRA TÍNH TOÀN VẸN DỮ LIỆU & HÌNH ẢNH")
+    print_step("BƯỚC 1: KIỂM TRA DỮ LIỆU, TẠO RAG INDEX & LLMS-FULL.TXT")
+    run_cmd("node scripts/build_rag_index.mjs")
+    run_cmd("node scripts/build_llms_full.mjs")
     run_cmd("node scripts/check_site.mjs")
 
     print_step("BƯỚC 2: BUILD TĨNH NEXT.JS CHO TÊN MIỀN GỐC (ROOT DOMAIN rockylens.com)")
-    # Set NEXT_PUBLIC_BASE_PATH="" to ensure no /rockylens subpath
-    run_cmd("npx.cmd next build", env_vars={"NEXT_PUBLIC_BASE_PATH": ""})
+    # Set NEXT_PUBLIC_BASE_PATH="" and relative /api/chat for DirectAdmin PHP hosting
+    run_cmd(
+        "npx.cmd next build",
+        env_vars={
+            "NEXT_PUBLIC_BASE_PATH": "",
+            "NEXT_PUBLIC_SITE_URL": "https://rockylens.com",
+            "NEXT_PUBLIC_CHAT_API_URL": "",
+        },
+    )
 
-    print_step("BƯỚC 3: ĐỒNG BỘ CẤU HÌNH DIRECTADMIN (.htaccess, robots.txt, sitemap.xml)")
+    print_step("BƯỚC 3: ĐỒNG BỘ CẤU HÌNH DIRECTADMIN (.htaccess, robots.txt, llms.txt, llms-full.txt, api)")
     files_to_copy = [
         ("public/.htaccess", os.path.join(OUT_DIR, ".htaccess")),
         ("public/robots.txt", os.path.join(OUT_DIR, "robots.txt")),
+        ("public/llms.txt", os.path.join(OUT_DIR, "llms.txt")),
+        ("public/llms-full.txt", os.path.join(OUT_DIR, "llms-full.txt")),
         ("public/_redirects", os.path.join(OUT_DIR, "_redirects")),
     ]
 
@@ -59,9 +70,12 @@ def main():
         os.remove(ZIP_OUTPUT)
 
     total_files = 0
+    excluded_secrets = {"config.local.php", ".env", ".env.local"}
     with zipfile.ZipFile(ZIP_OUTPUT, "w", zipfile.ZIP_DEFLATED) as zipf:
         for root, dirs, files in os.walk(OUT_DIR):
             for file in files:
+                if file in excluded_secrets:
+                    continue
                 file_path = os.path.join(root, file)
                 arcname = os.path.relpath(file_path, OUT_DIR)
                 zipf.write(file_path, arcname)

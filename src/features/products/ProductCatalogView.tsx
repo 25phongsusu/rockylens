@@ -31,6 +31,8 @@ export default function ProductCatalogView({ initialProducts }: ProductCatalogVi
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim();
+      if (q) setSearchQuery(q);
       const category = (params.get('category') || params.get('filter') || '').toLowerCase();
       if (category && CATEGORY_PARAM_MAP[category]) {
         setViewMode(CATEGORY_PARAM_MAP[category].mode);

@@ -14,7 +14,7 @@ export const metadata: Metadata = constructMetadata({
   description:
     'Tròng kính Rocky Lens chuẩn Canada - Giải pháp thị lực toàn diện: lọc ánh sáng xanh, đổi màu Trendy, lái xe đêm DriveShield, kiểm soát cận thị MyoControl.',
   ogDescription:
-    'Thương hiệu tròng kính quang học Canada, phân phối độc quyền bởi Clearly Vietnam. Hotline B2B: 0933 102 653.',
+    'Thương hiệu tròng kính quang học Canada, phân phối độc quyền bởi Công ty TNHH Tầm Nhìn Sáng Việt Nam. Hotline B2B: 0933 102 653.',
   path: '/',
   image: '/assets/og-banner.jpg',
   keywords: [

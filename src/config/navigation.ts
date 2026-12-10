@@ -71,7 +71,7 @@ export const footerNavigation = {
     { title: 'Về chúng tôi', href: '/ve-chung-toi/' },
     { title: 'Sự kiện & Hoạt động', href: '/su-kien/' },
     { title: 'Dành cho đối tác B2B', href: '/danh-cho-doi-tac/' },
-    { title: 'Hệ thống phân phối', href: '/lien-he/' },
+    { title: 'Chính sách bảo mật & Bảo hành', href: '/chinh-sach-bao-mat/' },
     { title: 'Liên hệ hợp tác', href: '/lien-he/' },
   ],
 };

@@ -27,6 +27,7 @@ BASE_PATH = os.environ.get("NEXT_PUBLIC_BASE_PATH", "/rockylens")
 
 DEPLOY_FOLDERS = [
     "blog",
+    "chinh-sach-bao-mat",
     "danh-cho-doi-tac",
     "kham-pha-trong-kinh",
     "cong-nghe",
@@ -41,6 +42,7 @@ DEPLOY_FOLDERS = [
     "images",
     "documents",
     "uploads",
+    "api",
 ]
 
 DEPLOY_FILES = [
@@ -48,14 +50,19 @@ DEPLOY_FILES = [
     "404.html",
     "robots.txt",
     "sitemap.xml",
+    "llms.txt",
+    "llms-full.txt",
     ".htaccess",
     "_redirects",
 ]
 
 
-def run_cmd(cmd, cwd=ROOT_DIR):
+def run_cmd(cmd, cwd=ROOT_DIR, env_vars=None):
     print(f"  > Executing: {cmd}")
-    res = subprocess.run(cmd, shell=True, cwd=cwd)
+    env = os.environ.copy()
+    if env_vars:
+        env.update(env_vars)
+    res = subprocess.run(cmd, shell=True, cwd=cwd, env=env)
     if res.returncode != 0:
         print(f"[ERROR] Command failed with code {res.returncode}: {cmd}")
         sys.exit(res.returncode)
@@ -100,7 +107,9 @@ def main():
         print(f"[ERROR] Deploy directory does not exist: {DEPLOY_DIR}")
         sys.exit(1)
 
-    print("[1/4] Running data & asset integrity checks...")
+    print("[1/4] Building RAG index, llms-full.txt & running data/asset integrity checks...")
+    run_cmd("node scripts/build_rag_index.mjs")
+    run_cmd("node scripts/build_llms_full.mjs")
     run_cmd("node scripts/check_site.mjs")
 
     if is_quick and os.path.exists(OUT_DIR):
@@ -108,7 +117,13 @@ def main():
     else:
         print("\n[2/4] Running Next.js static build (output -> out/)...")
         build_cmd = "npx.cmd next build" if sys.platform == "win32" else "npx next build"
-        run_cmd(build_cmd)
+        run_cmd(
+            build_cmd,
+            env_vars={
+                "NEXT_PUBLIC_BASE_PATH": BASE_PATH,
+                "NEXT_PUBLIC_CHAT_API_URL": "",
+            },
+        )
 
     print("\n[3/4] Copying compiled artifacts from out/ to Rocky-Deploy...")
     for folder in DEPLOY_FOLDERS:

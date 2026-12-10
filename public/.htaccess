@@ -45,6 +45,9 @@
   RewriteRule ^technology/?$ /cong-nghe/ [R=301,L]
   RewriteRule ^cong-nghe-quang-hoc/?$ /cong-nghe/ [R=301,L]
 
+  # 3b. AI CHAT RAG PROXY ENDPOINT (DirectAdmin PHP)
+  RewriteRule ^api/chat/?$ /api/chat.php [L]
+
   # 4. STATIC HTML ROUTING & 404 FALLBACK
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
@@ -52,4 +55,16 @@
   RewriteRule ^(.*)$ $1.html [L]
 
   ErrorDocument 404 /404.html
+</IfModule>
+
+<FilesMatch "^(config\.local\.php|\.env)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://www.youtube.com https://drive.google.com; connect-src 'self' https://openrouter.ai; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
 </IfModule>

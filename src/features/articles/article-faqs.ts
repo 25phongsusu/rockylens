@@ -1,129 +1,219 @@
 import { FAQItem } from '@/lib/seo/structured-data';
 
 export const articleFaqMap: Record<string, FAQItem[]> = {
-  'cong-nghe-kinh-lai-xe-driveshield': [
+  'so-sanh-chiet-suat-trong-kinh': [
     {
-      question: 'Vì sao đèn pha LED xe ngược chiều lại gây lóa mắt và mù tạm thời?',
+      question: 'Chiết suất tròng kính là gì và tại sao chiết suất cao lại mỏng hơn?',
       answer:
-        'Đèn LED xe hơi hiện đại có đỉnh phát xạ tập trung tại bước sóng xanh 450nm với mức tán xạ cao gấp 10 lần đèn Halogen, tạo ra quầng hào quang che khuất tầm nhìn và khiến đồng tử mất 1.5 - 3 giây để phục hồi thị lực.',
+        'Chiết suất (n) thể hiện khả năng bẻ cong ánh sáng của vật liệu tròng. Chiết suất càng cao (1.56, 1.60, 1.67, 1.74) thì tròng càng cần ít độ cong bề mặt để đạt cùng một độ cận hoặc viễn, giúp mép kính mỏng hơn khoảng 20% đến 45% và nhẹ hơn trên sống mũi.',
     },
     {
-      question: 'Công nghệ Rocky DriveShield lọc ánh sáng chói như thế nào?',
+      question: 'Cận bao nhiêu độ thì nên chuyển từ 1.56 lên 1.60 MR-8 hoặc 1.67?',
       answer:
-        'DriveShield sử dụng màng phủ lọc quang phổ chọn lọc Multi-Matrix, hấp thụ dải bước sóng 440 - 460nm của đèn LED pha mà vẫn cho 92% ánh sáng khả kiến an toàn đi qua để quan sát rõ vạch kẻ đường và biển báo giao thông.',
+        'Dưới -2.50 Diop bạn có thể dùng 1.56 nếu lắp gọng nguyên khung. Từ -2.50 đến -5.00 Diop nên chọn 1.60 MR-8 (Abbe 41, dẻo dai chịu lực). Từ -4.50 đến -8.00 Diop nên chọn 1.67 để mép tròng gọn, và trên -7.00 Diop nên dùng 1.74.',
     },
     {
-      question: 'Tròng kính lái xe Rocky DriveShield có đi mưa được không?',
+      question: 'Nếu cận nhẹ -1.00 Diop nhưng thích gọng khoan không viền thì chọn chiết suất nào?',
       answer:
-        'Có. Tròng được phủ lớp Nano SHMC siêu kỵ nước giúp giọt nước mưa trôi tuột tức thì, không đọng màng nước làm nhòe hình ảnh khi lái xe máy hoặc nhìn qua kính chắn gió ô tô.',
-    },
-  ],
-
-  'giai-phap-chong-anh-sang-xanh-uv420': [
-    {
-      question: 'Ánh sáng xanh có thực sự gây hại cho mắt không?',
-      answer:
-        'Ánh sáng xanh tím nguy hại (380 - 420nm) mang năng lượng cao xuyên sâu vào võng mạc gây thoái hóa điểm vàng và mỏi mắt kỹ thuật số. Ngược lại, ánh sáng xanh ngọc (455 - 495nm) là ánh sáng có lợi giúp điều hòa nhịp sinh học và giấc ngủ tự nhiên.',
-    },
-    {
-      question: 'Tròng kính Rocky BlueCut UV420 khác gì so với tròng phủ phản xạ thông thường?',
-      answer:
-        'Rocky BlueCut ứng dụng công nghệ phôi Monomer UV420 hấp thụ trực tiếp ánh sáng xanh từ bên trong vật liệu, hạn chế tối đa hiện tượng ám vàng hình ảnh và không bị phản chiếu ánh xanh tím lòe loẹt khi chụp ảnh.',
-    },
-    {
-      question: 'Dân thiết kế đồ họa có nên đeo kính chống ánh sáng xanh không?',
-      answer:
-        'Nên chọn dòng tròng BlueCut trong suốt chuẩn màu như Rocky 1.56 BlueCut SHMC với độ truyền quang 99.8% để bảo vệ mắt mà không làm sai lệch sắc độ màu sắc thiết kế đồ họa.',
-    },
-  ],
-
-  'co-che-hoat-dong-trong-doi-mau': [
-    {
-      question: 'Tròng kính đổi màu hoạt động dựa trên cơ chế nào?',
-      answer:
-        'Dưới tác động của tia tử ngoại UV ngoài trời (300 - 400nm), hàng tỷ phân tử quang học nhạy cảm trên tròng kính xoay chuyển cấu trúc không gian để hấp thụ ánh sáng, giúp tròng chuyển sang màu râm sau 30 - 45 giây và nhả về trong suốt khi vào bóng râm.',
-    },
-    {
-      question: 'Vì sao tròng kính đổi màu thông thường không đổi màu đậm trong ô tô?',
-      answer:
-        'Kính chắn gió ô tô hiện đại đã cản 98 - 99% tia UV nên tròng đổi màu chỉ kích hoạt nhẹ. Người lái xe ô tô nên kết hợp dòng chuyên dụng phân cực hoặc tròng lái xe Rocky DriveShield.',
-    },
-    {
-      question: 'Công nghệ phủ xoay Spin-Coating trên tròng Rocky Trendy có ưu điểm gì?',
-      answer:
-        'Phủ xoay Spin-Coating tạo lớp đổi màu mỏng đều tuyệt đối trên bề mặt, giúp màu sắc đồng nhất 100% không bị đậm viền nhạt tâm (hiệu ứng mắt gấu trúc) và tốc độ nhả màu nhanh gấp đôi tròng trộn phôi.',
+        'Bạn vẫn nên chọn phôi 1.60 MR-8 thay vì 1.56. Vật liệu 1.56 khá giòn quanh lỗ khoan ốc nên dễ bị nứt chân chim, còn MR-8 có độ đàn hồi cao giúp giữ chặt chân ốc khi đeo và tháo kính.',
     },
   ],
 
   'kiem-soat-can-thi-tre-em-myocontrol': [
     {
-      question: 'Hiện tượng viễn thị chu biên là gì và tại sao làm tăng độ cận ở trẻ?',
+      question: 'Vì sao trẻ đeo kính cận thông thường mà độ vẫn tăng nhanh mỗi năm?',
       answer:
-        'Khi trẻ đeo kính đơn tròng thông thường, hình ảnh ở vùng rìa chu biên võng mạc bị hội tụ phía sau võng mạc, kích thích trục nhãn cầu dài ra và khiến độ cận tiến triển nhanh từ 0.75 - 1.50 Diop mỗi năm.',
+        'Kính đơn tròng thường chỉnh nét ở trung tâm võng mạc, nhưng hình ảnh ở vùng rìa chu biên lại rơi ra phía sau võng mạc (viễn thị chu biên). Ở trẻ từ 6–16 tuổi đang phát triển, tín hiệu này kích thích trục nhãn cầu dài ra và làm độ cận tăng nhanh 0.75–1.50 Diop/năm.',
     },
     {
-      question: 'Thấu kính vi điểm D.I.M.S của Rocky MyoControl giúp hãm độ cận thế nào?',
+      question: 'Thấu kính D.I.M.S của Rocky MyoControl hỗ trợ hãm độ cận ra sao?',
       answer:
-        'Vùng chu biên của tròng tích hợp hàng trăm vi thấu kính tổ ong tạo tiêu điểm liên tục phía trước võng mạc, hoạt động như chiếc phanh sinh học giúp giảm tốc độ tăng độ cận từ 50% đến 60% theo kiểm chứng lâm sàng.',
+        'Vùng trung tâm đường kính 9mm giúp trẻ nhìn rõ bảng, còn vùng chu biên tích hợp mạng vi thấu kính +3.50 Diop đưa tiêu điểm rìa về phía trước võng mạc. Các dữ liệu lâm sàng cho thấy thiết kế D.I.M.S giúp làm chậm tốc độ tăng độ cận trung bình 50% đến 60% so với kính đơn tròng.',
     },
     {
-      question: 'Trẻ mấy tuổi thì nên bắt đầu sử dụng kính kiểm soát cận thị?',
+      question: 'Trẻ mấy tuổi và tăng độ bao nhiêu thì nên cân nhắc kính kiểm soát cận thị?',
       answer:
-        'Trẻ em từ 6 đến 16 tuổi trong giai đoạn phát triển thể chất nhanh và có tốc độ tăng độ cận trên 0.50 Diop/năm nên được thăm khám và chỉ định dùng tròng kiểm soát cận thị sớm.',
+        'Phụ huynh nên đưa trẻ 6–16 tuổi đi khám bác sĩ nhãn khoa nếu thấy độ cận tăng từ 0.50 Diop/năm trở lên. Ngoài đeo kính đúng tâm, nên cho trẻ hoạt động ngoài trời 90–120 phút/ngày và tái khám mỗi 3–6 tháng.',
+    },
+  ],
+
+  'cach-doc-don-kinh-can-vien-loan-sph-cyl-pd': [
+    {
+      question: 'OD, OS và SPH, CYL, AXIS trên phiếu đo mắt nghĩa là gì?',
+      answer:
+        'OD là mắt phải, OS là mắt trái. SPH là độ cầu (dấu trừ "-" là cận thị, dấu cộng "+" là viễn thị). CYL là độ loạn thị đi kèm, còn AXIS (1–180°) là góc trục loạn để kỹ thuật viên xoay đúng hướng khi mài lắp tròng.',
+    },
+    {
+      question: 'Tại sao cột AXIS để trống khi không có độ loạn CYL?',
+      answer:
+        'AXIS chỉ xác định góc hướng cho độ loạn thị. Nếu mắt bạn chỉ cận hoặc viễn thuần túy (CYL = 0.00) thì không cần thông số trục AXIS.',
+    },
+    {
+      question: 'Khoảng cách đồng tử PD ảnh hưởng thế nào khi cắt kính mới?',
+      answer:
+        'PD (thường 58–68mm ở người lớn) là khoảng cách giữa hai tâm con ngươi. Nếu kỹ thuật viên lắp tâm quang học của tròng lệch so với PD thật của bạn, bạn dễ bị nhức đầu, mỏi mắt hoặc cảm giác nền đất bị nghiêng khi đeo kính.',
+    },
+  ],
+
+  'chon-trong-kinh-cho-gong-khoan-khong-vien-va-gong-manh': [
+    {
+      question: 'Vì sao không nên dùng tròng 1.56 để làm kính gọng khoan bắt ốc?',
+      answer:
+        'Phôi nhựa 1.56 thông thường có cấu trúc giòn. Với gọng khoan, toàn bộ lực giữ kính dồn vào hai lỗ khoan nhỏ ở mép tròng nên tròng 1.56 rất dễ bị nứt chân ốc hoặc mẻ viền sau thời gian ngắn sử dụng.',
+    },
+    {
+      question: 'Giữa 1.60 MR-8 và 1.59 Polycarbonate, loại nào hợp cho gọng khoan hơn?',
+      answer:
+        'Cả hai đều chịu va đập tốt, nhưng 1.60 MR-8 (Mitsui Nhật Bản) có chỉ số Abbe đạt 41 nên hình ảnh sắc nét và ít viền màu cầu vồng hơn so với Polycarbonate (Abbe 30), rất hợp cho người làm văn phòng và người lớn đeo hằng ngày.',
+    },
+    {
+      question: 'Cận nhẹ dưới -1.50 Diop lắp gọng khoan có bị mỏng quá tại lỗ ốc không?',
+      answer:
+        'Khi gia công gọng khoan cho người cận nhẹ, kỹ thuật viên sẽ điều chỉnh độ dày mép phôi tối thiểu khoảng 1.8–2.0mm tại vị trí khoan để chân ốc bám chắc và không bị rơ lỏng.',
+    },
+  ],
+
+  'giai-phap-chong-anh-sang-xanh-uv420': [
+    {
+      question: 'Ánh sáng xanh từ màn hình có phải loại nào cũng có hại cho mắt?',
+      answer:
+        'Không. Chỉ dải ánh sáng xanh tím năng lượng cao (380–420nm) mới góp phần gây mỏi mắt kỹ thuật số và áp lực oxy hóa lên võng mạc. Còn dải ánh sáng xanh ngọc (455–495nm) giúp điều hòa nhịp sinh học và giữ sự tỉnh táo ban ngày.',
+    },
+    {
+      question: 'Tròng Rocky BlueCut UV420 có bị ngả vàng hay chói tím khi chụp ảnh không?',
+      answer:
+        'Tròng dùng phôi hấp thụ Monomer UV420 từ bên trong vật liệu nên giữ độ truyền quang tới 99.8%, hạn chế tối đa hiện tượng ngả vàng và không tạo ánh phản chiếu tím gắt khi bạn gọi video hay chụp ảnh.',
+    },
+    {
+      question: 'Người làm thiết kế đồ họa cần chuẩn màu nên chọn dòng tròng nào?',
+      answer:
+        'Designer nên chọn dòng chống ánh sáng xanh trong suốt không đổi màu như Rocky 1.56 BlueCut SHMC hoặc 1.67 Ultra Thin BlueCut để bảo vệ mắt mà vẫn giữ sắc độ màu thiết kế trung thực.',
+    },
+  ],
+
+  'cong-nghe-kinh-lai-xe-driveshield': [
+    {
+      question: 'Vì sao đèn pha LED xe ngược chiều lại dễ gây lóa mắt vào ban đêm?',
+      answer:
+        'Đèn LED xe đời mới có đỉnh phát xạ mạnh ở bước sóng xanh 450nm với độ tán xạ cao gấp khoảng 10 lần đèn Halogen vàng, tạo quầng sáng che mờ vật cản và làm đồng tử mất 1.5–3 giây để hồi phục thị lực.',
+    },
+    {
+      question: 'Tròng Rocky DriveShield có làm tối khung cảnh khi chạy đường ít đèn không?',
+      answer:
+        'Không. Khác với kính nhuộm vàng đậm làm giảm sáng, màng phủ Multi-Matrix của DriveShield chỉ lọc chọn lọc dải chói 440–460nm và vẫn cho 92% ánh sáng an toàn đi qua để bạn nhìn rõ vạch đường và biển báo.',
+    },
+    {
+      question: 'Đeo kính DriveShield đi xe máy trời mưa ban đêm có bị đọng nước không?',
+      answer:
+        'Tròng được phủ lớp Nano SHMC kỵ nước (góc tiếp xúc >115°) giúp giọt nước mưa gom tròn và trôi nhanh khỏi bề mặt, hạn chế tình trạng màng nước gây nhòe đèn xe.',
+    },
+  ],
+
+  'co-che-hoat-dong-trong-doi-mau': [
+    {
+      question: 'Tròng kính đổi màu mất bao lâu để sẫm lại ngoài nắng và nhả trong khi vào nhà?',
+      answer:
+        'Khi ra trời nắng có tia UV (300–400nm), tròng bắt đầu sẫm màu rõ sau 30 đến 45 giây. Khi quay lại trong nhà hoặc bóng râm, tròng trở về trạng thái trong suốt trong khoảng 2 đến 5 phút.',
+    },
+    {
+      question: 'Vì sao công nghệ phủ xoay Spin-Coating lại đều màu hơn tròng trộn phôi cũ?',
+      answer:
+        'Tròng trộn phôi cũ có nồng độ hạt đổi màu dày hơn ở mép ngoài nên người cận nặng dễ bị viền đen giữa nhạt. Phủ xoay Spin-Coating dàn lớp quang hóa siêu mỏng đều khắp mặt trước nên tròng lên màu đồng nhất và nhả màu nhanh hơn gấp đôi.',
+    },
+    {
+      question: 'Tại sao ngồi trong ô tô kính đổi màu không tối đậm như ngoài trời?',
+      answer:
+        'Kính chắn gió ô tô hiện đại đã chặn 98–99% tia UV, nên tròng đổi màu tiêu chuẩn chỉ kích hoạt nhẹ trong cabin. Nếu hay lái ô tô ban ngày, bạn nên dùng thêm kính râm cận phân cực Polarized.',
+    },
+  ],
+
+  'kinh-ram-can-va-trong-phan-cuc-polarized-di-nang': [
+    {
+      question: 'Tròng phân cực Polarized khác gì kính râm cận nhuộm màu thông thường?',
+      answer:
+        'Kính râm nhuộm màu chỉ làm tối dịu ánh sáng chung, còn tròng Polarized có thêm lớp phim lọc theo phương dọc giúp triệt tiêu tới 99% tia sáng chói nằm ngang phản xạ từ mặt đường nhựa, kính lái ô tô và mặt nước.',
+    },
+    {
+      question: 'Lái xe ô tô ban ngày nên chọn kính đổi màu hay tròng phân cực Polarized có độ?',
+      answer:
+        'Nên chọn tròng phân cực Polarized có độ. Kính lái ô tô chặn tia UV khiến tròng đổi màu không sẫm đậm được, trong khi Polarized luôn giữ độ râm ổn định và cắt bóng lóa táp-lô trên kính chắn gió.',
+    },
+    {
+      question: 'Nên chọn kính râm cận màu khói (Grey) hay màu nâu trà (Brown) để ít sai màu?',
+      answer:
+        'Màu khói (Grey) giữ độ trung thực màu sắc tốt nhất cho đèn giao thông và bảng hiệu khi lái xe. Màu nâu trà (Brown) giúp tăng độ tương phản khi chạy đường đồi núi hoặc trời nhiều mây.',
     },
   ],
 
   'khi-nao-nen-dung-kinh-da-trong': [
     {
-      question: 'Lão thị là gì và xuất hiện ở độ tuổi nào?',
+      question: 'Lão thị là gì và thường bắt đầu ở độ tuổi nào?',
       answer:
-        'Lão thị là quá trình lão hóa sinh lý tự nhiên khi thể thủy tinh xơ cứng sau tuổi 40, khiến mắt mất khả năng điều tiết để nhìn rõ các vật ở cự ly gần như màn hình điện thoại hoặc sách báo.',
+        'Lão thị là quá trình lão hóa tự nhiên của thể thủy tinh từ sau tuổi 40, làm mắt giảm khả năng điều tiết ở cự ly gần 30–40cm như đọc chữ nhỏ trên điện thoại, sách báo hoặc hóa đơn.',
     },
     {
-      question: 'Kính đa tròng kỹ thuật số Freeform khác gì so với kính hai tròng có lằn ngấn?',
+      question: 'Kính đa tròng Freeform HD khác gì kính hai tròng có đường lằn ngang?',
       answer:
-        'Đa tròng Freeform loại bỏ đường phân cách ngang, chuyển tiếp êm ái giữa 3 vùng nhìn Xa - Trung gian - Gần, không bị nhảy ảnh gây chóng mặt khi đi cầu thang và giữ nét thẩm mỹ trẻ trung.',
+        'Đa tròng Freeform tích hợp liền mạch cả 3 vùng nhìn Xa – Trung gian (máy tính 60–80cm) – Gần (đọc sách) trên mặt tròng trơn nhẵn, không có vạch phân cách lộ tuổi và hạn chế hiện tượng nhảy hình khi bước cầu thang.',
     },
     {
-      question: 'Người mới đeo kính đa tròng mất bao lâu để làm quen?',
+      question: 'Gọng kính dáng dẹt hoặc nhỏ có cắt được kính đa tròng không?',
       answer:
-        'Với công nghệ phay kỹ thuật số Freeform HD của Rocky tối ưu theo cự ly đồng tử và gọng kính, người đeo thường thích nghi êm ái chỉ sau 24 đến 48 giờ.',
-    },
-  ],
-
-  'so-sanh-chiet-suat-trong-kinh': [
-    {
-      question: 'Chiết suất tròng kính là gì và tại sao chiết suất cao lại mỏng hơn?',
-      answer:
-        'Chiết suất (n) là khả năng bẻ cong ánh sáng của vật liệu. Chiết suất càng cao thì tròng kính càng cần ít độ cong bề mặt để đạt cùng độ cận, giúp tròng mỏng hơn 20% đến 45% và nhẹ hơn đáng kể.',
-    },
-    {
-      question: 'Vật liệu 1.60 MR-8 có gì đặc biệt?',
-      answer:
-        'MR-8 từ tập đoàn Mitsui Chemicals (Nhật Bản) có chỉ số Abbe cao 41 cho độ nét quang học vượt trội và độ dẻo dai cơ học cực lớn, là lựa chọn tiêu chuẩn bắt buộc cho gọng khoan ốc không vành.',
-    },
-    {
-      question: 'Khi nào nên dùng tròng kính chiết suất 1.74 siêu mỏng?',
-      answer:
-        'Tròng 1.74 Aspheric dành riêng cho người có độ cận nặng từ -7.00 Diop trở lên, giúp giảm tối đa độ dày mép kính và loại bỏ tình trạng mắt bị thu nhỏ khi nhìn từ bên ngoài.',
+        'Có. Bạn có thể chọn dòng kính đa tròng hành lang ngắn Rocky Progressive Short Corridor được thiết kế thu gọn vùng chuyển tiếp để phù hợp với gọng tròng thấp mà vẫn giữ đủ vùng đọc sách.',
     },
   ],
 
   'huong-dan-ve-sinh-bao-quan-trong-kinh': [
     {
-      question: 'Tại sao không nên lau tròng kính bằng vạt áo hoặc khăn giấy?',
+      question: 'Vì sao lau kính bằng vạt áo hoặc khăn giấy lại làm tròng nhanh trầy?',
       answer:
-        'Vạt áo và khăn giấy chứa sợi thô và bột gỗ vi khoáng cứng sẽ hoạt động như giấy nhám, tạo ra các vết trầy xước chân chim phá hủy lớp phủ nano chống phản quang của tròng.',
+        'Sợi vải thô, bột gỗ trong khăn giấy cùng hạt bụi mịn bám sẵn trên kính hoạt động như giấy nhám, tạo ra hàng loạt vết xước chân chim làm hỏng lớp phủ chống phản quang.',
     },
     {
-      question: 'Nhiệt độ cao ảnh hưởng đến tròng kính như thế nào?',
+      question: 'Có nên rửa mắt kính bằng nước rửa chén hoặc cồn 70 độ không?',
       answer:
-        'Để kính trong cốp xe, taplo ô tô phơi nắng hoặc phòng xông hơi trên 60°C làm lớp màng phủ kim loại co giãn lệch pha so với phôi nhựa hữu cơ, gây nứt rạn chân chim không thể phục hồi.',
+        'Không nên. Cồn mạnh và nước rửa chén có tính kiềm cao dễ làm ăn mòn lớp phủ nano SHMC. Cách an toàn nhất là xả qua nước mát rồi dùng nước rửa kính chuyên dụng (hoặc xà phòng dịu nhẹ pH trung tính) và thấm khô bằng khăn Microfiber.',
     },
     {
-      question: 'Cách vệ sinh tròng kính chuẩn y khoa hàng ngày là gì?',
+      question: 'Để kính trên táp-lô ô tô hoặc cốp xe máy có hại gì không?',
       answer:
-        'Xả bụi bẩn dưới vòi nước chảy nhẹ, rửa bằng xà phòng trung tính pha loãng hoặc nước rửa kính chuyên dụng, sau đó thấm khô nhẹ nhàng bằng khăn vi sợi Microfiber mềm.',
+        'Nhiệt độ trong cốp xe hoặc táp-lô phơi nắng có thể vượt 60°C, khiến phôi nhựa và lớp màng phủ kim loại giãn nở không đều dẫn đến nứt rạn váng bề mặt không thể phục hồi.',
+    },
+  ],
+
+  'moi-mat-khi-deo-kinh-moi-nguyen-nhan-va-cach-thich-nghi': [
+    {
+      question: 'Đeo kính mới bị chóng mặt, thấy nền đất hơi cong có bình thường không?',
+      answer:
+        'Khi mới tăng độ, đổi trục loạn hoặc chuyển lên chiết suất mỏng hơn (như 1.60 / 1.67 Aspheric), não bộ thường cần từ 3 đến 7 ngày để làm quen với kích thước và độ sắc nét mới. Cảm giác bồng bềnh nhẹ sẽ giảm dần sau vài ngày.',
+    },
+    {
+      question: 'Làm sao để làm quen cặp kính mới nhanh hơn mà đỡ nhức đầu?',
+      answer:
+        'Hãy bắt đầu đeo kính mới vào buổi sáng khi mắt còn khỏe và đeo liên tục, tránh tháo ra đổi qua lại với kính cũ. Nếu lần đầu đeo đa tròng, hãy tập xoay nhẹ mũi theo hướng nhìn thay vì liếc ngang quá mạnh.',
+    },
+    {
+      question: 'Đeo kính mới bao lâu không đỡ thì nên quay lại tiệm kiểm tra?',
+      answer:
+        'Nếu sau 5 đến 7 ngày đeo đều đặn mà vẫn thấy nhòe chữ, nhìn hai hình, đau hốc mắt hoặc chóng mặt nhiều khi đi lại, hãy mang cả kính mới và kính cũ quay lại cửa hàng hoặc phòng khám để đo lại tâm đồng tử PD, trục loạn AXIS và độ cân của gọng.',
+    },
+  ],
+
+  'bao-lau-nen-do-mat-va-thay-trong-kinh-mot-lan': [
+    {
+      question: 'Người trưởng thành và trẻ em bao lâu nên đi đo mắt một lần?',
+      answer:
+        'Trẻ em và học sinh 6–16 tuổi nên đo kiểm tra thị lực mỗi 3–6 tháng vì độ cận thay đổi nhanh. Người trưởng thành và người trên 40 tuổi nên đo mắt định kỳ mỗi 6–12 tháng.',
+    },
+    {
+      question: 'Tuổi thọ trung bình của một cặp tròng kính là bao lâu?',
+      answer:
+        'Với người lớn có độ khúc xạ ổn định và giữ gìn tốt, tròng kính thường cho chất lượng quang học tốt trong khoảng 1.5 đến 2.5 năm trước khi lớp phủ bị hao mòn tự nhiên hoặc độ mắt thay đổi.',
+    },
+    {
+      question: 'Những dấu hiệu nào cho thấy cần thay tròng kính ngay dù gọng chưa hỏng?',
+      answer:
+        'Bạn nên thay tròng khi thấy: phải nheo mắt nhìn bảng/biển báo xa, tròng có nhiều vết xước ngay tâm nhìn, lớp váng bị rạn mạng nhện hoặc loang ố lau không sạch, tròng ngả vàng đục hoặc đèn xe ban đêm bị lóa quầng mạnh hơn trước.',
     },
   ],
 };

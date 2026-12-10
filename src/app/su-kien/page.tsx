@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import { Sparkles, Calendar, Award, Users, HeartHandshake } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import EventsView from '@/features/events/EventsView';
 import { constructMetadata } from '@/lib/seo/metadata';
@@ -80,9 +80,9 @@ export default function EventsPage() {
       {/* ========================================================= */}
       {/* 2. MAIN EVENTS & GALLERY COMPONENT                        */}
       {/* ========================================================= */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <EventsView />
-      </main>
+      </section>
     </div>
   );
 }

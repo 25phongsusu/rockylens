@@ -37,17 +37,21 @@ export interface SiteConfig {
     youtube?: string;
     linkedin?: string;
   };
+  apps: {
+    googlePlay: string;
+    appStore: string;
+  };
 }
 
 const resolvedUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.NEXT_PUBLIC_BASE_PATH === '/rockylens' || process.env.NODE_ENV === 'production'
+  (process.env.NEXT_PUBLIC_BASE_PATH === '/rockylens'
     ? 'https://25phongsusu.github.io/rockylens'
     : 'https://rockylens.com');
 
 export const siteConfig: SiteConfig = {
   name: 'Rocky Lens',
-  legalName: 'Công ty Cổ phần Clearly Vietnam',
+  legalName: 'Công ty TNHH Tầm Nhìn Sáng Việt Nam',
   shortName: 'Rocky Lens',
   domain: 'rockylens.com',
   url: resolvedUrl,
@@ -69,10 +73,15 @@ export const siteConfig: SiteConfig = {
   },
   addresses: [
     {
-      title: 'Văn phòng TP. Hồ Chí Minh',
-      street: 'TP. Hồ Chí Minh & Hà Nội',
+      title: 'Văn phòng & Tổng kho TP. Hồ Chí Minh',
+      street: 'Trung tâm phân phối khu vực miền Nam',
       city: 'TP. Hồ Chí Minh',
       isPrimary: true,
+    },
+    {
+      title: 'Văn phòng & Tổng kho Hà Nội',
+      street: 'Trung tâm phân phối khu vực miền Bắc',
+      city: 'Hà Nội',
     },
   ],
   colors: {
@@ -82,6 +91,11 @@ export const siteConfig: SiteConfig = {
     accentGold: 'var(--button-start)',
   },
   social: {
-    facebook: 'https://facebook.com/rockylensvietnam',
+    facebook: 'https://www.facebook.com/rockylensvietnam',
+    youtube: 'https://www.youtube.com/@RockyLens',
+  },
+  apps: {
+    googlePlay: 'https://play.google.com/store/apps/details?id=com.eggstech.rocky.app',
+    appStore: 'https://apps.apple.com/vn/app/rocky/id6749456460',
   },
 };

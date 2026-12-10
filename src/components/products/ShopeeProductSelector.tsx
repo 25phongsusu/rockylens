@@ -7,6 +7,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import { Product } from '@/features/products/product-types';
+import { siteConfig } from '@/config/site';
 import {
   getProductPricingConfig,
   getProductTheme,
@@ -183,6 +184,7 @@ export default function ShopeeProductSelector({ product }: ShopeeProductSelector
                       <button
                         key={opt.id}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => handleSelectOption(group.id, opt.id)}
                         className={`p-3 rounded-xl border text-left transition-all cursor-pointer relative flex flex-col justify-between ${
                           isSelected
@@ -308,7 +310,7 @@ export default function ShopeeProductSelector({ product }: ShopeeProductSelector
         <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2 px-1 pt-1">
           <span>Đo khúc xạ thị lực &amp; cắt mài chuẩn tâm miễn phí tại hệ thống đại lý</span>
           <span className="text-slate-400 font-medium hidden sm:inline">
-            Phân phối bởi Clearly Vietnam Co., LTD
+            Phân phối bởi {siteConfig.legalName}
           </span>
         </div>
       </div>

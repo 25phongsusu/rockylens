@@ -1,33 +1,61 @@
 import { siteConfig } from '@/config/site';
 import { Product } from '@/features/products/product-types';
 import { Article } from '@/features/articles/article-types';
+import { getProductPriceRange } from '@/features/products/pricing-matrix';
 
 export interface FAQItem {
   question: string;
   answer: string;
 }
 
+export const CANADIAN_OPTICIANS = [
+  {
+    name: 'Thao Nguyen',
+    role: 'Registered Optician (Canada)',
+    credential: 'The College of Opticians of Ontario (COO)',
+    certImage: '/images/bangkhen/11.jpg',
+  },
+  {
+    name: 'Ha Vu',
+    role: 'Registered Optician (Canada)',
+    credential: 'The College of Opticians of Ontario (COO)',
+    certImage: '/images/bangkhen/12.jpg',
+  },
+  {
+    name: 'Tan Dang',
+    role: 'Registered Optician (Canada)',
+    credential: 'The College of Opticians of Ontario (COO)',
+    certImage: '/images/bangkhen/13.jpg',
+  },
+  {
+    name: 'Tiep Truong',
+    role: 'Registered Optician (Canada)',
+    credential: 'The College of Opticians of Ontario (COO) & NACOR',
+    certImage: '/images/bangkhen/14.jpg',
+  },
+] as const;
+
 /**
- * Enhanced MedicalBusiness & Optician Schema for Rocky Lens & Clearly Vietnam
- * Generative Engine Optimization (GEO): Identifies the entity as a certified optical & medical business
+ * Enhanced MedicalBusiness & Optician Schema for Rocky Lens & Công ty TNHH Tầm Nhìn Sáng Việt Nam
  */
 export function organizationSchema() {
+  const baseUrl = siteConfig.url.replace(/\/+$/, '');
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'Optician', 'MedicalBusiness'],
-    '@id': `${siteConfig.url}/#organization`,
+    '@id': `${baseUrl}/#organization`,
     name: 'Rocky Lens Vietnam',
     alternateName: [
       'Rocky Lens',
       'Tròng Kính Rocky',
-      'Clearly Vietnam',
-      'Công ty Cổ phần Clearly Vietnam',
       'Rocky Canada Opticians',
+      'Công ty TNHH Tầm Nhìn Sáng Việt Nam',
+      'Clearly Vietnam',
     ],
     legalName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/assets/logo_rocky_transparent.png`,
-    image: `${siteConfig.url}/assets/og-banner.jpg`,
+    logo: `${baseUrl}/assets/logo_rocky_transparent.png`,
+    image: `${baseUrl}/assets/og-banner.jpg`,
     description: siteConfig.description,
     telephone: '+84933102653',
     email: siteConfig.emails.contact,
@@ -36,6 +64,14 @@ export function organizationSchema() {
     currenciesAccepted: 'VND',
     paymentAccepted: 'Cash, Credit Card, Bank Transfer',
     medicalSpecialty: 'https://schema.org/Optometry',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+84933102653',
+      email: siteConfig.emails.contact,
+      contactType: 'customer service',
+      areaServed: 'VN',
+      availableLanguage: 'Vietnamese',
+    },
     knowsAbout: [
       'Ophthalmic Lens',
       'Tròng kính thuốc quang học',
@@ -63,25 +99,62 @@ export function organizationSchema() {
       addressLocality: addr.city,
       addressCountry: 'VN',
     })),
-    sameAs: [siteConfig.social.facebook].filter(Boolean),
+    sameAs: [
+      siteConfig.social.facebook,
+      siteConfig.social.youtube,
+      siteConfig.apps.googlePlay,
+      siteConfig.apps.appStore,
+    ].filter(Boolean),
+  };
+}
+
+export function opticianTeamSchema() {
+  const baseUrl = siteConfig.url.replace(/\/+$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': CANADIAN_OPTICIANS.map((opt, idx) => ({
+      '@type': 'Person',
+      '@id': `${baseUrl}/ve-chung-toi/#optician-${idx + 1}`,
+      name: opt.name,
+      jobTitle: opt.role,
+      hasCredential: {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'Optical License',
+        name: opt.credential,
+      },
+      worksFor: {
+        '@id': `${baseUrl}/#organization`,
+      },
+      url: `${baseUrl}/ve-chung-toi/#doi-ngu-chuyen-gia`,
+    })),
   };
 }
 
 export function websiteSchema() {
+  const baseUrl = siteConfig.url.replace(/\/+$/, '');
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': `${siteConfig.url}/#website`,
+    '@id': `${baseUrl}/#website`,
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.slogan,
     publisher: {
-      '@id': `${siteConfig.url}/#organization`,
+      '@id': `${baseUrl}/#organization`,
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${baseUrl}/trong-kinh/?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
     },
   };
 }
 
 export function breadcrumbSchema(items: { name: string; url: string }[]) {
+  const baseUrl = siteConfig.url.replace(/\/+$/, '');
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -89,25 +162,59 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: `${siteConfig.url}${item.url.startsWith('/') ? item.url : `/${item.url}`}`,
+      item: `${baseUrl}${item.url.startsWith('/') ? item.url : `/${item.url}`}`,
     })),
   };
 }
 
 /**
- * Enhanced Product & MedicalDevice Schema for Rocky Ophthalmic Lenses
- * Allows AI search engines (Perplexity, ChatGPT, SGE) to index medical properties, refractive indices, and coatings
+ * Product & MedicalDevice Schema for Rocky Ophthalmic Lenses
  */
 export function productSchema(product: Product) {
-  const price = product.price || 300000;
+  const baseUrl = siteConfig.url.replace(/\/+$/, '');
+  const productUrl = `${baseUrl}/trong-kinh/${product.slug}/`;
+  const priceRange = getProductPriceRange(product.slug);
+
+  let offers: Record<string, unknown> | undefined;
+  if (priceRange && priceRange.lowPrice !== priceRange.highPrice) {
+    offers = {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'VND',
+      lowPrice: priceRange.lowPrice,
+      highPrice: priceRange.highPrice,
+      offerCount: priceRange.offerCount,
+      availability: 'https://schema.org/InStock',
+      url: productUrl,
+      seller: {
+        '@type': 'Organization',
+        name: siteConfig.legalName,
+      },
+    };
+  } else {
+    const unitPrice = priceRange?.lowPrice ?? product.price;
+    if (typeof unitPrice === 'number' && unitPrice > 0) {
+      offers = {
+        '@type': 'Offer',
+        priceCurrency: 'VND',
+        price: unitPrice,
+        availability: 'https://schema.org/InStock',
+        url: productUrl,
+        seller: {
+          '@type': 'Organization',
+          name: siteConfig.legalName,
+        },
+      };
+    }
+  }
 
   return {
     '@context': 'https://schema.org',
-    '@type': ['Product', 'IndividualProduct'],
+    '@type': 'Product',
     additionalType: 'https://schema.org/MedicalDevice',
     name: product.name,
     description: product.shortDescription,
-    image: product.images.map((img) => `${siteConfig.url}${img}`),
+    url: productUrl,
+    image: product.images.map((img) => `${baseUrl}${img}`),
     sku: product.specifications.sku || product.id,
     mpn: product.id,
     brand: {
@@ -148,53 +255,57 @@ export function productSchema(product: Product) {
       {
         '@type': 'PropertyValue',
         name: 'Tiêu chuẩn chất lượng (Compliance Standards)',
-        value: 'ISO 9001:2015, CE Marking, FDA Standard',
+        value: 'ISO 13485:2016, ISO 9001:2015, CE Marking, FDA Standard',
       },
     ],
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'VND',
-      price: price,
-      availability: 'https://schema.org/InStock',
-      seller: {
-        '@type': 'Organization',
-        name: 'Công ty Cổ phần Clearly Vietnam',
-      },
-    },
+    ...(offers ? { offers } : {}),
   };
 }
 
 export function articleSchema(article: Article) {
+  const baseUrl = siteConfig.url.replace(/\/+$/, '');
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.title,
     description: article.description,
-    image: `${siteConfig.url}${article.coverImage}`,
+    inLanguage: 'vi-VN',
+    image: `${baseUrl}${article.coverImage}`,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     author: {
       '@type': 'Person',
-      name: article.author || 'Chuyên viên Khúc xạ Rocky Lens',
+      name: 'Thao Nguyen',
+      jobTitle: 'Registered Optician — The College of Opticians of Ontario (Canada)',
+      url: `${baseUrl}/ve-chung-toi/#doi-ngu-chuyen-gia`,
+      worksFor: {
+        '@id': `${baseUrl}/#organization`,
+      },
+    },
+    reviewedBy: {
+      '@type': 'Person',
+      name: 'Tiep Truong',
+      jobTitle: 'Registered Optician — The College of Opticians of Ontario & NACOR',
+      url: `${baseUrl}/ve-chung-toi/#doi-ngu-chuyen-gia`,
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${baseUrl}/#organization`,
       name: 'Rocky Canada Opticians',
       logo: {
         '@type': 'ImageObject',
-        url: `${siteConfig.url}/images/brands/partner-Artboard 1.png`,
+        url: `${baseUrl}/assets/logo_rocky_transparent.png`,
       },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${siteConfig.url}/blog/${article.slug}/`,
+      '@id': `${baseUrl}/blog/${article.slug}/`,
     },
   };
 }
 
 /**
- * FAQPage Schema for Q&A inside Blog Articles and Product Guides
- * Highly cited by Perplexity, Gemini AI Overviews, and ChatGPT Search
+ * FAQPage Schema for Q&A inside Blog Articles and Guides
  */
 export function faqPageSchema(faqs: FAQItem[]) {
   if (!faqs || faqs.length === 0) return null;

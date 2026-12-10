@@ -25,9 +25,9 @@ export default function ProductSpecifications({
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
       <div className="bg-slate-50 px-5 py-3 border-b border-slate-200">
-        <h4 className="text-sm font-bold text-slate-800 tracking-wide uppercase">
+        <h3 className="text-sm font-bold text-slate-800 tracking-wide uppercase">
           Bảng Thông Số Kỹ Thuật Quang Học Chi Tiết
-        </h4>
+        </h3>
       </div>
       <div className="divide-y divide-slate-100">
         {specRows.map((row, index) => (

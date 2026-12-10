@@ -38,7 +38,7 @@ export function getAllArticles(): Article[] {
         description: data.description || '',
         category: data.category || 'kien-thuc',
         categoryName: data.categoryName || 'Kiến thức quang học',
-        coverImage: data.coverImage || '/images/articles/blog_b2b_policy.png',
+        coverImage: data.coverImage || '/images/articles/pin-so-sanh-chiet-suat-trong-kinh.jpg',
         publishedAt: data.publishedAt || new Date().toISOString().split('T')[0],
         updatedAt: data.updatedAt,
         author: data.author || 'Rocky Lens Canada',

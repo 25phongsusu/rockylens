@@ -113,10 +113,12 @@ export default function WhyRockySection() {
               <div key={group.caption} className="space-y-3">
                 <div className={`grid ${group.gridClass}`}>
                   {allCerts.slice(group.start, group.end).map((cert, idx) => (
-                    <div
+                    <button
                       key={cert.src}
+                      type="button"
                       onClick={() => setSelectedCertIndex(group.start + idx)}
-                      className={`rounded-2xl shadow-xs ${group.aspectClass} overflow-hidden group relative cursor-pointer hover:shadow-md transition-all duration-300 bg-slate-100`}
+                      aria-label={`Xem phóng to ${cert.title}`}
+                      className={`rounded-2xl shadow-xs ${group.aspectClass} w-full overflow-hidden group relative cursor-pointer hover:shadow-md transition-all duration-300 bg-slate-100 text-left`}
                     >
                       <Image
                         src={assetUrl(cert.src)}
@@ -130,7 +132,7 @@ export default function WhyRockySection() {
                           <ZoomIn className="w-5 h-5 text-primary" />
                         </div>
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
                 <p className="text-center text-sm font-bold text-heading">{group.caption}</p>
@@ -181,8 +183,10 @@ export default function WhyRockySection() {
       {/* Interactive Lightbox Modal */}
       {selectedCertIndex !== null && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-          style={{ backgroundColor: 'rgba(3, 14, 26, 0.94)' }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={allCerts[selectedCertIndex].title}
+          className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           onClick={() => setSelectedCertIndex(null)}
         >
           <button

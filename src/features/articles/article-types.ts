@@ -24,17 +24,17 @@ export interface Article extends ArticleMeta {
 export const ARTICLE_CATEGORIES: { id: ArticleCategory; name: string; description: string }[] = [
   {
     id: 'kien-thuc',
-    name: 'Kiến thức quang học',
-    description: 'Nắm vững nguyên lý khúc xạ, cấu tạo tròng kính, các chỉ số Abbe và chiết suất.',
+    name: 'Chọn Tròng & Hiểu Thông Số',
+    description: 'Cách đọc đơn kính cận viễn loạn, chọn chiết suất mỏng nhẹ, chọn phôi cho gọng khoan và kiểm soát cận thị trẻ em.',
   },
   {
     id: 'cong-nghe',
-    name: 'Công nghệ tròng kính',
-    description: 'Khám phá công nghệ lớp phủ nano, Freeform HD, tròng đổi màu phân tử và phôi monomer.',
+    name: 'Bảo Vệ Mắt Theo Lối Sống',
+    description: 'Giải pháp lọc ánh sáng xanh màn hình, chống chói đèn pha lái xe ban đêm, kính đổi màu và tròng phân cực đi nắng.',
   },
   {
     id: 'huong-dan',
-    name: 'Hướng dẫn & Tư vấn',
-    description: 'Cẩm nang lựa chọn tròng kính phù hợp theo độ khúc xạ, thói quen sinh hoạt và nghề nghiệp.',
+    name: 'Sử Dụng & Chăm Sóc Kính',
+    description: 'Nhận biết dấu hiệu lão thị đeo đa tròng, cách làm quen kính mới hết chóng mặt, lịch đo mắt và mẹo vệ sinh bền lớp phủ.',
   },
 ];

@@ -47,12 +47,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/kham-pha-trong-kinh/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
       url: `${baseUrl}/danh-cho-doi-tac/`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
@@ -70,6 +64,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    {
+      url: `${baseUrl}/chinh-sach-bao-mat/`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.5,
+    },
   ];
 
   // Dynamic Product Pages
@@ -81,11 +81,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  // Dynamic Article Pages (Both /blog/ and legacy path for back-compat)
+  // Dynamic Article Pages
   const articles = getAllArticles();
   const articleRoutes: MetadataRoute.Sitemap = articles.map((a) => ({
     url: `${baseUrl}/blog/${a.slug}/`,
-    lastModified: new Date(a.publishedAt),
+    lastModified: new Date(a.updatedAt || a.publishedAt),
     changeFrequency: 'monthly',
     priority: 0.8,
   }));

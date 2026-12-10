@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -101,7 +99,7 @@ export default function ContactCTA({
                 Tìm Cặp Tròng Kính Cho Riêng Bạn
               </h3>
               <p className="text-brand-muted text-sm sm:text-base leading-relaxed mb-6">
-                Khám phá 12 dòng sản phẩm Rocky Lens chuẩn quang học Canada đáp ứng mọi sinh hoạt: chống mỏi mắt văn phòng, an toàn lái xe ban đêm, đổi màu tiện lợi hay kiểm soát cận thị học đường.
+                Khám phá hệ sinh thái hơn 20 dòng sản phẩm Rocky Lens chuẩn quang học Canada đáp ứng mọi nhu cầu: chống mỏi mắt văn phòng, lái xe ban đêm, đổi màu tiện lợi đến kiểm soát cận thị học đường.
               </p>
 
               {/* Quick highlights */}
@@ -150,14 +148,14 @@ export default function ContactCTA({
                 Hợp Tác Phân Phối Cùng Rocky Lens
               </h3>
               <p className="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
-                Chính sách đối tác minh bạch, tài trợ tủ kệ POSM trưng bày, bộ thử tròng quang học và giải pháp gia công Lab RX chuẩn xác từ Clearly Vietnam.
+                Chính sách đối tác minh bạch, tài trợ tủ kệ POSM trưng bày, bộ thử tròng quang học và giải pháp gia công Lab RX chuẩn xác từ {siteConfig.legalName}.
               </p>
 
               {/* Quick highlights */}
               <div className="space-y-2.5 mb-8">
                 <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-200 font-medium">
                   <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
-                  <span>Hỗ trợ đại lý tận tâm &amp; chính sách bảo hành 12 tháng chính hãng</span>
+                  <span>Hỗ trợ đại lý tận tâm &amp; chính sách bảo hành 24 tháng chính hãng</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-200 font-medium">
                   <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
