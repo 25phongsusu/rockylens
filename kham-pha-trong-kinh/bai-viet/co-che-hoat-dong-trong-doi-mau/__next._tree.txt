@@ -1,8 +1,8 @@
-:HL["/rockylens/_next/static/chunks/17hex1_fspd-1.css","style"]
+:HL["/rockylens/_next/static/chunks/0lgxhrh-5qtsf.css","style"]
 :HL["/rockylens/assets/logo_rocky_white.png","image"]
-:HL["/rockylens/images/articles/blog_genting_cruise.png","image"]
+:HL["/rockylens/images/articles/pin-co-che-hoat-dong-trong-doi-mau.jpg","image"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"co-che-hoat-dong-trong-doi-mau","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":"bai-viet","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"kham-pha-trong-kinh","h":64,"c":"$Q2"}]]
-0:{"b":"57qWxuR5WBEpj6POrXKsV","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"56gdX2YhfmPKH7i654XoE","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

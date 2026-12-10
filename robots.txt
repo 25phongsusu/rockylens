@@ -7,8 +7,10 @@ User-Agent: GPTBot
 User-Agent: ChatGPT-User
 User-Agent: OAI-SearchBot
 User-Agent: PerplexityBot
+User-Agent: Perplexity-User
 User-Agent: ClaudeBot
-User-Agent: anthropic-ai
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
 User-Agent: Google-Extended
 User-Agent: Applebot-Extended
 User-Agent: cohere-ai
@@ -18,5 +20,4 @@ User-Agent: FacebookBot
 User-Agent: CCBot
 Allow: /
 
-Sitemap: https://25phongsusu.github.io/rockylens/sitemap.xml
 Sitemap: https://25phongsusu.github.io/rockylens/sitemap.xml
