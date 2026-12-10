@@ -145,6 +145,8 @@ export default async function BlogArticleDetailPage({ params }: BlogArticlePageP
               <img
                 src={assetUrl(article.coverImage)}
                 alt={article.title}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

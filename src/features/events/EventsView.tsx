@@ -107,6 +107,8 @@ export default function EventsView() {
               <img
                 src={assetUrl(event.coverImage)}
                 alt={event.title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
@@ -182,6 +184,8 @@ export default function EventsView() {
                       <img
                         src={assetUrl(img.src)}
                         alt={img.caption}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform group-hover/thumb:scale-110"
                       />
                       {idx === 3 && event.gallery.length > 4 && (
@@ -246,6 +250,8 @@ export default function EventsView() {
               <img
                 src={assetUrl(photo.src)}
                 alt={photo.title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 text-white">
@@ -285,6 +291,7 @@ export default function EventsView() {
               <img
                 src={assetUrl(selectedEvent.coverImage)}
                 alt={selectedEvent.title}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
@@ -351,6 +358,8 @@ export default function EventsView() {
                       <img
                         src={assetUrl(img.src)}
                         alt={img.caption}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform group-hover/img:scale-105"
                       />
                       <div className="absolute inset-0 bg-black/60 opacity-0 group-hover/img:opacity-100 transition-opacity p-2 flex items-end text-white text-[11px] leading-tight">
@@ -436,6 +445,7 @@ export default function EventsView() {
             <img
               src={assetUrl(allGalleryPhotos[lightboxIndex].src)}
               alt={allGalleryPhotos[lightboxIndex].title}
+              decoding="async"
               className="max-h-[70vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
             />
             <div className="mt-4 text-center text-white space-y-1 max-w-xl px-4">

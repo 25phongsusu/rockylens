@@ -7,18 +7,18 @@ import homeContent from '@/../content/home_content.json';
 import { assetUrl } from '@/lib/utils';
 
 const allCerts = [
-  { src: '/images/bangkhen/11.jpg', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Thao Nguyen)' },
-  { src: '/images/bangkhen/12.jpg', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Ha Vu)' },
+  { src: '/images/bangkhen/11.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Thao Nguyen)' },
+  { src: '/images/bangkhen/12.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Ha Vu)' },
   { src: '/images/bangkhen/13.jpg', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Tan Dang)' },
   { src: '/images/bangkhen/14.jpg', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Tiep Truong)' },
   { src: '/images/bangkhen/15.jpg', title: 'Georgian College of Applied Arts and Technology - Bằng tốt nghiệp Optician Canada' },
-  { src: '/images/bangkhen/16.jpg', title: 'National Association of Canadian Optician Regulators (NACOR Certificate)' },
-  { src: '/images/bangkhen/1.jpg', title: 'Giấy chứng nhận ISO 13485:2016 - Hệ thống quản lý chất lượng thiết bị y tế quốc tế' },
-  { src: '/images/bangkhen/2.jpg', title: 'Diễn đàn hợp tác kinh tế Việt Nam - Asia 2024: Thương hiệu uy tín hội nhập Châu Á' },
-  { src: '/images/bangkhen/3.jpg', title: 'Chứng nhận Sản phẩm & Dịch vụ chất lượng Châu Á 2024 (Asia Quality Products & Services)' },
-  { src: '/images/bangkhen/4.jpg', title: 'The Best of Vietnam 2024 - Top 20 Sản phẩm dịch vụ chất lượng tốt nhất Việt Nam' },
-  { src: '/images/bangkhen/31.jpg', title: 'Giấy khen Hội cứu trợ trẻ em tàn tật Việt Nam - Tích cực vì sức khỏe thị lực trẻ em' },
-  { src: '/images/bangkhen/32.jpg', title: 'Giấy khen Hội nạn nhân chất độc da cam / Dioxin Việt Nam - Hoạt động thiện nguyện' },
+  { src: '/images/bangkhen/16.webp', title: 'National Association of Canadian Optician Regulators (NACOR Certificate)' },
+  { src: '/images/bangkhen/1.webp', title: 'Giấy chứng nhận ISO 13485:2016 - Hệ thống quản lý chất lượng thiết bị y tế quốc tế' },
+  { src: '/images/bangkhen/2.webp', title: 'Diễn đàn hợp tác kinh tế Việt Nam - Asia 2024: Thương hiệu uy tín hội nhập Châu Á' },
+  { src: '/images/bangkhen/3.webp', title: 'Chứng nhận Sản phẩm & Dịch vụ chất lượng Châu Á 2024 (Asia Quality Products & Services)' },
+  { src: '/images/bangkhen/4.webp', title: 'The Best of Vietnam 2024 - Top 20 Sản phẩm dịch vụ chất lượng tốt nhất Việt Nam' },
+  { src: '/images/bangkhen/31.webp', title: 'Giấy khen Hội cứu trợ trẻ em tàn tật Việt Nam - Tích cực vì sức khỏe thị lực trẻ em' },
+  { src: '/images/bangkhen/32.webp', title: 'Giấy khen Hội nạn nhân chất độc da cam / Dioxin Việt Nam - Hoạt động thiện nguyện' },
 ];
 
 const CERT_GROUPS = [
@@ -49,16 +49,16 @@ const CERT_GROUPS = [
 ];
 
 const partnerLogos = [
-  { src: '/uploads/partners/partner_1.png', alt: 'Đối tác Mắt Kính Văn Nguyên (MKVN)' },
-  { src: '/uploads/partners/partner_2.png', alt: 'Đối tác Quang Optic - Kính Thuốc Chuyên Nghiệp' },
-  { src: '/uploads/partners/partner_3.png', alt: 'Đối tác Huân Kính Since 1995' },
-  { src: '/uploads/partners/partner_4.png', alt: 'Đối tác Mắt Kính Sài Gòn Optic' },
-  { src: '/uploads/partners/partner_5.png', alt: 'Đối tác Mắt Kính Tâm Đức' },
+  { src: '/uploads/partners/partner_1.webp', alt: 'Đối tác Mắt Kính Văn Nguyên (MKVN)' },
+  { src: '/uploads/partners/partner_2.webp', alt: 'Đối tác Quang Optic - Kính Thuốc Chuyên Nghiệp' },
+  { src: '/uploads/partners/partner_3.webp', alt: 'Đối tác Huân Kính Since 1995' },
+  { src: '/uploads/partners/partner_4.webp', alt: 'Đối tác Mắt Kính Sài Gòn Optic' },
+  { src: '/uploads/partners/partner_5.webp', alt: 'Đối tác Mắt Kính Tâm Đức' },
   { src: '/uploads/partners/partner_6.png', alt: 'Đối tác Mắt Kính Ánh Sáng' },
   { src: '/uploads/partners/partner_7.png', alt: 'Đối tác Mắt Kính Bệnh Viện Mắt' },
   { src: '/uploads/partners/partner_8.png', alt: 'Đối tác Mắt Kính Khúc Xạ' },
-  { src: '/uploads/partners/partner_9.png', alt: 'Đối tác Chuỗi Cửa Hàng Kính' },
-  { src: '/uploads/partners/partner_10.png', alt: 'Đối tác Nhãn Khoa Đối Tác' },
+  { src: '/uploads/partners/partner_9.webp', alt: 'Đối tác Chuỗi Cửa Hàng Kính' },
+  { src: '/uploads/partners/partner_10.webp', alt: 'Đối tác Nhãn Khoa Đối Tác' },
 ];
 
 export default function WhyRockySection() {

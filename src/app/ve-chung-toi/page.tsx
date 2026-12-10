@@ -74,7 +74,7 @@ const journeyStories = [
       'Tại thành phố Wetzlar (Đức) — trung tâm công nghệ quang học chính xác của Châu Âu, Rocky (Canada Opticians) đã ký kết hợp tác chiến lược và chuyển giao công nghệ sản xuất tròng kính cùng Satisloh (thuộc tập đoàn EssilorLuxottica), đánh dấu sự ra đời của Trung tâm Công nghệ Canada RX Freeform (CanRx).',
       'Trung tâm CanRx giúp mài phay kỹ thuật số tròng kính cá nhân hóa theo từng thông số độ khúc xạ, độ cong gọng và thói quen nhìn của từng người đeo.',
     ],
-    image: '/images/company/partner-satisloh-canrx-2026.jpg',
+    image: '/images/company/partner-satisloh-canrx-2026.webp',
     imageAlt: 'Lễ ký kết hợp tác chiến lược và chuyển giao công nghệ giữa Satisloh (EssilorLuxottica) và Rocky (Canada Opticians)',
     reverse: false,
   },
@@ -87,17 +87,17 @@ const journeyStories = [
       'Sự hợp tác này đưa các dòng gọng kính Châu Âu như Orisee, Ossé, Mustang, Amarcord và West kết hợp cùng công nghệ tròng kính Rocky chuẩn Canada tại thị trường Việt Nam.',
       'Nhờ đó, hệ thống hơn 500 đối tác cửa hàng mắt kính trên toàn quốc có thêm lựa chọn gọng kính đồng bộ, dễ tư vấn và bền bỉ cho người tiêu dùng Việt.',
     ],
-    image: '/images/company/partner-ioves-2026.jpg',
+    image: '/images/company/partner-ioves-2026.webp',
     imageAlt: 'Lễ ký kết hợp tác chiến lược giữa Rocky (Canada Opticians) và IOVES (Italy) tại TP. Hồ Chí Minh',
     reverse: true,
   },
 ];
 
 const certImages = [
-  { src: '/images/company/cert-1.jpg', title: 'ISO 9001:2015', desc: 'Quản lý Chất lượng Quang học Quốc tế' },
-  { src: '/images/company/cert-2.jpg', title: 'CE Marking', desc: 'Tiêu chuẩn An toàn Y tế Châu Âu' },
-  { src: '/images/company/cert-3.jpg', title: 'FDA Standard', desc: 'Tiêu chuẩn Vật liệu Y tế Bắc Mỹ' },
-  { src: '/images/company/cert-4.jpg', title: 'Kiểm Định Quang Sai', desc: 'Chứng chỉ Khúc xạ & Độ Truyền Quang' },
+  { src: '/images/company/cert-1.webp', title: 'ISO 9001:2015', desc: 'Quản lý Chất lượng Quang học Quốc tế' },
+  { src: '/images/company/cert-2.webp', title: 'CE Marking', desc: 'Tiêu chuẩn An toàn Y tế Châu Âu' },
+  { src: '/images/company/cert-3.webp', title: 'FDA Standard', desc: 'Tiêu chuẩn Vật liệu Y tế Bắc Mỹ' },
+  { src: '/images/company/cert-4.webp', title: 'Kiểm Định Quang Sai', desc: 'Chứng chỉ Khúc xạ & Độ Truyền Quang' },
 ];
 
 export default function AboutUsPage() {
@@ -130,7 +130,7 @@ export default function AboutUsPage() {
         <div className="relative w-full max-w-7xl mx-auto px-0 sm:px-6 -mt-4 sm:-mt-8">
           <div className="relative w-full aspect-[16/8.2] sm:aspect-[16/7.2] overflow-hidden sm:rounded-3xl">
             <Image
-              src={assetUrl('/images/banners/about-rocky-mountains.jpg')}
+              src={assetUrl('/images/banners/about-rocky-mountains.webp')}
               alt="Rocky Canada Opticians - Dãy núi Rocky và bộ sưu tập tròng kính quang học"
               fill
               priority

@@ -13,13 +13,16 @@ export default function HeroSection() {
       className="relative overflow-hidden py-12 sm:py-16 lg:py-20 min-h-[420px] lg:min-h-[460px] flex flex-col justify-center site-background text-slate-800"
     >
       {/* Banner Background */}
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center pointer-events-none contrast-[1.08] brightness-[0.95]"
-        style={{
-          backgroundImage: `url('${assetUrl('/images/banners/banner_hero_mode.jpg')}')`,
-          backgroundPosition: 'right 20% center',
-        }}
-      >
+      <div className="absolute inset-0 z-0 pointer-events-none contrast-[1.08] brightness-[0.95]">
+        <img
+          src={assetUrl('/images/banners/banner_hero_mode.webp')}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          className="w-full h-full object-cover"
+          style={{ objectPosition: 'right 20% center' }}
+        />
         {/* Soft gradient overlay on left for typography readability, keeping right side rich and clear */}
         <div className="absolute inset-0 bg-gradient-to-r from-[var(--site-bg-start)] via-[var(--site-bg-start)]/80 sm:via-[var(--site-bg-start)]/60 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[var(--site-bg-middle)]/20 via-transparent to-[var(--site-bg-start)]/20" />

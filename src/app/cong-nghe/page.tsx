@@ -66,7 +66,7 @@ const coreTechnologies: CorePillarItem[] = [
     badge: 'Màng Phủ Chân Không',
     title: 'Lớp Phủ Đa Tầng SHMC',
     subtitle: 'Super Hydrophobic Multi-Coating',
-    image: '/images/technologies/tech_shmc_multilayer.png',
+    image: '/images/technologies/tech_shmc_multilayer.webp',
     imageAlt: 'Cấu trúc đa tầng lớp phủ chống chói phản quang SHMC cao cấp',
     points: [
       {
@@ -85,7 +85,7 @@ const coreTechnologies: CorePillarItem[] = [
     badge: 'Bề Mặt Kỵ Nước',
     title: 'Màng Siêu Trượt Nước Lá Sen',
     subtitle: 'Super Hydrophobic Lotus Effect',
-    image: '/images/technologies/tech_super_hydrophobic.png',
+    image: '/images/technologies/tech_super_hydrophobic.webp',
     imageAlt: 'Hiệu ứng trượt nước lá sen góc tiếp xúc >115 độ Super Hydrophobic',
     points: [
       {
@@ -104,7 +104,7 @@ const coreTechnologies: CorePillarItem[] = [
     badge: 'Bảo Vệ Điện Tử',
     title: 'Khử Bức Xạ EMI & BlueCut',
     subtitle: 'Electro-Magnetic Interference & UV420',
-    image: '/images/technologies/tech_emi_coating.png',
+    image: '/images/technologies/tech_emi_coating.webp',
     imageAlt: 'Lớp phủ EMI ngăn tia bức xạ tĩnh điện màn hình điện tử',
     points: [
       {

@@ -196,7 +196,7 @@ export default function ProductCatalogView({ initialProducts }: ProductCatalogVi
           {filteredEntries.map(({ entry, product }) => {
             const theme = getProductTheme(product.slug);
             const imgSrc = assetUrl(
-              product.featuredImage || product.images[0] || '/uploads/solutions/trong-kinh-do-hoa-designer-chuan-mau.png'
+              product.featuredImage || product.images[0] || '/uploads/solutions/trong-kinh-do-hoa-designer-chuan-mau.webp'
             );
 
             if (viewMode === 'need') {

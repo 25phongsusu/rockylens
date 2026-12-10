@@ -15,6 +15,8 @@ export default function Footer() {
             <img
               src={assetUrl('/assets/logo_rocky_white.png')}
               alt={siteConfig.name}
+              loading="lazy"
+              decoding="async"
               className="h-10 w-auto object-contain"
             />
             <p className="text-slate-400 font-medium text-base leading-relaxed">

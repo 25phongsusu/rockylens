@@ -13,13 +13,13 @@ export const CANADIAN_OPTICIANS = [
     name: 'Thao Nguyen',
     role: 'Registered Optician (Canada)',
     credential: 'The College of Opticians of Ontario (COO)',
-    certImage: '/images/bangkhen/11.jpg',
+    certImage: '/images/bangkhen/11.webp',
   },
   {
     name: 'Ha Vu',
     role: 'Registered Optician (Canada)',
     credential: 'The College of Opticians of Ontario (COO)',
-    certImage: '/images/bangkhen/12.jpg',
+    certImage: '/images/bangkhen/12.webp',
   },
   {
     name: 'Tan Dang',

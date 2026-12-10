@@ -31,7 +31,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         <div className="relative w-full h-full transition-transform duration-500 group-hover:scale-105 flex items-center justify-center">
           <Image
-            src={assetUrl(product.featuredImage || product.images[0] || '/images/products/category-solution-1.png')}
+            src={assetUrl(product.featuredImage || product.images[0] || '/images/products/category-solution-1.webp')}
             alt={product.name}
             fill
             className="object-contain p-2"
