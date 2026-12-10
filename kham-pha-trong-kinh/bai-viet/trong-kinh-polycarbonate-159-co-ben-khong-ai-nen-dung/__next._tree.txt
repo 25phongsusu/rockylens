@@ -1,0 +1,7 @@
+:HL["/rockylens/_next/static/chunks/06d68yexa8ndf.css","style"]
+:HL["/rockylens/images/articles/pin-trong-kinh-polycarbonate-159-co-ben-khong-ai-nen-dung.webp","image",{"fetchPriority":"high"}]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"trong-kinh-polycarbonate-159-co-ben-khong-ai-nen-dung","s":[]},"h":96,"c":"$Q4"}]]
+2:[["children",{"s":"bai-viet","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"kham-pha-trong-kinh","h":64,"c":"$Q2"}]]
+0:{"b":"NMqylqdL_zJLEScT-Iwv-","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
