@@ -25,11 +25,49 @@ const INITIAL_GREETING: ChatMessage = {
     'Xin chào! Tôi là trợ lý AI của Rocky Lens. Tôi chỉ trả lời các thông tin có trên website về sản phẩm tròng kính, bảng giá niêm yết, công nghệ quang học, dịch vụ Lab RX và chính sách đối tác B2B.',
 };
 
-const QUICK_PROMPTS = [
-  'Giá tròng chống ánh sáng xanh BlueCut 1.56?',
-  'Cận 5 độ nên chọn chiết suất nào?',
-  'Tròng lái xe ban đêm DriveShield có gì nổi bật?',
-  'Thời gian gia công Lab RX & chính sách bảo hành?',
+interface PresetQA {
+  question: string;
+  answer: string;
+  sources: SourceLink[];
+}
+
+const PRESET_QA: PresetQA[] = [
+  {
+    question: 'Giá tròng chống ánh sáng xanh BlueCut 1.56?',
+    answer:
+      '**Rocky BlueCut UV420 Pure Clear (1.56)** có giá bán lẻ niêm yết (đã gồm công cắt mài):\n• **1.56 ASP BlueCut (Độ chuẩn):** 560.000 ₫\n• **1.56 ASP BlueCut (Loạn cao):** 660.000 ₫\nNgoài ra có **1.61 MR8 ASP BlueCut Luxury** (1.238.000 ₫), **1.67 ASP BlueCut** (1.228.000 ₫) hoặc dòng **1.61 ASP Smart BlueControl** (886.000 ₫). Bảo hành lớp phủ 24 tháng.',
+    sources: [
+      { title: 'Rocky BlueCut UV420', url: '/trong-kinh/rocky-156-bluecut-shmc/' },
+      { title: 'Bảng giá Catalogue', url: '/trong-kinh/' },
+    ],
+  },
+  {
+    question: 'Cận 5 độ nên chọn chiết suất nào?',
+    answer:
+      'Với độ cận **5 độ (-5.00D)**, bạn nên chọn:\n• **Chiết suất 1.60 / 1.61 MR-8** (chỉ số Abbe **41**, mỏng nhẹ hơn ~20–25% so với 1.56, phôi Mitsui dẻo dai hợp cả gọng khoan).\n• **Chiết suất 1.67 Aspheric** (mỏng nhẹ hơn ~30–35%, tối ưu thẩm mỹ nếu chọn gọng bản lớn).',
+    sources: [
+      { title: 'So sánh chiết suất 1.56 - 1.74', url: '/blog/so-sanh-chiet-suat-trong-kinh/' },
+      { title: 'Rocky 1.60 MR-8 Aspheric', url: '/trong-kinh/rocky-160-mr8-aspheric/' },
+    ],
+  },
+  {
+    question: 'Tròng lái xe ban đêm DriveShield có gì nổi bật?',
+    answer:
+      '**Rocky DriveShield Ruby AR** chuyên dụng cho lái xe đêm & trời mưa:\n• Giảm quầng chói đèn pha LED đối diện, tăng độ tương phản vạch đường & biển báo.\n• Phủ **Ruby AR Multi-Matrix** & siêu trượt nước lá sen góc **>115°**.\n• Giá niêm yết: **1.56 ASP** (1.000.000 ₫) và **1.61 MR8 ASP** (1.696.000 ₫).',
+    sources: [
+      { title: 'Rocky DriveShield', url: '/trong-kinh/rocky-driveshield-night-vision/' },
+      { title: 'Công nghệ DriveShield', url: '/blog/cong-nghe-kinh-lai-xe-driveshield/' },
+    ],
+  },
+  {
+    question: 'Thời gian gia công Lab RX & chính sách bảo hành?',
+    answer:
+      '• **Lab RX Freeform (CanRx):** hoàn thiện trong **24h – 48h**, nhận độ cầu **-20.00D đến +10.00D**, loạn đến **-6.00D**, lăng kính Prism đến **10Δ**, dung sai **< 0.01D**.\n• **Bảo hành chính hãng:** 24 tháng đối với lớp váng phủ Nano SHMC từ **Công ty TNHH Tầm Nhìn Sáng Việt Nam**. Hotline/Zalo: **0933 102 653**.',
+    sources: [
+      { title: 'Trung tâm Lab RX', url: '/rx-lab/' },
+      { title: 'Bảo mật & Bảo hành 24 tháng', url: '/chinh-sach-bao-mat/' },
+    ],
+  },
 ];
 
 const CHAT_ENDPOINT = process.env.NEXT_PUBLIC_CHAT_API_URL || '/api/chat';
@@ -126,6 +164,21 @@ export default function AiChatWidget() {
 
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
+
+    const preset = PRESET_QA.find((p) => p.question === clean);
+    if (preset) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: 'assistant',
+          content: preset.answer,
+          sources: preset.sources,
+        },
+      ]);
+      return;
+    }
+
     setIsLoading(true);
 
     let replyText = FALLBACK_REPLY;
@@ -260,14 +313,14 @@ export default function AiChatWidget() {
 
             {messages.length === 1 && !isLoading && (
               <div className="pt-1 flex flex-wrap gap-1.5">
-                {QUICK_PROMPTS.map((q) => (
+                {PRESET_QA.map((item) => (
                   <button
-                    key={q}
+                    key={item.question}
                     type="button"
-                    onClick={() => void sendMessage(q)}
+                    onClick={() => void sendMessage(item.question)}
                     className="text-left text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-white border border-[#BEE1EC] text-[#12586D] hover:bg-[#EFF8FC] transition-colors cursor-pointer"
                   >
-                    {q}
+                    {item.question}
                   </button>
                 ))}
               </div>
