@@ -198,7 +198,7 @@ export default function CongNghePage() {
 
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight max-w-4xl">
             Khoa Học Quang Học &amp; <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--button-start)] via-[var(--button-middle)] to-[var(--button-end)]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A5F3FC] via-[#67E8F9] to-[#E0F7FA]">
               Công Nghệ Tròng Kính Rocky
             </span>
           </h1>
@@ -214,7 +214,7 @@ export default function CongNghePage() {
               <div className="text-xs text-slate-300">Độ truyền quang SHMC</div>
             </div>
             <div>
-              <div className="text-xl sm:text-2xl font-black text-[var(--button-middle)]">&gt;115°</div>
+              <div className="text-xl sm:text-2xl font-black text-cyan-300">&gt;115°</div>
               <div className="text-xs text-slate-300">Góc trượt nước lá sen</div>
             </div>
             <div>
@@ -222,7 +222,7 @@ export default function CongNghePage() {
               <div className="text-xs text-slate-300">Chuẩn sắc nét phôi MR-8</div>
             </div>
             <div>
-              <div className="text-xl sm:text-2xl font-black text-[var(--button-end)]">&lt; 0.01D</div>
+              <div className="text-xl sm:text-2xl font-black text-cyan-300">&lt; 0.01D</div>
               <div className="text-xs text-slate-300">Sai số phay Freeform 4K</div>
             </div>
           </div>

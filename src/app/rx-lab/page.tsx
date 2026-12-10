@@ -185,7 +185,7 @@ export default function RxLabPage() {
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.2] max-w-4xl">
             Gia Công Lab RX &amp; <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--button-start)] via-[var(--button-middle)] to-[var(--button-end)]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A5F3FC] via-[#67E8F9] to-[#E0F7FA]">
               Tròng Kính Kỹ Thuật Số Đặt Đánh
             </span>
           </h1>
@@ -201,7 +201,7 @@ export default function RxLabPage() {
               <div className="text-xs text-slate-300">Dung sai phay kỹ thuật số</div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-black text-[var(--button-middle)]">-20D ~ +10D</div>
+              <div className="text-2xl sm:text-3xl font-black text-cyan-300">-20D ~ +10D</div>
               <div className="text-xs text-slate-300">Dải khúc xạ gia công</div>
             </div>
             <div>
@@ -209,7 +209,7 @@ export default function RxLabPage() {
               <div className="text-xs text-slate-300">Tốc độ hoàn thiện đơn Lab</div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-black text-[var(--button-end)]">100%</div>
+              <div className="text-2xl sm:text-3xl font-black text-cyan-300">100%</div>
               <div className="text-xs text-slate-300">Kiểm định Lensmeter laser</div>
             </div>
           </div>
