@@ -90,6 +90,7 @@ for (const file of files) {
   if (invisibleMatches.length > 0) issues.push(`invisible=${invisibleMatches.length}`);
 
   for (const link of prodLinks) {
+    if (link === '/trong-kinh/') continue;
     const ps = link.replace(/^\/trong-kinh\//, '').replace(/\/$/, '');
     if (!productSlugs.has(ps)) issues.push(`brokenProductLink=${link}`);
   }
@@ -124,15 +125,15 @@ for (const r of rows) {
   );
 }
 
-if (files.length !== 12) {
-  failures.push(`Expected 12 articles, found ${files.length}`);
+if (files.length !== 42) {
+  failures.push(`Expected 42 articles, found ${files.length}`);
 }
 
 const byCat = {};
 for (const r of rows) byCat[r.category] = (byCat[r.category] || 0) + 1;
 console.log('Pillar counts:', byCat);
 for (const c of ['kien-thuc', 'cong-nghe', 'huong-dan']) {
-  if (byCat[c] !== 4) failures.push(`Expected 4 articles in ${c}, got ${byCat[c] || 0}`);
+  if (byCat[c] !== 14) failures.push(`Expected 14 articles in ${c}, got ${byCat[c] || 0}`);
 }
 
 if (failures.length > 0) {
@@ -141,4 +142,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log('\n[AUDIT PASSED] 12/12 articles (3x4 Pillars) passed SEO, GEO, Humanizer & Pinterest Cover gates.');
+console.log('\n[AUDIT PASSED] 42/42 articles (3x14 Pillars) passed SEO, GEO, Humanizer & Pinterest Cover gates.');
