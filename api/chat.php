@@ -233,11 +233,81 @@ $systemPrompt = implode("\n", [
     '</WEBSITE_CONTEXT>',
 ]);
 
-$localConfig = file_exists(__DIR__ . '/config.local.php') ? include __DIR__ . '/config.local.php' : [];
-$apiKey = (string)($localConfig['OPENROUTER_API_KEY'] ?? getenv('OPENROUTER_API_KEY') ?: '');
-$model = (string)($localConfig['OPENROUTER_MODEL'] ?? getenv('OPENROUTER_MODEL') ?: 'openrouter/free');
+function callChatCompletion(string $endpoint, string $apiKey, string $model, array $messages, array $extraHeaders = []): ?string
+{
+    $reqBody = json_encode([
+        'model' => $model,
+        'temperature' => 0.2,
+        'max_tokens' => 700,
+        'messages' => $messages,
+    ], JSON_UNESCAPED_UNICODE);
 
-if ($apiKey === '' || $apiKey === 'YOUR_OPENROUTER_API_KEY') {
+    $respRaw = false;
+    $httpCode = 0;
+
+    if (function_exists('curl_init')) {
+        $headers = array_merge([
+            'Authorization: Bearer ' . $apiKey,
+            'Content-Type: application/json',
+        ], $extraHeaders);
+
+        $ch = curl_init($endpoint);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $reqBody,
+            CURLOPT_TIMEOUT => 20,
+            CURLOPT_CONNECTTIMEOUT => 8,
+            CURLOPT_HTTPHEADER => $headers,
+        ]);
+        $respRaw = curl_exec($ch);
+        $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+    } else {
+        $headerStr = "Authorization: Bearer {$apiKey}\r\nContent-Type: application/json\r\n";
+        if (!empty($extraHeaders)) {
+            $headerStr .= implode("\r\n", $extraHeaders) . "\r\n";
+        }
+        $ctx = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'timeout' => 20,
+                'ignore_errors' => true,
+                'header' => $headerStr,
+                'content' => $reqBody,
+            ],
+        ]);
+        $respRaw = @file_get_contents($endpoint, false, $ctx);
+        if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
+            $httpCode = (int)$m[1];
+        }
+    }
+
+    if ($httpCode < 200 || $httpCode >= 300 || !is_string($respRaw)) {
+        return null;
+    }
+
+    $data = json_decode($respRaw, true);
+    $replyText = $data['choices'][0]['message']['content'] ?? null;
+    if (!is_string($replyText) || trim($replyText) === '') {
+        return null;
+    }
+
+    return trim($replyText);
+}
+
+$localConfig = file_exists(__DIR__ . '/config.local.php') ? include __DIR__ . '/config.local.php' : [];
+
+$deepseekKey = (string)($localConfig['DEEPSEEK_API_KEY'] ?? getenv('DEEPSEEK_API_KEY') ?: '');
+$deepseekModel = (string)($localConfig['DEEPSEEK_MODEL'] ?? getenv('DEEPSEEK_MODEL') ?: 'deepseek-chat');
+
+$openrouterKey = (string)($localConfig['OPENROUTER_API_KEY'] ?? getenv('OPENROUTER_API_KEY') ?: '');
+$openrouterModel = (string)($localConfig['OPENROUTER_MODEL'] ?? getenv('OPENROUTER_MODEL') ?: 'openrouter/free');
+
+$hasDeepseek = ($deepseekKey !== '' && $deepseekKey !== 'YOUR_DEEPSEEK_API_KEY');
+$hasOpenrouter = ($openrouterKey !== '' && $openrouterKey !== 'YOUR_OPENROUTER_API_KEY');
+
+if (!$hasDeepseek && !$hasOpenrouter) {
     echo json_encode(['reply' => FALLBACK_MESSAGE, 'fallback' => true], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -251,54 +321,30 @@ foreach ($history as $h) {
 }
 $messages[] = ['role' => 'user', 'content' => $message];
 
-$reqBody = json_encode([
-    'model' => $model,
-    'temperature' => 0.2,
-    'max_tokens' => 700,
-    'messages' => $messages,
-], JSON_UNESCAPED_UNICODE);
-
-$respRaw = false;
-$httpCode = 0;
-
-if (function_exists('curl_init')) {
-    $ch = curl_init('https://openrouter.ai/api/v1/chat/completions');
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_POST => true,
-        CURLOPT_POSTFIELDS => $reqBody,
-        CURLOPT_TIMEOUT => 20,
-        CURLOPT_CONNECTTIMEOUT => 8,
-        CURLOPT_HTTPHEADER => [
-            'Authorization: Bearer ' . $apiKey,
-            'Content-Type: application/json',
-            'HTTP-Referer: https://rockylens.com',
-            'X-Title: Rocky Lens AI Assistant',
-        ],
-    ]);
-    $respRaw = curl_exec($ch);
-    $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-} else {
-    $ctx = stream_context_create([
-        'http' => [
-            'method' => 'POST',
-            'timeout' => 20,
-            'ignore_errors' => true,
-            'header' => "Authorization: Bearer {$apiKey}\r\nContent-Type: application/json\r\nHTTP-Referer: https://rockylens.com\r\nX-Title: Rocky Lens AI Assistant\r\n",
-            'content' => $reqBody,
-        ],
-    ]);
-    $respRaw = @file_get_contents('https://openrouter.ai/api/v1/chat/completions', false, $ctx);
-    if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
-        $httpCode = (int)$m[1];
-    }
+$replyText = null;
+if ($hasDeepseek) {
+    $replyText = callChatCompletion(
+        'https://api.deepseek.com/chat/completions',
+        $deepseekKey,
+        $deepseekModel,
+        $messages
+    );
 }
 
-$data = is_string($respRaw) ? json_decode($respRaw, true) : null;
-$replyText = $data['choices'][0]['message']['content'] ?? null;
+if ($replyText === null && $hasOpenrouter) {
+    $replyText = callChatCompletion(
+        'https://openrouter.ai/api/v1/chat/completions',
+        $openrouterKey,
+        $openrouterModel,
+        $messages,
+        [
+            'HTTP-Referer: https://rockylens.com',
+            'X-Title: Rocky Lens AI Assistant',
+        ]
+    );
+}
 
-if ($httpCode < 200 || $httpCode >= 300 || !is_string($replyText) || trim($replyText) === '') {
+if ($replyText === null) {
     echo json_encode(['reply' => FALLBACK_MESSAGE, 'sources' => [], 'fallback' => true], JSON_UNESCAPED_UNICODE);
     exit;
 }

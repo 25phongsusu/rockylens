@@ -5,6 +5,11 @@
  * NEVER commit `config.local.php` to Git.
  */
 return [
+    // Primary provider: DeepSeek
+    'DEEPSEEK_API_KEY' => 'YOUR_DEEPSEEK_API_KEY',
+    'DEEPSEEK_MODEL' => 'deepseek-chat',
+
+    // Fallback provider: OpenRouter
     'OPENROUTER_API_KEY' => 'YOUR_OPENROUTER_API_KEY',
     'OPENROUTER_MODEL' => 'openrouter/free',
 ];
