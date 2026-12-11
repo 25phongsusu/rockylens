@@ -70,7 +70,12 @@ const PRESET_QA: PresetQA[] = [
   },
 ];
 
-const CHAT_ENDPOINT = process.env.NEXT_PUBLIC_CHAT_API_URL || '/api/chat';
+const VERCEL_CHAT_URL = 'https://rockylens-chat-api.vercel.app/api/chat';
+const CHAT_ENDPOINT =
+  process.env.NEXT_PUBLIC_CHAT_API_URL ||
+  (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')
+    ? VERCEL_CHAT_URL
+    : '/api/chat');
 
 function renderMessageText(text: string) {
   const tokenRe = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
