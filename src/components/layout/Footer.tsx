@@ -25,7 +25,7 @@ export default function Footer() {
             <div className="text-base text-slate-400 font-medium">
               Giấy phép kinh doanh số: {siteConfig.taxId} do Sở Kế hoạch và Đầu tư TP.HCM cấp.
             </div>
-            <div className="pt-2 space-y-2.5 text-sm">
+            <div data-seo-geo="geo-sameas" className="pt-2 space-y-2.5 text-sm">
               <div className="flex flex-wrap items-center gap-2">
                 {siteConfig.social.facebook && (
                   <a
@@ -118,7 +118,7 @@ export default function Footer() {
 
         </div>
 
-        <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-base text-slate-400 font-medium">
+        <div data-seo-geo="geo-footer-entity" className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-base text-slate-400 font-medium">
           <div>
             &copy; 2026 {siteConfig.name} &mdash; {siteConfig.legalName}. Bảo lưu mọi quyền.
           </div>

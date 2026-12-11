@@ -26,7 +26,7 @@ export default function Header() {
         Chuyển đến nội dung chính
       </a>
       {/* TOP SLIM BAR: OFFICIAL IDENTITY & CONTACT */}
-      <div className="bg-[var(--b2b-end)] text-white py-1 px-6 text-base">
+      <div data-seo-geo="geo-topbar" className="bg-[var(--b2b-end)] text-white py-1 px-6 text-base">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="text-[var(--button-start)] font-semibold text-base">Rocky Lens Canada</span>
@@ -69,7 +69,7 @@ export default function Header() {
           </Link>
 
           {/* Primary Multi-Page Navigation Items */}
-          <nav className="hidden lg:flex items-center gap-8 text-base font-semibold text-slate-800 dark:text-white">
+          <nav data-seo-geo="seo-nav" className="hidden lg:flex items-center gap-8 text-base font-semibold text-slate-800 dark:text-white">
             {mainNavigation.map((item) => {
               const active = isActive(item.href);
               return (

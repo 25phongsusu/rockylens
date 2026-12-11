@@ -7,6 +7,7 @@ import ProductCategories from '@/components/home/ProductCategories';
 import TechnologyHighlights from '@/components/home/TechnologyHighlights';
 import WhyRockySection from '@/components/home/WhyRockySection';
 import PartnerSection from '@/components/home/PartnerSection';
+import SeoGeoModeOverlay from '@/components/home/SeoGeoModeOverlay';
 import BlogSection from '@/components/home/BlogSection';
 
 export const metadata: Metadata = constructMetadata({
@@ -52,6 +53,9 @@ export default function HomePage() {
 
       {/* SECTION 7 — PARTNER WITH ROCKY */}
       <PartnerSection />
+
+      {/* HOME-ONLY SEO / GEO VISUAL AUDIT MODE */}
+      <SeoGeoModeOverlay />
     </div>
   );
 }

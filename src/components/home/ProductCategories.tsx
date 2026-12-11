@@ -50,7 +50,7 @@ export default function ProductCategories() {
 
         {/* Standard Grid With Category Filter Tabs */}
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center gap-2 pt-1 border-b border-slate-200/60 dark:border-white/10 pb-4">
+          <div data-seo-geo="ux-filter-tabs" className="flex flex-wrap items-center gap-2 pt-1 border-b border-slate-200/60 dark:border-white/10 pb-4">
             {products.filterTabs.map((filter) => (
               <button
                 key={filter}
@@ -63,7 +63,7 @@ export default function ProductCategories() {
             ))}
           </div>
 
-          <div className="max-w-[1240px] mx-auto">
+          <div data-seo-geo="media-solutions-webp" className="max-w-[1240px] mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
               {filtered.map((item) => (
                 <div

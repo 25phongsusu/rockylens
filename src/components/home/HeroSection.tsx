@@ -13,7 +13,7 @@ export default function HeroSection() {
       className="relative overflow-hidden py-12 sm:py-16 lg:py-20 min-h-[420px] lg:min-h-[460px] flex flex-col justify-center site-background text-slate-800"
     >
       {/* Banner Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none contrast-[1.08] brightness-[0.95]">
+      <div data-seo-geo="media-hero-webp" className="absolute inset-0 z-0 pointer-events-none contrast-[1.08] brightness-[0.95]">
         <img
           src={assetUrl('/images/banners/banner_hero_mode.webp')}
           alt=""
@@ -32,7 +32,7 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Left Column */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.15] text-heading">
+            <h1 data-seo-geo="seo-h1" className="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.15] text-heading">
               {hero.headlinePrefix} <br className="hidden sm:inline" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--button-start)] via-[var(--button-middle)] to-[var(--button-end)]">
                 {hero.headlineHighlight}

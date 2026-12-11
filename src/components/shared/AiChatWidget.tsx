@@ -238,6 +238,7 @@ export default function AiChatWidget() {
     <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
       {isOpen && (
         <section
+          data-seo-geo="ai-rag-widget"
           role="dialog"
           aria-label="Trợ lý AI Rocky Lens"
           className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[76vh] bg-white rounded-2xl shadow-2xl border border-[var(--color-border)] flex flex-col overflow-hidden"
@@ -370,6 +371,7 @@ export default function AiChatWidget() {
 
       {/* Floating Toggle Button */}
       <button
+        data-seo-geo="ai-chat-fab"
         type="button"
         onClick={() => {
           const next = !isOpen;
