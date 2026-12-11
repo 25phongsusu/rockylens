@@ -5,7 +5,7 @@ title: "Kính Râm Cận & Tròng Phân Cực Polarized: Chọn Loại Nào Khi 
 description: "So sánh kính râm cận nhuộm màu, tròng phân cực Polarized và kính đổi màu khi lái xe ban ngày, đi biển và du lịch. Hướng dẫn chọn màu tròng dịu mắt."
 category: "cong-nghe"
 categoryName: "Bảo Vệ Mắt Theo Lối Sống"
-coverImage: "/images/articles/pin-kinh-ram-can-va-trong-phan-cuc-polarized-di-nang.jpg"
+coverImage: "/images/articles/pin-kinh-ram-can-va-trong-phan-cuc-polarized-di-nang.webp"
 publishedAt: "2026-12-10"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

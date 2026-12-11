@@ -5,7 +5,7 @@ title: "Chọn Tròng Cho Gọng Khoan Không Viền & Gọng Mảnh: Tránh N�
 description: "Vì sao gọng khoan bắt ốc không viền dễ bị nứt chân ốc nếu dùng tròng 1.56? Tìm hiểu ưu điểm phôi Mitsui MR-8 1.60 và 1.67 MR-7 cho người đeo kính thanh mảnh."
 category: "kien-thuc"
 categoryName: "Chọn Tròng & Hiểu Thông Số"
-coverImage: "/images/articles/pin-chon-trong-kinh-cho-gong-khoan-khong-vien-va-gong-manh.jpg"
+coverImage: "/images/articles/pin-chon-trong-kinh-cho-gong-khoan-khong-vien-va-gong-manh.webp"
 publishedAt: "2026-12-10"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

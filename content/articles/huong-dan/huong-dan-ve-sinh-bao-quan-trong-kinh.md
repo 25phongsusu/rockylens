@@ -5,7 +5,7 @@ title: "6 Nguyên Tắc Vệ Sinh & Bảo Quản Tròng Kính Không Trầy, Kh�
 description: "Hướng dẫn chi tiết 3 bước rửa kính sạch dầu tay tại nhà và 6 thói quen cần tránh để bảo vệ lớp váng phủ nano SHMC bền đẹp suốt 2-3 năm sử dụng."
 category: "huong-dan"
 categoryName: "Sử Dụng & Chăm Sóc Kính"
-coverImage: "/images/articles/pin-huong-dan-ve-sinh-bao-quan-trong-kinh.jpg"
+coverImage: "/images/articles/pin-huong-dan-ve-sinh-bao-quan-trong-kinh.webp"
 publishedAt: "2025-03-22"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

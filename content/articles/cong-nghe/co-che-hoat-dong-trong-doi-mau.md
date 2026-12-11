@@ -5,7 +5,7 @@ title: "Tròng Kính Đổi Màu Hoạt Động Thế Nào? Nên Chọn Loại T
 description: "Giải thích cách tròng kính đổi màu tự sẫm ngoài nắng trong 30-45 giây, lý do ít đổi màu trong ô tô và khác biệt giữa trộn phôi với phủ xoay Spin-Coating."
 category: "cong-nghe"
 categoryName: "Bảo Vệ Mắt Theo Lối Sống"
-coverImage: "/images/articles/pin-co-che-hoat-dong-trong-doi-mau.jpg"
+coverImage: "/images/articles/pin-co-che-hoat-dong-trong-doi-mau.webp"
 publishedAt: "2025-02-10"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

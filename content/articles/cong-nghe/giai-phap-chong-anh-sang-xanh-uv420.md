@@ -5,7 +5,7 @@ title: "Kính Chống Ánh Sáng Xanh UV420: Dân Văn Phòng & Designer Chọn 
 description: "Phân biệt ánh sáng xanh có hại 380-420nm và có lợi 455-495nm, cách chọn tròng BlueCut UV420 trong suốt không ám vàng cho người ngồi máy tính và làm đồ họa."
 category: "cong-nghe"
 categoryName: "Bảo Vệ Mắt Theo Lối Sống"
-coverImage: "/images/articles/pin-giai-phap-chong-anh-sang-xanh-uv420.jpg"
+coverImage: "/images/articles/pin-giai-phap-chong-anh-sang-xanh-uv420.webp"
 publishedAt: "2025-03-05"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

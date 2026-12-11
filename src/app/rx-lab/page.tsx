@@ -24,9 +24,9 @@ import { FAQItem } from '@/lib/seo/structured-data';
 import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Trung Tâm Gia Công Lab RX Freeform & Đặt Đánh Theo Đơn',
+  title: 'Trung Tâm Lab RX Freeform & Đặt Đánh Theo Đơn',
   description:
-    'Trung tâm gia công Lab tròng kính kỹ thuật số CanRx Freeform tiêu chuẩn quốc tế. Nhận đặt đánh độ cao (-20.00D đến +10.00D), độ loạn đến -6.00D, giao hàng 24-48h toàn quốc.',
+    'Trung tâm Lab RX kỹ thuật số CanRx Freeform chuẩn quốc tế. Nhận đặt đánh độ cao (-20.00D đến +10.00D), độ loạn -6.00D, giao nhanh 24-48h toàn quốc.',
   path: '/rx-lab/',
   keywords: [
     'gia công tròng kính kỹ thuật số CanRx',

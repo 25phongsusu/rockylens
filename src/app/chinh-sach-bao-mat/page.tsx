@@ -7,9 +7,9 @@ import { constructMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Chính Sách Bảo Mật, Bảo Hành & Tiêu Chuẩn Biên Tập',
+  title: 'Chính Sách Bảo Mật, Bảo Hành & Biên Tập',
   description:
-    'Thông tin pháp nhân Công ty TNHH Tầm Nhìn Sáng Việt Nam (Rocky Lens), chính sách bảo mật dữ liệu người dùng, bảo hành váng phủ 24 tháng và tiêu chuẩn kiểm duyệt nội dung quang học.',
+    'Thông tin pháp nhân Công ty TNHH Tầm Nhìn Sáng Việt Nam, chính sách bảo mật dữ liệu, bảo hành lớp phủ 24 tháng và tiêu chuẩn nội dung quang học.',
   path: '/chinh-sach-bao-mat/',
   keywords: [
     'chính sách bảo mật rocky lens',

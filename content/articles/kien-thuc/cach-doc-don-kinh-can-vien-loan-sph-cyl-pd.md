@@ -5,7 +5,7 @@ title: "Cách Đọc Đơn Kính Cận, Viễn, Loạn (SPH, CYL, AXIS, PD) Dễ
 description: "Hướng dẫn người mới cắt kính đọc chính xác từng ký hiệu OD, OS, SPH, CYL, AXIS, ADD và khoảng cách đồng tử PD trên toa khám mắt tại phòng khám."
 category: "kien-thuc"
 categoryName: "Chọn Tròng & Hiểu Thông Số"
-coverImage: "/images/articles/pin-cach-doc-don-kinh-can-vien-loan-sph-cyl-pd.jpg"
+coverImage: "/images/articles/pin-cach-doc-don-kinh-can-vien-loan-sph-cyl-pd.webp"
 publishedAt: "2026-12-10"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

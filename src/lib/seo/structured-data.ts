@@ -25,13 +25,13 @@ export const CANADIAN_OPTICIANS = [
     name: 'Tan Dang',
     role: 'Registered Optician (Canada)',
     credential: 'The College of Opticians of Ontario (COO)',
-    certImage: '/images/bangkhen/13.jpg',
+    certImage: '/images/bangkhen/13.webp',
   },
   {
     name: 'Tiep Truong',
     role: 'Registered Optician (Canada)',
     credential: 'The College of Opticians of Ontario (COO) & NACOR',
-    certImage: '/images/bangkhen/14.jpg',
+    certImage: '/images/bangkhen/14.webp',
   },
 ] as const;
 
@@ -54,7 +54,7 @@ export function organizationSchema() {
     ],
     legalName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: `${baseUrl}/assets/logo_rocky_transparent.png`,
+    logo: `${baseUrl}/assets/logo_rocky_transparent.webp`,
     image: `${baseUrl}/assets/og-banner.jpg`,
     description: siteConfig.description,
     telephone: '+84933102653',
@@ -294,7 +294,7 @@ export function articleSchema(article: Article) {
       name: 'Rocky Canada Opticians',
       logo: {
         '@type': 'ImageObject',
-        url: `${baseUrl}/assets/logo_rocky_transparent.png`,
+        url: `${baseUrl}/assets/logo_rocky_transparent.webp`,
       },
     },
     mainEntityOfPage: {

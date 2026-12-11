@@ -5,7 +5,7 @@ title: "So Sánh Chiết Suất Tròng Kính 1.56, 1.60, 1.67 và 1.74: Chọn S
 description: "So sánh độ mỏng, chỉ số Abbe, độ bền và mức giá giữa tròng kính chiết suất 1.56, 1.60 MR-8, 1.67 và 1.74 để người cận viễn chọn đúng theo số độ và gọng kính."
 category: "kien-thuc"
 categoryName: "Chọn Tròng & Hiểu Thông Số"
-coverImage: "/images/articles/pin-so-sanh-chiet-suat-trong-kinh.jpg"
+coverImage: "/images/articles/pin-so-sanh-chiet-suat-trong-kinh.webp"
 publishedAt: "2025-01-15"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

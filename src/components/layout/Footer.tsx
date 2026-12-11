@@ -13,7 +13,7 @@ export default function Footer() {
           {/* Col 1: Brand Info */}
           <div className="space-y-4">
             <img
-              src={assetUrl('/assets/logo_rocky_white.png')}
+              src={assetUrl('/assets/logo_rocky_white.webp')}
               alt={siteConfig.name}
               loading="lazy"
               decoding="async"

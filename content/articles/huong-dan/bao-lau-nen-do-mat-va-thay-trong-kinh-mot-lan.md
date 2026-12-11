@@ -5,7 +5,7 @@ title: "Bao Lâu Nên Đo Mắt Và Thay Tròng Kính? 6 Dấu Hiệu Kính Xu�
 description: "Lịch kiểm tra thị lực định kỳ cho trẻ em, người trưởng thành, người trên 40 tuổi và 6 dấu hiệu cho thấy tròng kính đã trầy váng, lệch độ cần thay mới."
 category: "huong-dan"
 categoryName: "Sử Dụng & Chăm Sóc Kính"
-coverImage: "/images/articles/pin-bao-lau-nen-do-mat-va-thay-trong-kinh-mot-lan.jpg"
+coverImage: "/images/articles/pin-bao-lau-nen-do-mat-va-thay-trong-kinh-mot-lan.webp"
 publishedAt: "2026-12-10"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

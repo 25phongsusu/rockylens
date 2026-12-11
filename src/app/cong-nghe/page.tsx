@@ -17,7 +17,7 @@ import { assetUrl } from '@/lib/utils';
 
 export const metadata: Metadata = constructMetadata({
   title: 'Công Nghệ Tròng Kính Freeform & Lớp Phủ SHMC',
-  description: 'Khám phá 4 công nghệ quang học Rocky Lens: Thiết kế phi cầu Aspheric, Màng phủ chống chói đa tầng SHMC, Lớp siêu trượt nước Super Hydrophobic và Khử bức xạ EMI BlueCut.',
+  description: 'Khám phá 4 công nghệ Rocky Lens: Thiết kế phi cầu Aspheric, Màng phủ chống chói SHMC, Siêu trượt nước Super Hydrophobic và Lọc ánh sáng xanh BlueCut.',
   path: '/cong-nghe/',
   keywords: [
     'công nghệ tròng kính Freeform',
@@ -47,7 +47,7 @@ const coreTechnologies: CorePillarItem[] = [
     badge: 'Thiết Kế Hình Học',
     title: 'Thiết Kế Phi Cầu Aspheric',
     subtitle: 'Aspheric Geometry (SPH)',
-    image: '/images/technologies/tech_aspheric_design.png',
+    image: '/images/technologies/tech_aspheric_design.webp',
     imageAlt: 'Sơ đồ so sánh tròng kính cầu thông thường và thiết kế phi cầu Aspheric SPH',
     points: [
       {

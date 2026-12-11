@@ -152,7 +152,7 @@ export default function AboutUsPage() {
             {/* Logo Rocky Canada Opticians */}
             <div className="lg:col-span-4 flex items-center justify-center lg:justify-end lg:pr-4">
               <img
-                src={assetUrl('/assets/logo_rocky_transparent.png')}
+                src={assetUrl('/assets/logo_rocky_transparent.webp')}
                 alt="Rocky Canada Opticians"
                 className="h-28 sm:h-36 w-auto object-contain drop-shadow-sm"
               />

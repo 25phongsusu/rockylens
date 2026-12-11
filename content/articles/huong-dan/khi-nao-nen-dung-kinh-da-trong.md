@@ -5,7 +5,7 @@ title: "Khi Nào Cần Kính Đa Tròng? 5 Dấu Hiệu Lão Thị Sau Tuổi 40
 description: "Nhận biết 5 dấu hiệu lão thị sớm sau tuổi 40, so sánh kính hai tròng cũ với đa tròng Freeform HD không vạch kẻ và cách chọn tròng phù hợp gọng kính."
 category: "huong-dan"
 categoryName: "Sử Dụng & Chăm Sóc Kính"
-coverImage: "/images/articles/pin-khi-nao-nen-dung-kinh-da-trong.jpg"
+coverImage: "/images/articles/pin-khi-nao-nen-dung-kinh-da-trong.webp"
 publishedAt: "2025-02-28"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

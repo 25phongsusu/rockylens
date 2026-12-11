@@ -22,8 +22,8 @@ import { CATEGORIES } from '@/features/products/product-types';
 import { assetUrl } from '@/lib/utils';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Nhà Phân Phối & Nguồn Hàng Tròng Kính B2B Cho Đại Lý',
-  description: 'Cung cấp sỉ tròng kính chính hãng Rocky Lens cho cửa hàng kính mắt, phòng khám nhãn khoa và chuỗi bán lẻ. Gia công Lab RX Freeform, hỗ trợ POSM và chiết khấu B2B.',
+  title: 'Phân Phối & Nguồn Hàng Tròng Kính B2B Cho Đại Lý',
+  description: 'Cung cấp sỉ tròng kính chính hãng Rocky Lens cho cửa hàng kính mắt và phòng khám. Gia công Lab RX Freeform, hỗ trợ POSM và chiết khấu B2B hấp dẫn.',
   path: '/danh-cho-doi-tac/',
   keywords: [
     'nhà phân phối tròng kính',

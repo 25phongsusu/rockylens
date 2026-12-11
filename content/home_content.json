@@ -233,7 +233,7 @@
         "category": "VẬT LIỆU & CHIẾT SUẤT",
         "title": "Độ mỏng bắt đầu từ sự lựa chọn phù hợp",
         "desc": "Chiết suất, độ kính và kích thước gọng đều ảnh hưởng đến độ dày thực tế của tròng. Hiểu rõ từng yếu tố giúp lựa chọn chính xác hơn.",
-        "image": "/images/technologies/tech_sec3_1.jpg",
+        "image": "/images/technologies/tech_sec3_1.webp",
         "linkText": "Tìm hiểu chiết suất",
         "link": "/blog/so-sanh-chiet-suat-trong-kinh/"
       },
@@ -241,7 +241,7 @@
         "category": "CÔNG NGHỆ LỚP PHỦ",
         "title": "Tối ưu trải nghiệm sử dụng hằng ngày",
         "desc": "Các công nghệ lớp phủ có thể giúp giảm phản xạ, hạn chế bám bẩn và hỗ trợ vệ sinh tròng kính, tùy theo từng sản phẩm.",
-        "image": "/images/technologies/tech_sec3_2.jpg",
+        "image": "/images/technologies/tech_sec3_2.webp",
         "linkText": "Khám phá lớp phủ",
         "link": "/blog/giai-phap-chong-anh-sang-xanh-uv420/"
       },
@@ -249,7 +249,7 @@
         "category": "THIẾT KẾ QUANG HỌC FREEFORM",
         "title": "Thiết kế hướng đến từng nhu cầu thị giác",
         "desc": "Công nghệ Freeform cho phép gia công các bề mặt quang học phức tạp, hỗ trợ nhiều thiết kế tròng kính đáp ứng các nhu cầu nhìn khác nhau.",
-        "image": "/images/technologies/tech_sec3_3.jpg",
+        "image": "/images/technologies/tech_sec3_3.webp",
         "linkText": "Tìm hiểu Freeform",
         "link": "/blog/khi-nao-nen-dung-kinh-da-trong/"
       }
@@ -283,21 +283,21 @@
         "category": "BẢO VỆ MẮT THEO LỐI SỐNG",
         "title": "Kính chống ánh sáng xanh UV420: dân văn phòng & designer chọn sao?",
         "desc": "Phân biệt ánh sáng xanh có hại 380-420nm và cách chọn tròng trong suốt không ám vàng.",
-        "image": "/images/articles/pin-giai-phap-chong-anh-sang-xanh-uv420.jpg"
+        "image": "/images/articles/pin-giai-phap-chong-anh-sang-xanh-uv420.webp"
       },
       {
         "slug": "cong-nghe-kinh-lai-xe-driveshield",
         "category": "BẢO VỆ MẮT THEO LỐI SỐNG",
         "title": "Kính lái xe ban đêm DriveShield: giảm chói đèn pha LED & đi mưa",
         "desc": "Giải pháp lọc dải sáng chói 440-460nm và trượt nước mưa giúp nhìn rõ vạch đường hơn.",
-        "image": "/images/articles/pin-cong-nghe-kinh-lai-xe-driveshield.jpg"
+        "image": "/images/articles/pin-cong-nghe-kinh-lai-xe-driveshield.webp"
       },
       {
         "slug": "kiem-soat-can-thi-tre-em-myocontrol",
         "category": "CHỌN TRÒNG & HIỂU THÔNG SỐ",
         "title": "Kiểm soát cận thị trẻ em bằng thấu kính D.I.M.S: phụ huynh cần biết gì?",
         "desc": "Hiểu cơ chế viễn thị chu biên và cách thấu kính vi điểm D.I.M.S làm chậm tăng độ ở trẻ 6-16 tuổi.",
-        "image": "/images/articles/pin-kiem-soat-can-thi-tre-em-myocontrol.jpg"
+        "image": "/images/articles/pin-kiem-soat-can-thi-tre-em-myocontrol.webp"
       }
     ]
   },

@@ -5,7 +5,7 @@ title: "Đeo Kính Mới Bị Chóng Mặt, Mỏi Mắt: Nguyên Nhân & Cách L
 description: "Giải thích 5 nguyên nhân khiến bạn bị nhức đầu, choáng nhẹ hoặc thấy mặt đất hơi cong khi đeo kính mới, và cách phân biệt thích nghi bình thường với sai số."
 category: "huong-dan"
 categoryName: "Sử Dụng & Chăm Sóc Kính"
-coverImage: "/images/articles/pin-moi-mat-khi-deo-kinh-moi-nguyen-nhan-va-cach-thich-nghi.jpg"
+coverImage: "/images/articles/pin-moi-mat-khi-deo-kinh-moi-nguyen-nhan-va-cach-thich-nghi.webp"
 publishedAt: "2026-12-10"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

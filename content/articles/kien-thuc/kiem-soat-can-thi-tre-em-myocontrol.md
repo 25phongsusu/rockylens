@@ -5,7 +5,7 @@ title: "Kiểm Soát Cận Thị Trẻ Em Bằng Thấu Kính D.I.M.S: Phụ Huy
 description: "Giải thích dễ hiểu nguyên nhân độ cận học sinh tăng nhanh và cách thấu kính vi điểm D.I.M.S MyoControl giúp làm chậm tiến triển cận thị ở trẻ từ 6 đến 16 tuổi."
 category: "kien-thuc"
 categoryName: "Chọn Tròng & Hiểu Thông Số"
-coverImage: "/images/articles/pin-kiem-soat-can-thi-tre-em-myocontrol.jpg"
+coverImage: "/images/articles/pin-kiem-soat-can-thi-tre-em-myocontrol.webp"
 publishedAt: "2025-03-12"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

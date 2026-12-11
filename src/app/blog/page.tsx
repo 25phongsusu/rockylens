@@ -7,7 +7,7 @@ import BlogPillarView from '@/components/content/BlogPillarView';
 import { constructMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Cẩm Nang Chọn Kính & Bảo Vệ Thị Lực Cho Người Dùng | Rocky Lens',
+  title: 'Cẩm Nang Chọn Kính & Bảo Vệ Thị Lực',
   description: '12 bài hướng dẫn thực tế dành cho người đeo kính: cách đọc đơn kính, chọn chiết suất, chống ánh sáng xanh, lái xe đêm, đa tròng lão thị và mẹo bảo quản kính.',
   path: '/blog/',
 });

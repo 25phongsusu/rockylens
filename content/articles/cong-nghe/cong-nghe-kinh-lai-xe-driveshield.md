@@ -5,7 +5,7 @@ title: "Kính Lái Xe Ban Đêm DriveShield: Giảm Chói Đèn Pha LED & Đi M�
 description: "Vì sao đèn pha LED xe ngược chiều gây lóa mắt khi đi đêm, và cách màng phủ quang phổ DriveShield cùng lớp trượt nước Nano SHMC giúp bạn nhìn rõ vạch đường hơn."
 category: "cong-nghe"
 categoryName: "Bảo Vệ Mắt Theo Lối Sống"
-coverImage: "/images/articles/pin-cong-nghe-kinh-lai-xe-driveshield.jpg"
+coverImage: "/images/articles/pin-cong-nghe-kinh-lai-xe-driveshield.webp"
 publishedAt: "2025-03-18"
 updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"

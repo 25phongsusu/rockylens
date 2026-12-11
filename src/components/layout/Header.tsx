@@ -57,12 +57,12 @@ export default function Header() {
           {/* Brand Logo with Real Rocky Image */}
           <Link href="/" className="flex items-center gap-3 group">
             <img
-              src={assetUrl('/assets/logo_rocky_transparent.png')}
+              src={assetUrl('/assets/logo_rocky_transparent.webp')}
               alt="Rocky Lens Canada"
               className="h-16 sm:h-[76px] w-auto object-contain transition-transform group-hover:scale-105 logo-default"
             />
             <img
-              src={assetUrl('/assets/logo_rocky_white.png')}
+              src={assetUrl('/assets/logo_rocky_white.webp')}
               alt="Rocky Lens Canada"
               className="h-16 sm:h-[76px] w-auto object-contain transition-transform group-hover:scale-105 logo-dark hidden"
             />
