@@ -71,11 +71,13 @@ const PRESET_QA: PresetQA[] = [
 ];
 
 const VERCEL_CHAT_URL = 'https://rockylens-chat-api.vercel.app/api/chat';
-const CHAT_ENDPOINT =
-  process.env.NEXT_PUBLIC_CHAT_API_URL ||
-  (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')
-    ? VERCEL_CHAT_URL
-    : '/api/chat');
+
+function getChatEndpoint() {
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+    return VERCEL_CHAT_URL;
+  }
+  return process.env.NEXT_PUBLIC_CHAT_API_URL || '/api/chat';
+}
 
 function renderMessageText(text: string) {
   const tokenRe = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
@@ -190,7 +192,7 @@ export default function AiChatWidget() {
     let sources: SourceLink[] = [];
 
     try {
-      const res = await fetch(CHAT_ENDPOINT, {
+      const res = await fetch(getChatEndpoint(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: clean, history: nextHistory }),
