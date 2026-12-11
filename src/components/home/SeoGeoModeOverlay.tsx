@@ -7,8 +7,8 @@ import {
   Eye,
   EyeOff,
   Layers,
-  Minimize2,
   Maximize2,
+  Minimize2,
   ScanSearch,
   Sparkles,
   X,
@@ -26,6 +26,7 @@ interface MeasuredBox {
   left: number;
   width: number;
   height: number;
+  useFixed: boolean;
   badgeIndexOffset: number;
 }
 
@@ -36,6 +37,7 @@ export default function SeoGeoModeOverlay() {
   const [isMinimized, setIsMinimized] = useState(false);
   const [activeCategory, setActiveCategory] = useState<'ALL' | SeoGeoCategory>('ALL');
   const [selectedId, setSelectedId] = useState<string>(HOME_SEO_GEO_ANNOTATIONS[0].id);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [boxes, setBoxes] = useState<MeasuredBox[]>([]);
 
   const filteredAnnotations = useMemo(() => {
@@ -57,6 +59,8 @@ export default function SeoGeoModeOverlay() {
       return;
     }
 
+    const scrollX = window.scrollX || window.pageXOffset || 0;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
     const nextBoxes: MeasuredBox[] = [];
     const seenPositions = new Map<string, number>();
 
@@ -70,16 +74,22 @@ export default function SeoGeoModeOverlay() {
       const rect = el.getBoundingClientRect();
       if (rect.width === 0 && rect.height === 0) continue;
 
-      const posKey = `${Math.round(rect.left)}:${Math.round(rect.top)}`;
+      const isStickyNav = annotation.id === 'seo-nav';
+      const useFixed = Boolean(annotation.isFixed || isStickyNav);
+      const top = useFixed ? rect.top : rect.top + scrollY;
+      const left = useFixed ? rect.left : rect.left + scrollX;
+
+      const posKey = `${useFixed ? 'F' : 'A'}:${Math.round(left)}:${Math.round(top)}`;
       const offsetCount = seenPositions.get(posKey) ?? 0;
       seenPositions.set(posKey, offsetCount + 1);
 
       nextBoxes.push({
         annotation,
-        top: rect.top,
-        left: rect.left,
+        top,
+        left,
         width: rect.width,
         height: rect.height,
+        useFixed,
         badgeIndexOffset: offsetCount,
       });
     }
@@ -108,7 +118,7 @@ export default function SeoGeoModeOverlay() {
       attributeFilter: ['class', 'style', 'aria-expanded'],
     });
 
-    const timer = window.setInterval(measureElements, 800);
+    const timer = window.setInterval(measureElements, 1000);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -138,8 +148,10 @@ export default function SeoGeoModeOverlay() {
     if (!el && item.fallbackSelector) {
       el = document.querySelector(item.fallbackSelector) as HTMLElement | null;
     }
-    if (el && !item.isFixed) {
+    if (el && !item.isFixed && item.id !== 'seo-nav') {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else if (item.id === 'seo-nav' || item.id === 'geo-topbar') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     window.setTimeout(measureElements, 350);
   };
@@ -177,65 +189,88 @@ export default function SeoGeoModeOverlay() {
     );
   }
 
+  const renderOverlayItem = ({
+    annotation,
+    top,
+    left,
+    width,
+    height,
+    useFixed,
+    badgeIndexOffset,
+  }: MeasuredBox) => {
+    const meta = SEO_GEO_CATEGORIES[annotation.category];
+    const isSelected = selectedAnnotation?.id === annotation.id;
+    const isHovered = hoveredId === annotation.id;
+    const showFrame = isSelected || isHovered;
+
+    const badgeTop = annotation.isFixed
+      ? Math.max(8, top - 28)
+      : top < 28
+        ? top + 4
+        : top - 14;
+    const badgeLeft = annotation.isFixed
+      ? Math.max(8, left - badgeIndexOffset * 76)
+      : Math.max(8, left + 8 + badgeIndexOffset * 76);
+
+    const posClass = useFixed ? 'fixed' : 'absolute';
+    const zFrame = useFixed ? 'z-[41]' : 'z-[25]';
+    const zBadge = useFixed ? 'z-[42]' : isSelected ? 'z-[35]' : 'z-[26]';
+
+    return (
+      <React.Fragment key={annotation.id}>
+        {showFrame && (
+          <div
+            style={{
+              top: `${top}px`,
+              left: `${left}px`,
+              width: `${width}px`,
+              height: `${height}px`,
+              borderColor: meta.borderColor,
+              backgroundColor: isSelected ? meta.bgSoft : 'transparent',
+              boxShadow: isSelected
+                ? `0 0 0 2px ${meta.borderColor}40, inset 0 0 0 1px ${meta.borderColor}`
+                : undefined,
+            }}
+            className={`${posClass} ${zFrame} rounded-xl border-2 transition-all duration-150 pointer-events-none ${
+              isSelected ? 'border-solid' : 'border-dashed opacity-75'
+            }`}
+          />
+        )}
+        <button
+          type="button"
+          onClick={() => handleSelectAnnotation(annotation, false)}
+          onMouseEnter={() => setHoveredId(annotation.id)}
+          onMouseLeave={() => setHoveredId((prev) => (prev === annotation.id ? null : prev))}
+          style={{
+            top: `${badgeTop}px`,
+            left: `${badgeLeft}px`,
+            backgroundColor: meta.color,
+            color: meta.badgeText,
+          }}
+          className={`${posClass} ${zBadge} pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow-md transition-transform cursor-pointer hover:scale-105 ${
+            isSelected ? 'ring-2 ring-white scale-105 shadow-xl' : 'opacity-90 hover:opacity-100'
+          }`}
+          title={`${meta.label}: ${annotation.title}`}
+        >
+          <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-black/25 text-[10px] font-black">
+            {annotation.number}
+          </span>
+          <span>{meta.label}</span>
+        </button>
+      </React.Fragment>
+    );
+  };
+
   return (
     <>
-      {/* Viewport-anchored highlight boxes */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 z-30 pointer-events-none overflow-hidden"
-      >
-        {boxes.map(({ annotation, top, left, width, height, badgeIndexOffset }) => {
-          const meta = SEO_GEO_CATEGORIES[annotation.category];
-          const isSelected = selectedAnnotation?.id === annotation.id;
-          const clampedTop = Math.max(4, top);
-          const badgeTop =
-            annotation.isFixed || top < 28
-              ? Math.max(6, top - 28)
-              : Math.max(6, top + 6);
-          const badgeLeft = annotation.isFixed
-            ? Math.max(8, left - badgeIndexOffset * 74)
-            : Math.max(8, left + 8 + badgeIndexOffset * 74);
+      {/* Document-flow markers (scroll naturally with page content, never smear on scroll) */}
+      <div aria-hidden="true" className="pointer-events-none">
+        {boxes.filter((b) => !b.useFixed).map(renderOverlayItem)}
+      </div>
 
-          return (
-            <React.Fragment key={annotation.id}>
-              <div
-                style={{
-                  top: `${clampedTop}px`,
-                  left: `${left}px`,
-                  width: `${width}px`,
-                  height: `${height}px`,
-                  borderColor: meta.borderColor,
-                  backgroundColor: isSelected ? meta.bgSoft : 'transparent',
-                  boxShadow: isSelected
-                    ? `0 0 0 3px ${meta.borderColor}40, inset 0 0 0 1px ${meta.borderColor}`
-                    : `inset 0 0 0 1px ${meta.borderColor}55`,
-                }}
-                className={`fixed rounded-xl transition-all duration-200 pointer-events-none ${
-                  isSelected ? 'border-2 border-solid' : 'border-2 border-dashed'
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => handleSelectAnnotation(annotation, false)}
-                style={{
-                  top: `${badgeTop}px`,
-                  left: `${badgeLeft}px`,
-                  backgroundColor: meta.color,
-                  color: meta.badgeText,
-                }}
-                className={`fixed pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-lg transition-transform cursor-pointer hover:scale-105 ${
-                  isSelected ? 'ring-2 ring-white scale-105 z-40' : 'opacity-95'
-                }`}
-                title={`${meta.label}: ${annotation.title}`}
-              >
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-black/25 text-[10px] font-black">
-                  {annotation.number}
-                </span>
-                <span>{meta.label}</span>
-              </button>
-            </React.Fragment>
-          );
-        })}
+      {/* Fixed / sticky markers */}
+      <div aria-hidden="true" className="pointer-events-none">
+        {boxes.filter((b) => b.useFixed).map(renderOverlayItem)}
       </div>
 
       {/* Floating Inspector Drawer */}
@@ -259,7 +294,7 @@ export default function SeoGeoModeOverlay() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 truncate">
-                Báo cáo kiểm định trực quan Rocky Lens
+                Bấm từng nhãn hoặc chọn mục bên dưới để soi vùng
               </p>
             </div>
           </div>
@@ -417,6 +452,8 @@ export default function SeoGeoModeOverlay() {
                     key={item.id}
                     type="button"
                     onClick={() => handleSelectAnnotation(item, true)}
+                    onMouseEnter={() => setHoveredId(item.id)}
+                    onMouseLeave={() => setHoveredId((prev) => (prev === item.id ? null : prev))}
                     className={`w-full text-left flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-white/15 text-white font-semibold'
