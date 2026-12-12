@@ -12,7 +12,7 @@ export const metadata: Metadata = constructMetadata({
   description:
     'Cập nhật các sự kiện nổi bật của Rocky Lens Canada: Hội nghị Nhãn khoa Toàn quốc (VOS), hành trình khám mắt học đường thiện nguyện tại Cần Thơ, hội thảo đào tạo chuyển giao công nghệ Lab RX và lễ vinh danh đối tác chiến lược.',
   path: '/su-kien/',
-  image: '/images/events/nhan-khoa-2023-gian-hang-rocky.webp',
+  image: '/images/events/vos-2026-da-nang-1.webp',
   keywords: [
     'sự kiện rocky lens',
     'hội nghị nhãn khoa việt nam',

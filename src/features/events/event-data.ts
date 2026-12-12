@@ -40,19 +40,23 @@ export const eventsList: EventItem[] = [
     category: 'hoi-nghi',
     categoryLabel: 'Hội Nghị Nhãn Khoa',
     badge: 'Sự Kiện Mới Nhất 2026',
-    date: 'Tháng 10/2026',
+    date: 'Tháng 11/2026',
     year: '2026',
-    location: 'TP. Hồ Chí Minh & Toàn quốc',
+    location: 'Đà Nẵng & Toàn quốc',
     venue: 'Hội nghị Khoa học Nhãn khoa Việt Nam (VOS 2026)',
-    coverImage: '/images/events/nhan-khoa-2023-gian-hang-rocky.webp',
+    coverImage: '/images/events/vos-2026-da-nang-1.webp',
     gallery: [
       {
-        src: '/images/events/nhan-khoa-2023-gian-hang-rocky.webp',
-        caption: 'Gian hàng Rocky Lens Canada tại Hội nghị Nhãn khoa Toàn quốc VOS 2026 (ảnh tạm — chờ cập nhật)',
+        src: '/images/events/vos-2026-da-nang-1.webp',
+        caption: 'Bác sĩ & đối tác check-in tại gian hàng Rocky Lens Canada ở Hội nghị Nhãn khoa Toàn quốc VOS 2026 Đà Nẵng',
       },
       {
-        src: '/images/real/event_ophthalmology.webp',
-        caption: 'Không gian trưng bày và giao lưu chuyên môn nhãn khoa VOS 2026 (ảnh tạm — chờ cập nhật)',
+        src: '/images/events/vos-2026-da-nang-2.webp',
+        caption: 'Khách tham quan trải nghiệm BST tròng đổi màu thời thượng — Chọn Rocky, Chọn Chất Lượng tại VOS 2026',
+      },
+      {
+        src: '/images/events/vos-2026-da-nang-3.webp',
+        caption: 'Không gian giao lưu chuyên môn và tư vấn giải pháp thị lực cùng đội ngũ Rocky Lens tại VOS 2026',
       },
     ],
     summary:
