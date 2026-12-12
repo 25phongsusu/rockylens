@@ -50,7 +50,7 @@ export default function PrivacyAndTrustPage() {
           </p>
           <ul className="list-disc ml-5 space-y-2 text-sm text-slate-700 leading-relaxed">
             <li><strong>Trợ lý AI Chat trên website:</strong> Câu hỏi của bạn chỉ được sử dụng trong phiên làm việc để tra cứu dữ liệu công khai trên website Rocky Lens và trả lời trực tiếp; vui lòng không nhập số CMND/CCCD, hồ sơ bệnh án riêng tư hoặc thông tin tài khoản ngân hàng vào khung chat.</li>
-            <li><strong>Liên hệ qua Hotline / Zalo / Email:</strong> Khi bạn chủ động gọi điện tới {siteConfig.phones.hotlineDisplay} hoặc gửi email về {siteConfig.emails.contact}, thông tin liên hệ chỉ được sử dụng để tư vấn đại lý gần nhất, hỗ trợ bảo hành hoặc xử lý đơn Lab RX cho cửa hàng đối tác.</li>
+            <li><strong>Liên hệ qua Hotline / Zalo / Email:</strong> Khi bạn chủ động gọi điện tới Miền Nam ({siteConfig.phones.southDisplay}), Miền Bắc ({siteConfig.phones.northDisplay}) hoặc gửi email về {siteConfig.emails.contact}, thông tin liên hệ chỉ được sử dụng để tư vấn đại lý gần nhất, hỗ trợ bảo hành hoặc xử lý đơn Lab RX cho cửa hàng đối tác.</li>
             <li><strong>Cam kết không chia sẻ dữ liệu:</strong> {siteConfig.legalName} không bán, cho thuê hoặc chia sẻ thông tin liên hệ của khách hàng cho bên thứ ba vì mục đích thương mại.</li>
           </ul>
         </section>
@@ -88,11 +88,15 @@ export default function PrivacyAndTrustPage() {
           <div className="text-sm text-slate-700 space-y-1.5">
             <p><strong>Đơn vị phân phối:</strong> {siteConfig.legalName} (Clearly Vietnam)</p>
             <p><strong>Mã số doanh nghiệp:</strong> {siteConfig.taxId} (Sở Kế hoạch và Đầu tư TP.HCM cấp)</p>
-            <p><strong>Khu vực tổng kho &amp; văn phòng:</strong> TP. Hồ Chí Minh và Hà Nội (Giờ làm việc: Thứ 2 – Thứ 7, 08:00 – 17:30)</p>
+            <p><strong>Khu vực tổng kho &amp; văn phòng:</strong> TP. Hồ Chí Minh, Hà Nội và TP. Đà Nẵng (Giờ làm việc: Thứ 2 – Thứ 7, 08:00 – 17:30)</p>
             <div className="flex flex-wrap gap-4 pt-2">
-              <a href={`tel:${siteConfig.phones.hotline}`} className="inline-flex items-center gap-1.5 font-bold text-[var(--color-primary)] hover:underline">
+              <a href={`tel:${siteConfig.phones.south}`} className="inline-flex items-center gap-1.5 font-bold text-[var(--color-primary)] hover:underline">
                 <Phone className="w-4 h-4" />
-                <span>Hotline / Zalo: {siteConfig.phones.hotlineDisplay}</span>
+                <span>Miền Nam: {siteConfig.phones.southDisplay}</span>
+              </a>
+              <a href={`tel:${siteConfig.phones.north}`} className="inline-flex items-center gap-1.5 font-bold text-[var(--color-primary)] hover:underline">
+                <Phone className="w-4 h-4" />
+                <span>Miền Bắc: {siteConfig.phones.northDisplay}</span>
               </a>
               <a href={`mailto:${siteConfig.emails.contact}`} className="inline-flex items-center gap-1.5 font-bold text-[var(--color-primary)] hover:underline">
                 <Mail className="w-4 h-4" />

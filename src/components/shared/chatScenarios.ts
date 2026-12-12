@@ -153,7 +153,7 @@ export const CHAT_SCENARIO_GROUPS: ChatScenarioGroup[] = [
         id: 'warranty-24m',
         question: 'Chính sách bảo hành lớp váng phủ 24 tháng áp dụng ra sao?',
         answer:
-          `Tất cả tròng kính Rocky Lens chính hãng phân phối bởi **${siteConfig.legalName}** được bảo hành **24 tháng** đối với lỗi bong tróc lớp váng phủ **Nano SHMC** (lỗi kỹ thuật từ nhà sản xuất).\n• Nếu cần hỗ trợ kiểm tra bảo hành, liên hệ Hotline/Zalo **${siteConfig.phones.hotlineDisplay}**.`,
+          `Tất cả tròng kính Rocky Lens chính hãng phân phối bởi **${siteConfig.legalName}** được bảo hành **24 tháng** đối với lỗi bong tróc lớp váng phủ **Nano SHMC** (lỗi kỹ thuật từ nhà sản xuất).\n• Nếu cần hỗ trợ kiểm tra bảo hành, liên hệ Miền Nam **${siteConfig.phones.southDisplay}** hoặc Miền Bắc **${siteConfig.phones.northDisplay}**.`,
         sources: [
           { title: 'Chính sách Bảo mật & Bảo hành', url: '/chinh-sach-bao-mat/' },
           { title: 'Liên hệ hỗ trợ', url: '/lien-he/' },
@@ -200,7 +200,7 @@ export const CHAT_SCENARIO_GROUPS: ChatScenarioGroup[] = [
         id: 'warehouses-hotline',
         question: 'Địa chỉ tổng kho TP.HCM, Hà Nội & Hotline liên hệ trực tiếp?',
         answer:
-          `• **Pháp nhân phân phối:** ${siteConfig.legalName} (MST: ${siteConfig.taxId})\n• **Hotline / Zalo:** **${siteConfig.phones.hotlineDisplay}**\n• **Email:** ${siteConfig.emails.b2b}\n• **Hệ thống kho:** Trung tâm phân phối & Lab RX tại **TP. Hồ Chí Minh** và **Hà Nội** (08:00 – 17:30, Thứ 2 – Thứ 7).`,
+          `• **Pháp nhân phân phối:** ${siteConfig.legalName} (MST: ${siteConfig.taxId})\n• **SĐT Miền Nam:** **${siteConfig.phones.southDisplay}**\n• **SĐT Miền Bắc:** **${siteConfig.phones.northDisplay}**\n• **Email:** ${siteConfig.emails.b2b}\n• **Hệ thống văn phòng:** TP. Hồ Chí Minh, Hà Nội & TP. Đà Nẵng (08:00 – 17:30, Thứ 2 – Thứ 7).`,
         sources: [
           { title: 'Thông tin Liên hệ & Kho', url: '/lien-he/' },
           { title: 'Về chúng tôi', url: '/ve-chung-toi/' },
@@ -220,7 +220,7 @@ export const CHAT_SCENARIO_GROUPS: ChatScenarioGroup[] = [
         id: 'find-store',
         question: 'Tìm cửa hàng / đại lý Rocky Lens gần nhất ở đâu?',
         answer:
-          `Bạn có thể xem thông tin hệ thống đại lý hoặc nhắn trực tiếp khu vực bạn đang ở qua Hotline/Zalo **${siteConfig.phones.hotlineDisplay}** để được chỉ dẫn tới cửa hàng mắt kính đối tác chính hãng gần nhất tại 34 tỉnh thành.`,
+          `Bạn có thể xem thông tin hệ thống đại lý hoặc nhắn trực tiếp khu vực bạn đang ở qua SĐT Miền Nam **${siteConfig.phones.southDisplay}** / Miền Bắc **${siteConfig.phones.northDisplay}** để được chỉ dẫn tới cửa hàng mắt kính đối tác chính hãng gần nhất.`,
         sources: [
           { title: 'Tìm Đại Lý Gần Nhất', url: '/lien-he/' },
           { title: 'Chat Zalo Tư Vấn', url: siteConfig.zalo.url },

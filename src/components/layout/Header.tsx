@@ -151,16 +151,22 @@ export default function Header() {
               >
                 Tìm Đại Lý Gần Nhất
               </Link>
-              <div className="flex items-center justify-around text-sm font-medium text-slate-600 pt-1">
-                <a href={`tel:${siteConfig.phones.hotline}`} className="flex items-center gap-1.5 hover:text-[var(--color-primary)]">
-                  <Phone className="w-4 h-4 text-[var(--color-primary)]" />
-                  <span>Hotline: {siteConfig.phones.hotlineDisplay}</span>
-                </a>
+              <div className="flex flex-col gap-2 text-sm font-medium text-slate-600 pt-1">
+                <div className="flex items-center justify-around">
+                  <a href={`tel:${siteConfig.phones.south}`} className="flex items-center gap-1.5 hover:text-[var(--color-primary)]">
+                    <Phone className="w-4 h-4 text-[var(--color-primary)]" />
+                    <span>MN: {siteConfig.phones.southDisplay}</span>
+                  </a>
+                  <a href={`tel:${siteConfig.phones.north}`} className="flex items-center gap-1.5 hover:text-[var(--color-primary)]">
+                    <Phone className="w-4 h-4 text-[var(--color-primary)]" />
+                    <span>MB: {siteConfig.phones.northDisplay}</span>
+                  </a>
+                </div>
                 <a
                   href={siteConfig.zalo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
+                  className="flex items-center justify-center gap-1.5 text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Tư Vấn Zalo</span>

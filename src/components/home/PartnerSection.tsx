@@ -79,11 +79,17 @@ export default function PartnerSection() {
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/30 text-cyan-300 text-[11px] font-bold uppercase tracking-wider">
               KẾT NỐI TRỰC TIẾP
             </span>
-            <a href={`tel:${siteConfig.phones.hotline}`} className="inline-flex items-center gap-1.5 font-bold text-white hover:text-cyan-200 transition-colors">
+            <a href={`tel:${siteConfig.phones.south}`} className="inline-flex items-center gap-1.5 font-bold text-white hover:text-cyan-200 transition-colors">
               <svg className="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              <span>{siteConfig.phones.hotlineDisplay}</span>
+              <span>Miền Nam: {siteConfig.phones.southDisplay}</span>
+            </a>
+            <a href={`tel:${siteConfig.phones.north}`} className="inline-flex items-center gap-1.5 font-bold text-white hover:text-cyan-200 transition-colors">
+              <svg className="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>Miền Bắc: {siteConfig.phones.northDisplay}</span>
             </a>
             <a href={`mailto:${siteConfig.emails.b2b}`} className="inline-flex items-center gap-1.5 text-cyan-100 hover:text-white transition-colors">
               <svg className="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

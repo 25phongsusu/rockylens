@@ -73,11 +73,19 @@ export default function ContactPage() {
               </div>
               <h2 className="text-lg font-bold text-heading mb-2">Hotline Hỗ Trợ Khách Hàng</h2>
               <p className="text-xs text-[var(--color-muted)] mb-4">Tư vấn thông số tròng kính, giải đáp khúc xạ và chỉ dẫn đại lý mắt kính gần nhất.</p>
-              <div className="space-y-1">
-                <div className="text-xs text-[var(--color-muted)] font-semibold">Hotline Chăm Sóc Khách Hàng:</div>
-                <a href={`tel:${siteConfig.phones.hotline}`} className="text-lg font-black text-[var(--color-primary)] hover:underline">
-                  {siteConfig.phones.hotlineDisplay}
-                </a>
+              <div className="space-y-2">
+                <div>
+                  <div className="text-xs text-[var(--color-muted)] font-semibold">Miền Nam:</div>
+                  <a href={`tel:${siteConfig.phones.south}`} className="text-lg font-black text-[var(--color-primary)] hover:underline">
+                    {siteConfig.phones.southDisplay}
+                  </a>
+                </div>
+                <div>
+                  <div className="text-xs text-[var(--color-muted)] font-semibold">Miền Bắc:</div>
+                  <a href={`tel:${siteConfig.phones.north}`} className="text-lg font-black text-[var(--color-primary)] hover:underline">
+                    {siteConfig.phones.northDisplay}
+                  </a>
+                </div>
               </div>
             </div>
             <div className="pt-6 mt-6 border-t border-[var(--color-border)]/30 space-y-2.5">
@@ -91,10 +99,17 @@ export default function ContactPage() {
                 <MessageCircle className="w-3.5 h-3.5" />
               </a>
               <a
-                href={`tel:${siteConfig.phones.hotline}`}
+                href={`tel:${siteConfig.phones.south}`}
                 className="w-full inline-flex items-center justify-center space-x-2 py-2 px-4 rounded-xl text-xs font-semibold bg-white border border-[var(--color-border)] hover:border-[var(--color-primary)] text-heading transition-colors"
               >
-                <span>Gọi Hotline: {siteConfig.phones.hotlineDisplay}</span>
+                <span>Gọi Miền Nam: {siteConfig.phones.southDisplay}</span>
+                <Phone className="w-3.5 h-3.5 text-[var(--color-primary)]" />
+              </a>
+              <a
+                href={`tel:${siteConfig.phones.north}`}
+                className="w-full inline-flex items-center justify-center space-x-2 py-2 px-4 rounded-xl text-xs font-semibold bg-white border border-[var(--color-border)] hover:border-[var(--color-primary)] text-heading transition-colors"
+              >
+                <span>Gọi Miền Bắc: {siteConfig.phones.northDisplay}</span>
                 <Phone className="w-3.5 h-3.5 text-[var(--color-primary)]" />
               </a>
             </div>

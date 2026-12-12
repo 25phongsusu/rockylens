@@ -225,11 +225,18 @@ export default function RxLabPage() {
               <span>Tư Vấn Kỹ Thuật Lab RX</span>
             </a>
             <a
-              href={`tel:${siteConfig.phones.hotline}`}
-              className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 text-base font-semibold backdrop-blur-md transition-all inline-flex items-center gap-2"
+              href={`tel:${siteConfig.phones.south}`}
+              className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 text-sm sm:text-base font-semibold backdrop-blur-md transition-all inline-flex items-center gap-2"
             >
               <Phone className="w-4 h-4 text-[var(--button-start)]" />
-              <span>Hotline Kỹ Thuật: {siteConfig.phones.hotlineDisplay}</span>
+              <span>Miền Nam: {siteConfig.phones.southDisplay}</span>
+            </a>
+            <a
+              href={`tel:${siteConfig.phones.north}`}
+              className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 text-sm sm:text-base font-semibold backdrop-blur-md transition-all inline-flex items-center gap-2"
+            >
+              <Phone className="w-4 h-4 text-[var(--button-start)]" />
+              <span>Miền Bắc: {siteConfig.phones.northDisplay}</span>
             </a>
           </div>
         </div>
@@ -456,7 +463,7 @@ export default function RxLabPage() {
           </div>
           <div className="p-4 bg-slate-50/60 border-t border-slate-100 text-xs text-brand-muted flex flex-wrap items-center justify-between gap-2">
             <span>* Đối với các toa lăng kính Prism &gt; 5Δ hoặc độ viễn trên +10.00D, vui lòng liên hệ trực tiếp kỹ sư Lab để tính toán biên dạng tròng riêng biệt.</span>
-            <span className="font-bold text-[var(--color-primary)]">Hỗ trợ kỹ thuật 24/7 qua Zalo: {siteConfig.phones.hotlineDisplay}</span>
+            <span className="font-bold text-[var(--color-primary)]">Hỗ trợ kỹ thuật qua Zalo: MN {siteConfig.phones.southDisplay} | MB {siteConfig.phones.northDisplay}</span>
           </div>
         </div>
       </section>
@@ -513,7 +520,7 @@ export default function RxLabPage() {
                   className="w-full py-3.5 rounded-full button-primary text-sm font-bold shadow-md cursor-pointer hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 active:scale-95"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Gửi Toa Tư Vấn Kỹ Thuật Qua Zalo ({siteConfig.phones.hotlineDisplay})</span>
+                  <span>Gửi Toa Tư Vấn Kỹ Thuật (MN: {siteConfig.phones.southDisplay} | MB: {siteConfig.phones.northDisplay})</span>
                 </a>
               </div>
             </div>
