@@ -1044,3 +1044,14 @@ body {
   transform: scale(0.84);
   transform-origin: center right;
 }
+
+/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
+.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
+.b24-widget-button-position-bottom-right {
+  bottom: 82px !important;
+  right: 22px !important;
+}
+.b24-widget-button-inner-container {
+  transform: scale(0.84);
+  transform-origin: center right;
+}
