@@ -15,6 +15,10 @@ export interface SiteConfig {
     hotline: string;
     hotlineDisplay: string;
     office: string;
+    south: string;
+    southDisplay: string;
+    north: string;
+    northDisplay: string;
   };
   zalo: {
     url: string;
@@ -34,6 +38,7 @@ export interface SiteConfig {
   };
   social: {
     facebook?: string;
+    instagram?: string;
     youtube?: string;
     linkedin?: string;
   };
@@ -59,29 +64,38 @@ export const siteConfig: SiteConfig = {
   slogan: 'Nhà phân phối tròng kính từ Canada',
   description: 'Rocky Lens – Trung tâm phân phối tròng kính B2B & gia công Lab công nghệ quốc tế tại Việt Nam. Cung cấp sỉ tròng cận, đổi màu, chống ánh sáng xanh cho cửa hàng kính.',
   emails: {
-    contact: 'info@rockylens.com',
-    b2b: 'info@rockylens.com',
+    contact: 'contact@rockylens.com',
+    b2b: 'contact@rockylens.com',
   },
   phones: {
-    hotline: '0933102653',
-    hotlineDisplay: '0933 102 653',
-    office: '0933 102 653',
+    hotline: '0384826368',
+    hotlineDisplay: '0384 826 368',
+    office: '0384 826 368 (Miền Nam) | 0968 202 265 (Miền Bắc)',
+    south: '0384826368',
+    southDisplay: '0384 826 368',
+    north: '0968202265',
+    northDisplay: '0968 202 265',
   },
   zalo: {
-    url: 'https://zalo.me/0933102653',
-    display: '0933 102 653 (Zalo Hỗ Trợ)',
+    url: 'https://zalo.me/0384826368',
+    display: '0384 826 368 (Zalo Miền Nam)',
   },
   addresses: [
     {
-      title: 'Văn phòng & Tổng kho TP. Hồ Chí Minh',
-      street: 'Trung tâm phân phối khu vực miền Nam',
+      title: 'Địa chỉ 1 — TP. Hồ Chí Minh',
+      street: '324/1 Lý Thường Kiệt, Phường Diên Hồng',
       city: 'TP. Hồ Chí Minh',
       isPrimary: true,
     },
     {
-      title: 'Văn phòng & Tổng kho Hà Nội',
-      street: 'Trung tâm phân phối khu vực miền Bắc',
+      title: 'Địa chỉ 2 — Hà Nội',
+      street: '90A Đặng Tiến Đông, Phường Ô Chợ Dừa',
       city: 'Hà Nội',
+    },
+    {
+      title: 'Địa chỉ 3 — TP. Đà Nẵng',
+      street: '16 Ngô Gia Tự, Phường Hải Châu',
+      city: 'TP. Đà Nẵng',
     },
   ],
   colors: {
@@ -92,6 +106,7 @@ export const siteConfig: SiteConfig = {
   },
   social: {
     facebook: 'https://www.facebook.com/rockylensvietnam',
+    instagram: 'https://www.instagram.com/rocky.lens',
     youtube: 'https://www.youtube.com/@RockyLens',
   },
   apps: {

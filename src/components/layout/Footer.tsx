@@ -37,6 +37,16 @@ export default function Footer() {
                     Facebook
                   </a>
                 )}
+                {siteConfig.social.instagram && (
+                  <a
+                    href={siteConfig.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors"
+                  >
+                    Instagram
+                  </a>
+                )}
                 {siteConfig.social.youtube && (
                   <a
                     href={siteConfig.social.youtube}
@@ -104,13 +114,35 @@ export default function Footer() {
 
           {/* Col 4: Distribution & Contact */}
           <div className="space-y-3">
-            <span className="text-white font-bold text-lg block">Tiếp Nhận Đại Lý &amp; B2B</span>
+            <span className="text-white font-bold text-lg block">Thông Tin Liên Hệ</span>
             <div className="space-y-2 text-base text-slate-400 font-medium">
-              <p><strong>Hotline B2B:</strong> {siteConfig.phones.hotlineDisplay}</p>
-              <p><strong>Email Đại Lý:</strong> {siteConfig.emails.b2b}</p>
-              <p><strong>Zalo Hợp Tác:</strong> {siteConfig.phones.hotlineDisplay}</p>
-              <p><strong>Trung Tâm Kho:</strong> TP. Hồ Chí Minh &amp; Hà Nội</p>
-              <p className="text-base text-slate-400 font-medium pt-2">
+              <p>
+                <strong>SĐT Miền Nam:</strong>{' '}
+                <a href={`tel:${siteConfig.phones.south}`} className="text-slate-300 hover:text-white transition-colors">
+                  {siteConfig.phones.southDisplay}
+                </a>
+              </p>
+              <p>
+                <strong>SĐT Miền Bắc:</strong>{' '}
+                <a href={`tel:${siteConfig.phones.north}`} className="text-slate-300 hover:text-white transition-colors">
+                  {siteConfig.phones.northDisplay}
+                </a>
+              </p>
+              <p>
+                <strong>Email:</strong>{' '}
+                <a href={`mailto:${siteConfig.emails.contact}`} className="text-slate-300 hover:text-white transition-colors">
+                  {siteConfig.emails.contact}
+                </a>
+              </p>
+              <div className="pt-1 space-y-1.5 text-sm leading-relaxed">
+                {siteConfig.addresses.map((addr, idx) => (
+                  <p key={addr.city}>
+                    <strong className="text-slate-300">Địa chỉ {idx + 1}:</strong>{' '}
+                    {addr.street}, {addr.city}
+                  </p>
+                ))}
+              </div>
+              <p className="text-sm text-slate-400 font-medium pt-1">
                 Giờ làm việc: 08:00 - 17:30 (Thứ 2 - Thứ 7)
               </p>
             </div>
