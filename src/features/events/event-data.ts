@@ -79,51 +79,6 @@ export const eventsList: EventItem[] = [
     partnerCallout: 'Quý bác sĩ và đối tác phòng khám có nhu cầu nhận bộ tài liệu kỹ thuật VOS 2026 vui lòng liên hệ trực tiếp Hotline B2B Rocky Lens.',
   },
   {
-    id: 'hoi-nghi-nhan-khoa-vos-2025',
-    slug: 'hoi-nghi-nhan-khoa-vos-2025',
-    title: 'Hội Nghị Nhãn Khoa Toàn Quốc VOS 2025 — Chuẩn Hóa Kiểm Soát Cận Thị & Thị Lực Số',
-    category: 'hoi-nghi',
-    categoryLabel: 'Hội Nghị Nhãn Khoa',
-    badge: 'Hội Nghị Thường Niên 2025',
-    date: 'Tháng 10/2025',
-    year: '2025',
-    location: 'TP. Hồ Chí Minh & Hà Nội',
-    venue: 'Hội nghị Khoa học Nhãn khoa Việt Nam (VOS 2025)',
-    coverImage: '/images/real/event_ophthalmology.webp',
-    gallery: [
-      {
-        src: '/images/real/event_ophthalmology.webp',
-        caption: 'Không gian tư vấn giải pháp thị lực Rocky Lens Canada tại Hội nghị Nhãn khoa VOS 2025',
-      },
-      {
-        src: '/images/events/nhan-khoa-2023-hoi-nghi-toan-canh.webp',
-        caption: 'Các phiên báo cáo chuyên đề về tật khúc xạ học đường và bảo vệ võng mạc trước ánh sáng xanh',
-      },
-      {
-        src: '/images/events/nhan-khoa-2023-giao-luu-khach-hang.webp',
-        caption: 'Trao đổi thông số tròng kính MyoControl D.I.M.S và Trendy Photochromic cùng các chuyên gia',
-      },
-    ],
-    summary:
-      'Tại VOS 2025, Rocky Lens tập trung chia sẻ dữ liệu ứng dụng tròng kiểm soát cận thị trẻ em MyoControl D.I.M.S cùng giải pháp lọc ánh sáng xanh không ám vàng cho người làm việc màn hình cường độ cao.',
-    description: [
-      'Hội nghị Nhãn khoa Toàn quốc VOS 2025 là diễn đàn chuyên môn quan trọng giúp Rocky Lens cập nhật các tiêu chuẩn quang học Canada đến đông đảo bác sĩ mắt, cử nhân khúc xạ và chủ cơ sở kính thuốc.',
-      'Chuyên đề nổi bật của hãng tại VOS 2025 xoay quanh thiết kế vi thấu kính phân kỳ chu biên MyoControl dành cho trẻ em độ tuổi học đường và công nghệ phủ xoay Spin-Coating trên dòng đổi màu Trendy.',
-      'Hàng trăm đối tác và bác sĩ đã trực tiếp kiểm tra phôi tròng Mitsui MR-8 chống va đập cũng như trải nghiệm thực tế hiệu quả khử lóa đèn pha của DriveShield.',
-    ],
-    keyHighlights: [
-      'Cập nhật giải pháp kiểm soát tiến triển cận thị học đường MyoControl D.I.M.S',
-      'Trải nghiệm thực tế độ trong suốt và chuẩn màu của dòng BlueCut UV420 thế hệ mới',
-      'Mở rộng hợp tác phân phối chính hãng tại các phòng khám nhãn khoa và cửa hàng mắt kính',
-    ],
-    stats: [
-      { value: '600+', label: 'Bác sĩ & Chuyên viên khúc xạ' },
-      { value: '150+', label: 'Cơ sở nhãn khoa hợp tác' },
-      { value: '100%', label: 'Phôi tròng đạt chuẩn ISO 13485' },
-    ],
-    partnerCallout: 'Liên hệ Rocky Lens để được hỗ trợ tài liệu lâm sàng và mẫu demo tròng kính kiểm soát cận thị.',
-  },
-  {
     id: 'hoi-nghi-nhan-khoa-vos-2024',
     slug: 'hoi-nghi-nhan-khoa-vos-2024',
     title: 'Hội Nghị Nhãn Khoa Toàn Quốc VOS 2024 — Kết Nối Bác Sĩ & Chuyên Gia Nhãn Khoa',
@@ -364,10 +319,16 @@ export const eventsList: EventItem[] = [
 
 export const allGalleryPhotos = [
   {
-    src: '/images/real/event_ophthalmology.webp',
-    title: 'Rocky Lens tại Hội nghị VOS 2025 - 2026',
+    src: '/images/events/vos-2026-da-nang-1.webp',
+    title: 'Rocky Lens tại Hội nghị VOS 2026 Đà Nẵng',
     tag: 'Hội nghị Nhãn khoa',
-    desc: 'Không gian trưng bày và tư vấn giải pháp MyoControl, UV420 Pure Clear tại Hội nghị Nhãn khoa Toàn quốc.',
+    desc: 'Bác sĩ & đối tác check-in tại gian hàng Rocky Lens Canada trong khuôn khổ Hội nghị Nhãn khoa Toàn quốc VOS 2026.',
+  },
+  {
+    src: '/images/events/vos-2024-1.webp',
+    title: 'Rocky Lens tại Hội nghị VOS 2024',
+    tag: 'Hội nghị Nhãn khoa',
+    desc: 'Đội ngũ Rocky Canada Opticians và khách tham quan lưu lại khoảnh khắc đáng nhớ tại triển lãm VOS 2024.',
   },
   {
     src: '/images/events/nhan-khoa-2023-gian-hang-rocky.webp',
