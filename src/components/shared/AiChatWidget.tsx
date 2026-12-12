@@ -537,7 +537,7 @@ export default function AiChatWidget() {
                 <circle cx="24" cy="24" r="24" fill="#1877F2" />
                 <path
                   fill="#FFFFFF"
-                  d="M27.3 48V30.1h6l.9-7h-6.9v-4.5c0-2 .6-3.4 3.5-3.4h3.7V9c-.6-.1-2.8-.3-5.4-.3-5.3 0-9 3.2-9 9.2v5.2h-6.1v7h6.1V48h7.2z"
+                  d="M29.2 48V29.6h6.2l.9-7.2h-7.1v-4.6c0-2.1.6-3.5 3.6-3.5h3.8V7.9c-.7-.1-3-.3-5.6-.3-5.5 0-9.3 3.4-9.3 9.5v5.3h-6.2v7.2h6.2V48h7.5z"
                 />
               </svg>
             </a>
@@ -554,16 +554,16 @@ export default function AiChatWidget() {
               <circle cx="24" cy="24" r="24" fill="#0068FF" />
               <path
                 fill="#FFFFFF"
-                d="M24 6.5C13.9 6.5 6 13.6 6 22.3c0 5 2.7 9.4 7 12.3L11.2 41l7.1-3.6c1.8.5 3.7.8 5.7.8 10.1 0 18-7.1 18-15.9S34.1 6.5 24 6.5z"
+                d="M24 7C13.5 7 5 14.3 5 23.3c0 5.1 2.8 9.7 7.2 12.7L10.3 42l7.4-3.7c1.9.5 4 .8 6.3.8 10.5 0 19-7.3 19-16.3S34.5 7 24 7z"
               />
               <text
                 x="24"
-                y="27"
+                y="28.5"
                 textAnchor="middle"
                 fill="#0068FF"
-                fontSize="13.5"
+                fontSize="15.5"
                 fontWeight="900"
-                letterSpacing="-0.5"
+                letterSpacing="-0.6"
                 fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"
               >
                 Zalo
