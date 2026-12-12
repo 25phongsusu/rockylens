@@ -1,7 +1,7 @@
-:HL["/rockylens/_next/static/chunks/3nwi5kns9w63d.css","style"]
+:HL["/rockylens/_next/static/chunks/38zpv3mpwe8dg.css","style"]
 :HL["/rockylens/images/articles/pin-cong-nghe-kinh-lai-xe-driveshield.webp","image",{"fetchPriority":"high"}]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"cong-nghe-kinh-lai-xe-driveshield","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":"bai-viet","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"kham-pha-trong-kinh","h":64,"c":"$Q2"}]]
-0:{"b":"LJiVdc1XbbW3yDdwSiMy4","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"EEKSGvVl2kluHJyspS0Kw","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
