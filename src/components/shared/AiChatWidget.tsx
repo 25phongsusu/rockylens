@@ -531,10 +531,14 @@ export default function AiChatWidget() {
               rel="noopener noreferrer"
               title="Facebook Rocky Lens"
               aria-label="Nhắn tin qua Facebook Rocky Lens"
-              className="w-12 h-12 rounded-full ring-2 ring-white shadow-md hover:shadow-lg hover:scale-105 bg-[#1877F2] text-white flex items-center justify-center transition-all active:scale-95"
+              className="w-12 h-12 rounded-full ring-2 ring-white shadow-md hover:shadow-lg hover:scale-105 bg-[#1877F2] text-white flex items-center justify-center overflow-hidden transition-all active:scale-95"
             >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
-                <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.3v8h3.2z" />
+              <svg viewBox="0 0 48 48" className="w-12 h-12" aria-hidden="true">
+                <circle cx="24" cy="24" r="24" fill="#1877F2" />
+                <path
+                  fill="#FFFFFF"
+                  d="M27.3 48V30.1h6l.9-7h-6.9v-4.5c0-2 .6-3.4 3.5-3.4h3.7V9c-.6-.1-2.8-.3-5.4-.3-5.3 0-9 3.2-9 9.2v5.2h-6.1v7h6.1V48h7.2z"
+                />
               </svg>
             </a>
           )}
@@ -544,21 +548,23 @@ export default function AiChatWidget() {
             rel="noopener noreferrer"
             title="Zalo Rocky Lens"
             aria-label="Nhắn tin qua Zalo Rocky Lens"
-            className="w-12 h-12 rounded-full ring-2 ring-white shadow-md hover:shadow-lg hover:scale-105 bg-[#0068FF] text-white flex items-center justify-center transition-all active:scale-95"
+            className="w-12 h-12 rounded-full ring-2 ring-white shadow-md hover:shadow-lg hover:scale-105 bg-[#0068FF] text-white flex items-center justify-center overflow-hidden transition-all active:scale-95"
           >
-            <svg viewBox="0 0 36 36" fill="none" className="w-7 h-7" aria-hidden="true">
+            <svg viewBox="0 0 48 48" className="w-12 h-12" aria-hidden="true">
+              <circle cx="24" cy="24" r="24" fill="#0068FF" />
               <path
-                d="M18 5C10.5 5 4.5 10 4.5 16.2c0 3.5 1.9 6.6 4.9 8.6L8 30.2l5.6-2.8c1.4.4 2.9.6 4.4.6 7.5 0 13.5-5 13.5-11.2S25.5 5 18 5z"
-                fill="currentColor"
+                fill="#FFFFFF"
+                d="M24 6.5C13.9 6.5 6 13.6 6 22.3c0 5 2.7 9.4 7 12.3L11.2 41l7.1-3.6c1.8.5 3.7.8 5.7.8 10.1 0 18-7.1 18-15.9S34.1 6.5 24 6.5z"
               />
               <text
-                x="18"
-                y="19.5"
+                x="24"
+                y="27"
                 textAnchor="middle"
                 fill="#0068FF"
-                fontSize="9.5"
+                fontSize="13.5"
                 fontWeight="900"
-                fontFamily="Arial, Helvetica, sans-serif"
+                letterSpacing="-0.5"
+                fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"
               >
                 Zalo
               </text>
