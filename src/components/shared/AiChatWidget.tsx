@@ -247,7 +247,7 @@ export default function AiChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-28 right-5 z-40 flex flex-col items-end gap-3">
       {/* Delayed Bitrix24 Handoff Popup (5-10 min) */}
       {showBitrixPrompt && !isOpen && (
         <div
