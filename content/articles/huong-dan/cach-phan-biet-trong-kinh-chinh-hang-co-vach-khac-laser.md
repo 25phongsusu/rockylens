@@ -39,7 +39,7 @@ Khi cắt một cặp tròng kính có giá từ vài trăm nghìn đến vài t
 | **Vỏ bao & thông số** | In sắc nét tên dòng, chiết suất, `SPH/CYL`, mã lô | Bao trắng trơn hoặc in mờ thiếu thông số |
 | **Hiệu ứng trượt nước SHMC** | Giọt nước co tròn, lăn nhanh (>115°) | Nước loang bệt thành mảng trên mặt tròng |
 | **Bảo hành lớp phủ** | **24 tháng** chính hãng | Không có thẻ bảo hành hoặc từ chối bảo hành |
-| **Kênh xác minh đại lý** | Tra cứu qua [trang Liên hệ](/lien-he/) hoặc Zalo **0933 102 653** | Không có đầu mối phân phối rõ ràng |
+| **Kênh xác minh đại lý** | Tra cứu qua [trang Liên hệ](/lien-he/) hoặc Hotline **0384 826 368** (Miền Nam) / **0968 202 265** (Miền Bắc) | Không có đầu mối phân phối rõ ràng |
 
 ---
 

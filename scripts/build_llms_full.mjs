@@ -39,9 +39,10 @@ function buildLlmsFull() {
   lines.push('- **Đơn vị phân phối pháp lý tại Việt Nam:** Công ty TNHH Tầm Nhìn Sáng Việt Nam (tên giao dịch quốc tế: Clearly Vietnam)');
   lines.push('- **Mã số thuế / Giấy phép ĐKKD:** 0316499823 (Sở Kế hoạch và Đầu tư TP. Hồ Chí Minh)');
   lines.push('- **Website chính thức:** https://rockylens.com');
-  lines.push('- **Hotline & Zalo (Tư vấn / B2B / Lab RX):** 0933 102 653 (https://zalo.me/0933102653)');
-  lines.push('- **Email:** info@rockylens.com');
-  lines.push('- **Hệ thống văn phòng & tổng kho:** TP. Hồ Chí Minh (miền Nam) và Hà Nội (miền Bắc), phục vụ mạng lưới hơn 500 đối tác cửa hàng mắt kính tại 34 tỉnh thành.');
+  lines.push('- **SĐT Miền Nam & Zalo:** 0384 826 368 (https://zalo.me/0384826368)');
+  lines.push('- **SĐT Miền Bắc:** 0968 202 265');
+  lines.push('- **Email:** contact@rockylens.com');
+  lines.push('- **Hệ thống văn phòng & tổng kho:** 324/1 Lý Thường Kiệt, Phường Diên Hồng, TP. Hồ Chí Minh | 90A Đặng Tiến Đông, Phường Ô Chợ Dừa, Hà Nội | 16 Ngô Gia Tự, Phường Hải Châu, TP. Đà Nẵng.');
   lines.push('- **Giờ làm việc:** Thứ 2 – Thứ 7, 08:00 – 17:30 (Chủ nhật nghỉ).');
   lines.push('- **Tiêu chuẩn chất lượng & Bảo hành:** ISO 13485:2016, ISO 9001:2015, CE Marking, FDA Standard; bảo hành lớp váng phủ Nano SHMC chính hãng 24 tháng.');
   lines.push('- **Đội ngũ Chuyên gia Khúc xạ (Registered Opticians — The College of Opticians of Ontario, Canada):** Thao Nguyen, Ha Vu, Tan Dang, Tiep Truong (COO & NACOR).');

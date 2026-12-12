@@ -699,7 +699,7 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
     {
       question: 'Làm sao tra cứu cửa hàng đại lý Rocky Lens chính hãng gần nhà?',
       answer:
-        'Bạn có thể nhắn Zalo hoặc gọi Hotline 0933 102 653, hoặc gửi tin nhắn qua trang Liên hệ trên website rockylens.com để được chỉ dẫn điểm bán ủy quyền.',
+        'Bạn có thể nhắn Zalo hoặc gọi Hotline 0384 826 368 (Miền Nam) / 0968 202 265 (Miền Bắc), hoặc gửi tin nhắn qua trang Liên hệ trên website rockylens.com để được chỉ dẫn điểm bán ủy quyền.',
     },
   ],
 

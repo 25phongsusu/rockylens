@@ -151,9 +151,9 @@ function buildChunks() {
     [
       'Rocky Lens (Rocky Canada Opticians) là thương hiệu tròng kính quang học từ Canada, phân phối độc quyền tại Việt Nam bởi Công ty TNHH Tầm Nhìn Sáng Việt Nam (Clearly Vietnam).',
       'Mã số thuế / Giấy phép kinh doanh: 0316499823 do Sở Kế hoạch và Đầu tư TP.HCM cấp.',
-      'Hotline & Zalo hỗ trợ khách hàng, đại lý B2B và kỹ thuật Lab RX: 0933 102 653 (https://zalo.me/0933102653).',
-      'Email hỗ trợ & hợp tác đại lý: info@rockylens.com.',
-      'Văn phòng & Tổng kho TP. Hồ Chí Minh (miền Nam) và Văn phòng & Tổng kho Hà Nội (miền Bắc).',
+      'SĐT Miền Nam & Zalo hỗ trợ khách hàng: 0384 826 368 (https://zalo.me/0384826368). SĐT Miền Bắc: 0968 202 265.',
+      'Email hỗ trợ & hợp tác đại lý: contact@rockylens.com.',
+      'Địa chỉ 1: 324/1 Lý Thường Kiệt, Phường Diên Hồng, TP. Hồ Chí Minh. Địa chỉ 2: 90A Đặng Tiến Đông, Phường Ô Chợ Dừa, Hà Nội. Địa chỉ 3: 16 Ngô Gia Tự, Phường Hải Châu, TP. Đà Nẵng.',
       'Giờ làm việc: Thứ 2 đến Thứ 7 từ 08:00 đến 17:30 (Chủ nhật nghỉ).',
       'Tiêu chuẩn chất lượng: ISO 13485:2016, ISO 9001:2015, CE Marking, FDA Standard. Chính sách bảo hành váng phủ SHMC chính hãng 24 tháng.',
       'Facebook chính thức: https://www.facebook.com/rockylensvietnam. YouTube chính thức: https://www.youtube.com/@RockyLens. Ứng dụng Rocky trên Google Play: https://play.google.com/store/apps/details?id=com.eggstech.rocky.app và App Store: https://apps.apple.com/vn/app/rocky/id6749456460. Website: https://rockylens.com.',

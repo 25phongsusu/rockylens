@@ -139,7 +139,7 @@ if (liveRes.body.fallback) {
   console.log('[PASS 5] Live OpenRouter call returned empty/busy; exact fallback triggered:', liveRes.body.reply);
 } else {
   assert.ok(
-    liveRes.body.reply.includes('0933') || liveRes.body.reply.includes('info@rockylens.com'),
+    liveRes.body.reply.includes('0384') || liveRes.body.reply.includes('0968') || liveRes.body.reply.includes('contact@rockylens.com'),
     `Expected grounded contact info in live reply, got: ${liveRes.body.reply}`
   );
   console.log('[PASS 5] Live OpenRouter grounded reply:', liveRes.body.reply.replace(/\s+/g, ' ').slice(0, 180));

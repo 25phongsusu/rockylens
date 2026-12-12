@@ -75,8 +75,8 @@ export const HOME_SEO_GEO_ANNOTATIONS: SeoGeoAnnotation[] = [
     sectionLabel: 'Header & Hero',
     title: 'Topbar Định Danh Pháp Nhân & Hotline',
     description:
-      "Hiển thị rõ 'Công ty TNHH Tầm Nhìn Sáng Việt Nam', Hotline 0933 102 653 & Tư vấn Zalo ngay trên cùng — tăng tín hiệu thực thể (Entity) và chuyển đổi.",
-    metrics: ['Entity Signal', 'Hotline 0933 102 653', 'Zalo CTA'],
+      "Hiển thị rõ 'Công ty TNHH Tầm Nhìn Sáng Việt Nam', Hotline 0384 826 368 (Miền Nam) & Tư vấn Zalo ngay trên cùng — tăng tín hiệu thực thể (Entity) và chuyển đổi.",
+    metrics: ['Entity Signal', 'Hotline 0384 826 368', 'Zalo CTA'],
     selector: '[data-seo-geo="geo-topbar"]',
   },
   {
