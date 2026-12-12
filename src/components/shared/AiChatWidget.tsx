@@ -20,6 +20,7 @@ import {
   buildConversationSummary,
   triggerBitrix24Open,
 } from './chatScenarios';
+import { siteConfig } from '@/config/site';
 
 interface SourceLink {
   title: string;
@@ -277,15 +278,26 @@ export default function AiChatWidget() {
               onClick={handleHandoffToBitrix}
               className="flex-1 button-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer"
             >
-              Nhắn với tư vấn viên
+              Nhắn tư vấn viên
             </button>
-            <button
-              type="button"
-              onClick={() => setShowBitrixPrompt(false)}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer"
+            <a
+              href={siteConfig.zalo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-white bg-[#0068FF] hover:opacity-90 transition-opacity"
             >
-              Để sau
-            </button>
+              Zalo
+            </a>
+            {siteConfig.social.facebook && (
+              <a
+                href={siteConfig.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-white bg-[#1877F2] hover:opacity-90 transition-opacity"
+              >
+                FB
+              </a>
+            )}
           </div>
         </div>
       )}
@@ -338,6 +350,41 @@ export default function AiChatWidget() {
                 className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Quick Contact Channels: Bitrix24, Zalo, Facebook */}
+          <div className="px-3.5 py-2 bg-slate-100/90 border-b border-slate-200 flex items-center justify-between gap-1.5 shrink-0">
+            <span className="text-[11px] font-semibold text-slate-500">Kênh nhanh:</span>
+            <div className="flex items-center gap-1.5">
+              <a
+                href={siteConfig.zalo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0068FF] hover:opacity-90 text-white text-[11px] font-bold transition-opacity"
+              >
+                <span>Zalo</span>
+                <ExternalLink className="w-2.5 h-2.5" />
+              </a>
+              {siteConfig.social.facebook && (
+                <a
+                  href={siteConfig.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1877F2] hover:opacity-90 text-white text-[11px] font-bold transition-opacity"
+                >
+                  <span>Facebook</span>
+                  <ExternalLink className="w-2.5 h-2.5" />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={handleHandoffToBitrix}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold transition-colors cursor-pointer"
+              >
+                <Headphones className="w-3 h-3" />
+                <span>Bitrix24</span>
               </button>
             </div>
           </div>
