@@ -247,7 +247,7 @@ export default function AiChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-28 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
       {/* Delayed Bitrix24 Handoff Popup (5-10 min) */}
       {showBitrixPrompt && !isOpen && (
         <div
@@ -526,9 +526,9 @@ export default function AiChatWidget() {
         </section>
       )}
 
-      {/* Floating Quick Logo Buttons above Chat & Tư Vấn */}
+      {/* Floating Quick Logo Buttons aligned above Bitrix24 slot & Chat & Tư Vấn */}
       {!isOpen && (
-        <div className="flex flex-col items-end gap-2.5 pr-1">
+        <div className="flex flex-col items-end gap-2.5 pr-1 mb-[74px]">
           {siteConfig.social.facebook && (
             <a
               href={siteConfig.social.facebook}
@@ -536,7 +536,7 @@ export default function AiChatWidget() {
               rel="noopener noreferrer"
               title="Facebook Rocky Lens"
               aria-label="Nhắn tin qua Facebook Rocky Lens"
-              className="w-11 h-11 rounded-full ring-2 ring-white shadow-md hover:shadow-lg hover:scale-105 bg-[#1877F2] text-white flex items-center justify-center transition-all active:scale-95"
+              className="w-12 h-12 rounded-full ring-2 ring-white shadow-md hover:shadow-lg hover:scale-105 bg-[#1877F2] text-white flex items-center justify-center transition-all active:scale-95"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
                 <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.3v8h3.2z" />
@@ -549,7 +549,7 @@ export default function AiChatWidget() {
             rel="noopener noreferrer"
             title="Zalo Rocky Lens"
             aria-label="Nhắn tin qua Zalo Rocky Lens"
-            className="w-11 h-11 rounded-full ring-2 ring-white shadow-md hover:shadow-lg hover:scale-105 bg-[#0068FF] text-white flex items-center justify-center transition-all active:scale-95"
+            className="w-12 h-12 rounded-full ring-2 ring-white shadow-md hover:shadow-lg hover:scale-105 bg-[#0068FF] text-white flex items-center justify-center transition-all active:scale-95"
           >
             <svg viewBox="0 0 36 36" fill="none" className="w-7 h-7" aria-hidden="true">
               <path
