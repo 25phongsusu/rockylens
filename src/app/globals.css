@@ -735,49 +735,16 @@ body {
       padding: 0 !important;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     .product-sol-card .h-48,
     .product-sol-card .aspect-\[4\/3\] {
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     .product-sol-card:hover .h-48,
     .product-sol-card:hover .aspect-\[4\/3\] {
       box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.2), 0 10px 15px -5px rgba(0, 0, 0, 0.08) !important;
       transform: translateY(-4px) !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
 
     /* Essilor Carousel Cards: Lean Outline Style */
     #essilor-carousel-track > div {
@@ -787,34 +754,12 @@ body {
       box-shadow: none !important;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     #essilor-carousel-track > div:hover {
       background: rgba(255, 255, 255, 0.06) !important;
       border-color: var(--button-middle, #00A2CC) !important;
       box-shadow: 0 8px 24px -4px rgba(0, 162, 204, 0.18) !important;
       transform: translateY(-3px) !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
 
     [data-theme="dark"] .product-sol-card,
     [data-theme="dark"] #essilor-carousel-track > div,
@@ -826,17 +771,6 @@ body {
       box-shadow: none !important;
     }
 
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
-
     [data-theme="dark"] .product-sol-card:hover,
     [data-theme="dark"] #essilor-carousel-track > div:hover,
     .theme-dark .product-sol-card:hover,
@@ -846,17 +780,6 @@ body {
       box-shadow: 0 8px 24px -4px rgba(91, 205, 229, 0.25) !important;
     }
 
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
-
     /* Essilor Card Lean Button: Outline style */
     #essilor-carousel-track > div a {
       background: transparent !important;
@@ -865,68 +788,24 @@ body {
       box-shadow: none !important;
       transition: all 0.25s ease !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     #essilor-carousel-track > div a:hover {
       background: var(--gradient-button, linear-gradient(110deg, #00A2CC 0%, #007A99 100%)) !important;
       color: #FFFFFF !important;
       border-color: transparent !important;
       box-shadow: 0 4px 14px rgba(0, 162, 204, 0.35) !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     [data-theme="dark"] #essilor-carousel-track > div a,
     .theme-dark #essilor-carousel-track > div a {
       color: #5BCDE5 !important;
       border-color: #5BCDE5 !important;
       background: transparent !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     [data-theme="dark"] #essilor-carousel-track > div a:hover,
     .theme-dark #essilor-carousel-track > div a:hover {
       background: #5BCDE5 !important;
       color: #003B50 !important;
       border-color: #5BCDE5 !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
 
     /* Product Filter Tabs */
     .product-filter-btn {
@@ -945,50 +824,17 @@ body {
       border: 1px solid rgba(0, 0, 0, 0.12);
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     .product-filter-btn:hover {
       background: #F8FAFC;
       color: #0F172A !important;
       border-color: rgba(0, 0, 0, 0.2);
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     .product-filter-btn.active {
       background: var(--gradient-button, linear-gradient(110deg, #00A2CC 0%, #008080 100%)) !important;
       color: #FFFFFF !important;
       border-color: transparent !important;
       box-shadow: 0 4px 14px rgba(0, 162, 204, 0.35) !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     [data-theme="dark"] .product-filter-btn,
     .theme-dark .product-filter-btn {
       background: rgba(255, 255, 255, 0.12) !important;
@@ -998,34 +844,12 @@ body {
       -webkit-backdrop-filter: blur(8px);
       box-shadow: none !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     [data-theme="dark"] .product-filter-btn:hover,
     .theme-dark .product-filter-btn:hover {
       background: rgba(255, 255, 255, 0.22) !important;
       color: #FFFFFF !important;
       border-color: rgba(255, 255, 255, 0.4) !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
     [data-theme="dark"] .product-filter-btn.active,
     .theme-dark .product-filter-btn.active {
       background: #FFFFFF !important;
@@ -1033,17 +857,6 @@ body {
       border-color: #FFFFFF !important;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
     }
-
-/* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
-.b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
-.b24-widget-button-position-bottom-right {
-  bottom: 82px !important;
-  right: 22px !important;
-}
-.b24-widget-button-inner-container {
-  transform: scale(0.84);
-  transform-origin: center right;
-}
 
 /* Align Bitrix24 launcher into the vertical dock between Zalo and Chat & Tư Vấn */
 .b24-widget-button-wrapper.b24-widget-button-position-bottom-right,
