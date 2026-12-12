@@ -242,13 +242,13 @@ export default function AiChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-28 right-5 z-40 flex flex-col items-end gap-3">
       {isOpen && (
         <section
           data-seo-geo="ai-rag-widget"
           role="dialog"
           aria-label="Trợ lý AI Rocky Lens"
-          className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[76vh] bg-white rounded-2xl shadow-2xl border border-[var(--color-border)] flex flex-col overflow-hidden"
+          className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[70vh] bg-white rounded-2xl shadow-2xl border border-[var(--color-border)] flex flex-col overflow-hidden"
         >
           {/* Header */}
           <div className="b2b-gradient text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
