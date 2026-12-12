@@ -857,3 +857,11 @@ body {
       border-color: #FFFFFF !important;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
     }
+
+/* Hide Bitrix24 default floating circle until handed off from AiChatWidget */
+body:not(.bitrix-handoff-active) .b24-widget-button-wrapper,
+body:not(.bitrix-handoff-active) #bx-widget-button {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}

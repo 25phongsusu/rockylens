@@ -2,7 +2,24 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { MessageCircle, X, Send, Sparkles, RotateCcw, ExternalLink } from 'lucide-react';
+import {
+  MessageCircle,
+  X,
+  Send,
+  Sparkles,
+  RotateCcw,
+  ExternalLink,
+  ArrowLeft,
+  ChevronRight,
+  Headphones,
+  Home,
+} from 'lucide-react';
+import {
+  CHAT_SCENARIO_GROUPS,
+  ChatScenarioItem,
+  buildConversationSummary,
+  triggerBitrix24Open,
+} from './chatScenarios';
 
 interface SourceLink {
   title: string;
@@ -14,61 +31,18 @@ interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
   sources?: SourceLink[];
+  isScenario?: boolean;
 }
 
 const FALLBACK_REPLY = 'hệ thống đang bận, vui lòng thử lại sau';
+const BITRIX_POPUP_DELAY_MS = 6 * 60 * 1000; // 6 minutes (within 5-10 min window)
 
 const INITIAL_GREETING: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
   content:
-    'Xin chào! Tôi là trợ lý AI của Rocky Lens. Tôi chỉ trả lời các thông tin có trên website về sản phẩm tròng kính, bảng giá niêm yết, công nghệ quang học, dịch vụ Lab RX và chính sách đối tác B2B.',
+    'Xin chào! Chọn nhanh **1 trong 4 nhóm kịch bản** bên dưới để xem câu trả lời ngay, hoặc **nhập câu hỏi riêng** để Trợ lý AI giải đáp theo dữ liệu website.',
 };
-
-interface PresetQA {
-  question: string;
-  answer: string;
-  sources: SourceLink[];
-}
-
-const PRESET_QA: PresetQA[] = [
-  {
-    question: 'Giá tròng chống ánh sáng xanh BlueCut 1.56?',
-    answer:
-      '**Rocky BlueCut UV420 Pure Clear (1.56)** có giá bán lẻ niêm yết (đã gồm công cắt mài):\n• **1.56 ASP BlueCut (Độ chuẩn):** 560.000 ₫\n• **1.56 ASP BlueCut (Loạn cao):** 660.000 ₫\nNgoài ra có **1.61 MR8 ASP BlueCut Luxury** (1.238.000 ₫), **1.67 ASP BlueCut** (1.228.000 ₫) hoặc dòng **1.61 ASP Smart BlueControl** (886.000 ₫). Bảo hành lớp phủ 24 tháng.',
-    sources: [
-      { title: 'Rocky BlueCut UV420', url: '/trong-kinh/rocky-156-bluecut-shmc/' },
-      { title: 'Bảng giá Catalogue', url: '/trong-kinh/' },
-    ],
-  },
-  {
-    question: 'Cận 5 độ nên chọn chiết suất nào?',
-    answer:
-      'Với độ cận **5 độ (-5.00D)**, bạn nên chọn:\n• **Chiết suất 1.60 / 1.61 MR-8** (chỉ số Abbe **41**, mỏng nhẹ hơn ~20–25% so với 1.56, phôi Mitsui dẻo dai hợp cả gọng khoan).\n• **Chiết suất 1.67 Aspheric** (mỏng nhẹ hơn ~30–35%, tối ưu thẩm mỹ nếu chọn gọng bản lớn).',
-    sources: [
-      { title: 'So sánh chiết suất 1.56 - 1.74', url: '/blog/so-sanh-chiet-suat-trong-kinh/' },
-      { title: 'Rocky 1.60 MR-8 Aspheric', url: '/trong-kinh/rocky-160-mr8-aspheric/' },
-    ],
-  },
-  {
-    question: 'Tròng lái xe ban đêm DriveShield có gì nổi bật?',
-    answer:
-      '**Rocky DriveShield Ruby AR** chuyên dụng cho lái xe đêm & trời mưa:\n• Giảm quầng chói đèn pha LED đối diện, tăng độ tương phản vạch đường & biển báo.\n• Phủ **Ruby AR Multi-Matrix** & siêu trượt nước lá sen góc **>115°**.\n• Giá niêm yết: **1.56 ASP** (1.000.000 ₫) và **1.61 MR8 ASP** (1.696.000 ₫).',
-    sources: [
-      { title: 'Rocky DriveShield', url: '/trong-kinh/rocky-driveshield-night-vision/' },
-      { title: 'Công nghệ DriveShield', url: '/blog/cong-nghe-kinh-lai-xe-driveshield/' },
-    ],
-  },
-  {
-    question: 'Thời gian gia công Lab RX & chính sách bảo hành?',
-    answer:
-      '• **Lab RX Freeform (CanRx):** hoàn thiện trong **24h – 48h**, nhận độ cầu **-20.00D đến +10.00D**, loạn đến **-6.00D**, lăng kính Prism đến **10Δ**, dung sai **< 0.01D**.\n• **Bảo hành chính hãng:** 24 tháng đối với lớp váng phủ Nano SHMC từ **Công ty TNHH Tầm Nhìn Sáng Việt Nam**. Hotline/Zalo: **0933 102 653**.',
-    sources: [
-      { title: 'Trung tâm Lab RX', url: '/rx-lab/' },
-      { title: 'Bảo mật & Bảo hành 24 tháng', url: '/chinh-sach-bao-mat/' },
-    ],
-  },
-];
 
 const VERCEL_CHAT_URL = 'https://rockylens-chat-api.vercel.app/api/chat';
 
@@ -135,15 +109,21 @@ function renderMessageText(text: string) {
 export default function AiChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_GREETING]);
+  const [activeGroupId, setActiveGroupId] = useState<string | null>(null);
+  const [showMenu, setShowMenu] = useState(true);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [showBitrixPrompt, setShowBitrixPrompt] = useState(false);
+  const [hasHandedOff, setHasHandedOff] = useState(false);
   const listEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const activeGroup = CHAT_SCENARIO_GROUPS.find((g) => g.id === activeGroupId) || null;
 
   useEffect(() => {
     if (!isOpen) return;
     listEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, isOpen, isLoading]);
+  }, [messages, isOpen, isLoading, activeGroupId, showMenu]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -154,7 +134,43 @@ export default function AiChatWidget() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen]);
 
-  const sendMessage = async (rawText: string) => {
+  // Show Bitrix24 advisor invitation popup after 6 minutes (within 5-10 min window)
+  useEffect(() => {
+    if (hasHandedOff) return;
+    const timer = window.setTimeout(() => {
+      setShowBitrixPrompt(true);
+    }, BITRIX_POPUP_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [hasHandedOff]);
+
+  const handleHandoffToBitrix = () => {
+    const summary = buildConversationSummary(messages);
+    setHasHandedOff(true);
+    setShowBitrixPrompt(false);
+    setIsOpen(false);
+    triggerBitrix24Open(summary);
+  };
+
+  // Instant scripted reply (does NOT call AI)
+  const handleSelectScenario = (item: ChatScenarioItem) => {
+    if (isLoading) return;
+    const ts = Date.now();
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${ts}`, role: 'user', content: item.question },
+      {
+        id: `a-${ts + 1}`,
+        role: 'assistant',
+        content: item.answer,
+        sources: item.sources,
+        isScenario: true,
+      },
+    ]);
+    setShowMenu(false);
+  };
+
+  // Free-text input calls AI
+  const sendMessageToAi = async (rawText: string) => {
     const clean = rawText.trim();
     if (!clean || isLoading) return;
 
@@ -170,22 +186,8 @@ export default function AiChatWidget() {
       .map((m) => ({ role: m.role, content: m.content }));
 
     setMessages((prev) => [...prev, userMsg]);
+    setShowMenu(false);
     setInput('');
-
-    const preset = PRESET_QA.find((p) => p.question === clean);
-    if (preset) {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `a-${Date.now()}`,
-          role: 'assistant',
-          content: preset.answer,
-          sources: preset.sources,
-        },
-      ]);
-      return;
-    }
-
     setIsLoading(true);
 
     let replyText = FALLBACK_REPLY;
@@ -208,7 +210,7 @@ export default function AiChatWidget() {
                 Boolean(s) &&
                 typeof (s as SourceLink).title === 'string' &&
                 typeof (s as SourceLink).url === 'string' &&
-                (s as SourceLink).url.startsWith('/')
+                ((s as SourceLink).url.startsWith('/') || (s as SourceLink).url.startsWith('https://'))
             );
           }
         }
@@ -231,35 +233,80 @@ export default function AiChatWidget() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    void sendMessage(input);
+    void sendMessageToAi(input);
   };
 
   const handleReset = () => {
     if (isLoading) return;
     setMessages([INITIAL_GREETING]);
+    setActiveGroupId(null);
+    setShowMenu(true);
     setInput('');
     inputRef.current?.focus();
   };
 
   return (
-    <div className="fixed bottom-28 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+      {/* Delayed Bitrix24 Handoff Popup (5-10 min) */}
+      {showBitrixPrompt && !isOpen && (
+        <div
+          role="status"
+          className="w-[290px] sm:w-[320px] rounded-2xl bg-white border border-slate-200 shadow-2xl p-3.5 space-y-2.5 animate-in fade-in slide-in-from-bottom-2"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="w-7 h-7 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                <Headphones className="w-4 h-4" />
+              </span>
+              <p className="text-xs font-bold text-slate-800 leading-snug">
+                Bạn muốn nhắn tin trực tiếp với tư vấn viên Rocky Lens không?
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowBitrixPrompt(false)}
+              aria-label="Đóng gợi ý"
+              className="text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleHandoffToBitrix}
+              className="flex-1 button-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer"
+            >
+              Nhắn với tư vấn viên
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowBitrixPrompt(false)}
+              className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer"
+            >
+              Để sau
+            </button>
+          </div>
+        </div>
+      )}
+
       {isOpen && (
         <section
           data-seo-geo="ai-rag-widget"
           role="dialog"
-          aria-label="Trợ lý AI Rocky Lens"
-          className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[70vh] bg-white rounded-2xl shadow-2xl border border-[var(--color-border)] flex flex-col overflow-hidden"
+          aria-label="Trợ lý Rocky Lens"
+          className="w-[calc(100vw-2rem)] sm:w-[400px] max-h-[76vh] bg-white rounded-2xl shadow-2xl border border-[var(--color-border)] flex flex-col overflow-hidden"
         >
           {/* Header */}
-          <div className="b2b-gradient text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+          <div className="b2b-gradient text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
                 <Sparkles className="w-4 h-4 text-[var(--button-start)]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-bold truncate">Trợ Lý AI Rocky Lens</div>
+                <div className="text-sm font-bold truncate">Trợ Lý Rocky Lens</div>
                 <div className="text-[11px] text-cyan-100/90 truncate">
-                  Chỉ trả lời theo dữ liệu trên website
+                  Chọn kịch bản hoặc nhập câu hỏi cho AI
                 </div>
               </div>
             </div>
@@ -267,9 +314,18 @@ export default function AiChatWidget() {
             <div className="flex items-center gap-1 shrink-0">
               <button
                 type="button"
+                onClick={handleHandoffToBitrix}
+                title="Chuyển sang tư vấn viên Bitrix24"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold text-white transition-colors cursor-pointer"
+              >
+                <Headphones className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Tư vấn viên</span>
+              </button>
+              <button
+                type="button"
                 onClick={handleReset}
-                title="Làm mới hội thoại"
-                aria-label="Làm mới hội thoại"
+                title="Về menu chính"
+                aria-label="Về menu chính"
                 className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -286,15 +342,15 @@ export default function AiChatWidget() {
             </div>
           </div>
 
-          {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/70 text-xs sm:text-[13px]">
+          {/* Messages & Scenario Menu */}
+          <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/70 text-xs sm:text-[13px]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 shadow-2xs ${
+                  className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 shadow-2xs ${
                     msg.role === 'user'
                       ? 'bg-[var(--b2b-end)] text-white rounded-br-sm'
                       : 'bg-white text-slate-800 border border-slate-200/80 rounded-bl-sm'
@@ -304,33 +360,117 @@ export default function AiChatWidget() {
 
                   {msg.sources && msg.sources.length > 0 && (
                     <div className="mt-2 pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">
-                      {msg.sources.map((src) => (
-                        <Link
-                          key={src.url}
-                          href={src.url}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-200/70 text-[11px] font-semibold hover:bg-sky-100 transition-colors"
-                        >
-                          <span className="truncate max-w-[180px]">{src.title}</span>
-                        </Link>
-                      ))}
+                      {msg.sources.map((src) =>
+                        src.url.startsWith('https://') ? (
+                          <a
+                            key={src.url}
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-200/70 text-[11px] font-semibold hover:bg-sky-100 transition-colors"
+                          >
+                            <span className="truncate max-w-[180px]">{src.title}</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ) : (
+                          <Link
+                            key={src.url}
+                            href={src.url}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-200/70 text-[11px] font-semibold hover:bg-sky-100 transition-colors"
+                          >
+                            <span className="truncate max-w-[180px]">{src.title}</span>
+                          </Link>
+                        )
+                      )}
                     </div>
                   )}
                 </div>
               </div>
             ))}
 
-            {messages.length === 1 && !isLoading && (
-              <div className="pt-1 flex flex-wrap gap-1.5">
-                {PRESET_QA.map((item) => (
+            {/* Back-to-menu quick controls after answering */}
+            {!showMenu && !isLoading && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                {activeGroup && (
                   <button
-                    key={item.question}
                     type="button"
-                    onClick={() => void sendMessage(item.question)}
-                    className="text-left text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-white border border-[#BEE1EC] text-[#12586D] hover:bg-[#EFF8FC] transition-colors cursor-pointer"
+                    onClick={() => setShowMenu(true)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-[11px] font-bold cursor-pointer"
                   >
-                    {item.question}
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Quay lại: {activeGroup.title}</span>
                   </button>
-                ))}
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveGroupId(null);
+                    setShowMenu(true);
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 hover:bg-sky-100 text-[11px] font-bold cursor-pointer"
+                >
+                  <Home className="w-3.5 h-3.5" />
+                  <span>Menu chính (18 kịch bản)</span>
+                </button>
+              </div>
+            )}
+
+            {/* Scripted Scenario Menu (Zero AI cost) */}
+            {showMenu && !isLoading && (
+              <div className="space-y-2 pt-1">
+                {!activeGroup ? (
+                  <div className="space-y-1.5">
+                    {CHAT_SCENARIO_GROUPS.map((group) => (
+                      <button
+                        key={group.id}
+                        type="button"
+                        onClick={() => setActiveGroupId(group.id)}
+                        className="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white border border-[#BEE1EC] hover:bg-[#EFF8FC] transition-colors cursor-pointer group"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-[#12586D] flex items-center gap-1.5">
+                            <span>{group.title}</span>
+                            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800">
+                              {group.items.length}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                            {group.subtitle}
+                          </div>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#12586D] shrink-0" />
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 pb-1">
+                      <button
+                        type="button"
+                        onClick={() => setActiveGroupId(null)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-200/80 hover:bg-slate-200 text-slate-800 text-[11px] font-bold cursor-pointer"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span>Quay về menu chính</span>
+                      </button>
+                      <span className="text-[11px] font-bold text-[#12586D] truncate">
+                        {activeGroup.title}
+                      </span>
+                    </div>
+
+                    {activeGroup.items.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSelectScenario(item)}
+                        className="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-[#BEE1EC] text-[#12586D] hover:bg-[#EFF8FC] text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        <span className="leading-snug">{item.question}</span>
+                        <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-60" />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -348,7 +488,7 @@ export default function AiChatWidget() {
             <div ref={listEndRef} />
           </div>
 
-          {/* Composer */}
+          {/* Composer (Free-text triggers AI) */}
           <form
             onSubmit={handleSubmit}
             className="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0"
@@ -358,9 +498,7 @@ export default function AiChatWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              maxLength={600}
-              disabled={isLoading}
-              placeholder="Hỏi về tròng kính, bảng giá, Lab RX..."
+              placeholder="Nhập câu hỏi riêng để AI trả lời..."
               aria-label="Nhập câu hỏi về Rocky Lens"
               className="flex-1 px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--button-middle)] focus:bg-white transition-all"
             />
@@ -376,18 +514,19 @@ export default function AiChatWidget() {
         </section>
       )}
 
-      {/* Floating Toggle Button */}
+      {/* Single Unified Floating Toggle Button */}
       <button
         data-seo-geo="ai-chat-fab"
         type="button"
         onClick={() => {
           const next = !isOpen;
           setIsOpen(next);
+          setShowBitrixPrompt(false);
           if (next) {
             setTimeout(() => inputRef.current?.focus(), 60);
           }
         }}
-        aria-label={isOpen ? 'Đóng trợ lý AI Rocky Lens' : 'Mở trợ lý AI Rocky Lens'}
+        aria-label={isOpen ? 'Đóng trợ lý Rocky Lens' : 'Mở trợ lý Rocky Lens'}
         aria-expanded={isOpen}
         className="button-primary px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-xl hover:shadow-2xl transition-all flex items-center gap-2 cursor-pointer active:scale-95"
       >
@@ -397,7 +536,7 @@ export default function AiChatWidget() {
           <MessageCircle className="w-5 h-5" />
         )}
         <span className="text-xs sm:text-sm font-bold">
-          {isOpen ? 'Đóng Chat AI' : 'Chat với AI'}
+          {isOpen ? 'Đóng Tư Vấn' : 'Chat & Tư Vấn'}
         </span>
       </button>
     </div>
