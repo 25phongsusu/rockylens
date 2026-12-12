@@ -44,7 +44,7 @@ function buildLlmsFull() {
   lines.push('- **Email:** contact@rockylens.com');
   lines.push('- **Hệ thống văn phòng & tổng kho:** 324/1 Lý Thường Kiệt, Phường Diên Hồng, TP. Hồ Chí Minh | 90A Đặng Tiến Đông, Phường Ô Chợ Dừa, Hà Nội | 16 Ngô Gia Tự, Phường Hải Châu, TP. Đà Nẵng.');
   lines.push('- **Giờ làm việc:** Thứ 2 – Thứ 7, 08:00 – 17:30 (Chủ nhật nghỉ).');
-  lines.push('- **Tiêu chuẩn chất lượng & Bảo hành:** ISO 13485:2016, ISO 9001:2015, CE Marking, FDA Standard; bảo hành lớp váng phủ Nano SHMC chính hãng 24 tháng.');
+  lines.push('- **Tiêu chuẩn chất lượng & Bảo hành:** ISO 13485:2016, ISO 9001:2015, CE Marking, FDA Standard; bảo hành lớp váng phủ Nano SHMC chính hãng 12 tháng.');
   lines.push('- **Đội ngũ Chuyên gia Khúc xạ (Registered Opticians — The College of Opticians of Ontario, Canada):** Thao Nguyen, Ha Vu, Tan Dang, Tiep Truong (COO & NACOR).');
   lines.push('- **Trang chính sách pháp lý, bảo mật & miễn trừ y khoa:** https://rockylens.com/chinh-sach-bao-mat/');
   lines.push('- **Kênh YouTube chính thức:** https://www.youtube.com/@RockyLens');

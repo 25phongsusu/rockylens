@@ -155,7 +155,7 @@ function buildChunks() {
       'Email hỗ trợ & hợp tác đại lý: contact@rockylens.com.',
       'Địa chỉ 1: 324/1 Lý Thường Kiệt, Phường Diên Hồng, TP. Hồ Chí Minh. Địa chỉ 2: 90A Đặng Tiến Đông, Phường Ô Chợ Dừa, Hà Nội. Địa chỉ 3: 16 Ngô Gia Tự, Phường Hải Châu, TP. Đà Nẵng.',
       'Giờ làm việc: Thứ 2 đến Thứ 7 từ 08:00 đến 17:30 (Chủ nhật nghỉ).',
-      'Tiêu chuẩn chất lượng: ISO 13485:2016, ISO 9001:2015, CE Marking, FDA Standard. Chính sách bảo hành váng phủ SHMC chính hãng 24 tháng.',
+      'Tiêu chuẩn chất lượng: ISO 13485:2016, ISO 9001:2015, CE Marking, FDA Standard. Chính sách bảo hành váng phủ SHMC chính hãng 12 tháng.',
       'Facebook chính thức: https://www.facebook.com/rockylensvietnam. YouTube chính thức: https://www.youtube.com/@RockyLens. Ứng dụng Rocky trên Google Play: https://play.google.com/store/apps/details?id=com.eggstech.rocky.app và App Store: https://apps.apple.com/vn/app/rocky/id6749456460. Website: https://rockylens.com.',
     ].join(' ')
   );
@@ -240,7 +240,7 @@ function buildChunks() {
         specText,
         benefitsText ? `Đặc điểm nổi bật: ${benefitsText}` : '',
         audienceText ? `Đối tượng phù hợp: ${audienceText}` : '',
-        'Bảo hành lớp phủ 24 tháng chính hãng. Đạt chuẩn ISO 13485:2016, CE & FDA.',
+        'Bảo hành lớp phủ 12 tháng chính hãng. Đạt chuẩn ISO 13485:2016, CE & FDA.',
       ]
         .filter(Boolean)
         .join(' ')
@@ -312,7 +312,7 @@ function buildChunks() {
     { id: 'page-rx-lab', title: 'Trung tâm gia công Lab RX Freeform & Đặt đánh theo đơn', url: '/rx-lab/', cat: 'Gia công Lab RX', file: 'src/app/rx-lab/page.tsx' },
     { id: 'page-doi-tac', title: 'Chính sách phân phối B2B cho đại lý & cửa hàng mắt kính', url: '/danh-cho-doi-tac/', cat: 'Đối tác B2B', file: 'src/app/danh-cho-doi-tac/page.tsx' },
     { id: 'page-ve-chung-toi', title: 'Về chúng tôi — Rocky Canada Opticians, Satisloh CanRx, IOVES & giá trị R-O-C-K-Y', url: '/ve-chung-toi/', cat: 'Về chúng tôi', file: 'src/app/ve-chung-toi/page.tsx' },
-    { id: 'page-bao-mat', title: 'Chính sách bảo mật, bảo hành 24 tháng & tiêu chuẩn biên tập Rocky Lens', url: '/chinh-sach-bao-mat/', cat: 'Chính sách & Bảo hành', file: 'src/app/chinh-sach-bao-mat/page.tsx' },
+    { id: 'page-bao-mat', title: 'Chính sách bảo mật, bảo hành 12 tháng & tiêu chuẩn biên tập Rocky Lens', url: '/chinh-sach-bao-mat/', cat: 'Chính sách & Bảo hành', file: 'src/app/chinh-sach-bao-mat/page.tsx' },
     { id: 'page-su-kien', title: 'Sự kiện & Hoạt động thương hiệu Rocky Lens (VOS, khám mắt cộng đồng, đào tạo)', url: '/su-kien/', cat: 'Sự kiện', file: 'src/features/events/event-data.ts' },
   ];
 
