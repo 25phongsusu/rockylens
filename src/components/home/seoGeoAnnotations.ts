@@ -131,8 +131,8 @@ export const HOME_SEO_GEO_ANNOTATIONS: SeoGeoAnnotation[] = [
     sectionLabel: 'Uy tín E-E-A-T & Sản phẩm',
     title: 'Khối Định Nghĩa Thực Thể Giàu Số Liệu (GEO)',
     description:
-      'Tóm tắt súc tích bằng 2 câu: Rocky Lens, Công ty TNHH Tầm Nhìn Sáng Việt Nam (MST 0316499823), 24 dòng, ISO 13485, bảo hành 24 tháng, 34 tỉnh, 500+ đại lý.',
-    metrics: ['MST 0316499823', '24 dòng SP', 'ISO 13485', '500+ đại lý'],
+      'Tóm tắt súc tích bằng 2 câu: Rocky Lens, Công ty TNHH Tầm Nhìn Sáng Việt Nam (MST 0317323306), 24 dòng, ISO 13485, bảo hành 24 tháng, 34 tỉnh, 500+ đại lý.',
+    metrics: ['MST 0317323306', '24 dòng SP', 'ISO 13485', '500+ đại lý'],
     selector: '[data-seo-geo="geo-entity-block"]',
   },
   {
@@ -199,8 +199,8 @@ export const HOME_SEO_GEO_ANNOTATIONS: SeoGeoAnnotation[] = [
     sectionLabel: 'Chân trang & AI Chat',
     title: 'Thống Nhất Pháp Nhân Ở Footer Toàn Website',
     description:
-      "Hiển thị nhất quán 'Công ty TNHH Tầm Nhìn Sáng Việt Nam' + GPKD 0316499823 cùng link Về chúng tôi, Chính sách đối tác & Bảo mật - Bảo hành.",
-    metrics: ['GPKD 0316499823', 'Entity Consistency', 'Policy Links'],
+      "Hiển thị nhất quán 'Công ty TNHH Tầm Nhìn Sáng Việt Nam' + GPKD 0317323306 cùng link Về chúng tôi, Chính sách đối tác & Bảo mật - Bảo hành.",
+    metrics: ['GPKD 0317323306', 'Entity Consistency', 'Policy Links'],
     selector: '[data-seo-geo="geo-footer-entity"]',
   },
 ];

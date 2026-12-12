@@ -150,7 +150,7 @@ function buildChunks() {
     'Thương hiệu & Liên hệ',
     [
       'Rocky Lens (Rocky Canada Opticians) là thương hiệu tròng kính quang học từ Canada, phân phối độc quyền tại Việt Nam bởi Công ty TNHH Tầm Nhìn Sáng Việt Nam (Clearly Vietnam).',
-      'Mã số thuế / Giấy phép kinh doanh: 0316499823 do Sở Kế hoạch và Đầu tư TP.HCM cấp.',
+      'Mã số thuế / Giấy phép kinh doanh: 0317323306 do Sở Kế hoạch và Đầu tư TP.HCM cấp.',
       'SĐT Miền Nam & Zalo hỗ trợ khách hàng: 0384 826 368 (https://zalo.me/0384826368). SĐT Miền Bắc: 0968 202 265.',
       'Email hỗ trợ & hợp tác đại lý: contact@rockylens.com.',
       'Địa chỉ 1: 324/1 Lý Thường Kiệt, Phường Diên Hồng, TP. Hồ Chí Minh. Địa chỉ 2: 90A Đặng Tiến Đông, Phường Ô Chợ Dừa, Hà Nội. Địa chỉ 3: 16 Ngô Gia Tự, Phường Hải Châu, TP. Đà Nẵng.',

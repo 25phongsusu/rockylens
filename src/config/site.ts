@@ -60,7 +60,7 @@ export const siteConfig: SiteConfig = {
   shortName: 'Rocky Lens',
   domain: 'rockylens.com',
   url: resolvedUrl,
-  taxId: '0316499823',
+  taxId: '0317323306',
   slogan: 'Nhà phân phối tròng kính từ Canada',
   description: 'Rocky Lens – Trung tâm phân phối tròng kính B2B & gia công Lab công nghệ quốc tế tại Việt Nam. Cung cấp sỉ tròng cận, đổi màu, chống ánh sáng xanh cho cửa hàng kính.',
   emails: {

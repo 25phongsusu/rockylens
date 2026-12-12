@@ -694,7 +694,7 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
     {
       question: 'Đơn vị nào phân phối chính thức tròng kính Rocky Lens tại Việt Nam?',
       answer:
-        'Rocky Lens (Canada Opticians) được phân phối độc quyền tại Việt Nam bởi Công ty TNHH Tầm Nhìn Sáng Việt Nam (MST: 0316499823).',
+        'Rocky Lens (Canada Opticians) được phân phối độc quyền tại Việt Nam bởi Công ty TNHH Tầm Nhìn Sáng Việt Nam (MST: 0317323306).',
     },
     {
       question: 'Làm sao tra cứu cửa hàng đại lý Rocky Lens chính hãng gần nhà?',

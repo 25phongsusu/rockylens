@@ -29,7 +29,7 @@ function buildLlmsFull() {
   lines.push('# Rocky Lens (Canada Opticians) — Full Documentation (llms-full.txt)');
   lines.push('');
   lines.push(
-    '> Tài liệu tổng hợp đầy đủ của Rocky Lens (Canada Opticians) — thương hiệu tròng kính quang học từ Canada, phân phối chính thức tại Việt Nam bởi Công ty TNHH Tầm Nhìn Sáng Việt Nam (Clearly Vietnam, MST: 0316499823). Cập nhật từ nguồn dữ liệu chuẩn trên https://rockylens.com.'
+    '> Tài liệu tổng hợp đầy đủ của Rocky Lens (Canada Opticians) — thương hiệu tròng kính quang học từ Canada, phân phối chính thức tại Việt Nam bởi Công ty TNHH Tầm Nhìn Sáng Việt Nam (Clearly Vietnam, MST: 0317323306). Cập nhật từ nguồn dữ liệu chuẩn trên https://rockylens.com.'
   );
   lines.push('');
 
@@ -37,7 +37,7 @@ function buildLlmsFull() {
   lines.push('## 1. Thông tin pháp lý, liên hệ & đội ngũ chuyên gia');
   lines.push('- **Thương hiệu:** Rocky Lens (Rocky Canada Opticians)');
   lines.push('- **Đơn vị phân phối pháp lý tại Việt Nam:** Công ty TNHH Tầm Nhìn Sáng Việt Nam (tên giao dịch quốc tế: Clearly Vietnam)');
-  lines.push('- **Mã số thuế / Giấy phép ĐKKD:** 0316499823 (Sở Kế hoạch và Đầu tư TP. Hồ Chí Minh)');
+  lines.push('- **Mã số thuế / Giấy phép ĐKKD:** 0317323306 (Sở Kế hoạch và Đầu tư TP. Hồ Chí Minh)');
   lines.push('- **Website chính thức:** https://rockylens.com');
   lines.push('- **SĐT Miền Nam & Zalo:** 0384 826 368 (https://zalo.me/0384826368)');
   lines.push('- **SĐT Miền Bắc:** 0968 202 265');
