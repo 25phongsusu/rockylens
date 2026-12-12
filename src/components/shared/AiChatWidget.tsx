@@ -561,6 +561,34 @@ export default function AiChatWidget() {
         </section>
       )}
 
+      {/* Floating Quick Channels above Chat & Tư Vấn */}
+      {!isOpen && (
+        <div className="flex flex-col items-end gap-2">
+          {siteConfig.social.facebook && (
+            <a
+              href={siteConfig.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Nhắn tin qua Facebook Rocky Lens"
+              className="px-3.5 py-2 rounded-full shadow-lg hover:shadow-xl bg-[#1877F2] hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all active:scale-95"
+            >
+              <span>Facebook</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+          <a
+            href={siteConfig.zalo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Nhắn tin qua Zalo Rocky Lens"
+            className="px-3.5 py-2 rounded-full shadow-lg hover:shadow-xl bg-[#0068FF] hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all active:scale-95"
+          >
+            <span>Zalo</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      )}
+
       {/* Single Unified Floating Toggle Button */}
       <button
         data-seo-geo="ai-chat-fab"
