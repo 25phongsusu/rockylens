@@ -859,9 +859,20 @@ body {
     }
 
 /* Hide Bitrix24 default floating circle until handed off from AiChatWidget */
-body:not(.bitrix-handoff-active) .b24-widget-button-wrapper,
-body:not(.bitrix-handoff-active) #bx-widget-button {
+html body:not(.bitrix-handoff-active) .b24-widget-button-wrapper,
+html body:not(.bitrix-handoff-active) .b24-widget-button-position-bottom-right,
+html body:not(.bitrix-handoff-active) .b24-widget-button-position-bottom-left,
+html body:not(.bitrix-handoff-active) .b24-widget-button-inner-container,
+html body:not(.bitrix-handoff-active) .b24-widget-button-shadow,
+html body:not(.bitrix-handoff-active) .b24-widget-button-pulse,
+html body:not(.bitrix-handoff-active) [class*="b24-widget-button-wrapper"],
+html body:not(.bitrix-handoff-active) #bx-widget-button,
+html body:not(.bitrix-handoff-active) [data-b24-crm-button-block] {
   opacity: 0 !important;
   pointer-events: none !important;
   visibility: hidden !important;
+  transform: scale(0) translateY(200px) !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
 }

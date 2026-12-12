@@ -528,7 +528,7 @@ export default function AiChatWidget() {
 
       {/* Floating Quick Logo Buttons above Chat & Tư Vấn */}
       {!isOpen && (
-        <div className="flex flex-col items-end gap-2.5">
+        <div className="flex flex-col items-end gap-2.5 pr-1">
           {siteConfig.social.facebook && (
             <a
               href={siteConfig.social.facebook}
@@ -536,7 +536,7 @@ export default function AiChatWidget() {
               rel="noopener noreferrer"
               title="Facebook Rocky Lens"
               aria-label="Nhắn tin qua Facebook Rocky Lens"
-              className="w-11 h-11 rounded-full shadow-lg hover:shadow-xl hover:scale-105 bg-[#1877F2] text-white flex items-center justify-center transition-all active:scale-95"
+              className="w-11 h-11 rounded-full ring-2 ring-white shadow-md hover:shadow-lg hover:scale-105 bg-[#1877F2] text-white flex items-center justify-center transition-all active:scale-95"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
                 <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.3v8h3.2z" />
@@ -549,21 +549,21 @@ export default function AiChatWidget() {
             rel="noopener noreferrer"
             title="Zalo Rocky Lens"
             aria-label="Nhắn tin qua Zalo Rocky Lens"
-            className="w-11 h-11 rounded-full shadow-lg hover:shadow-xl hover:scale-105 bg-[#0068FF] text-white flex items-center justify-center transition-all active:scale-95"
+            className="w-11 h-11 rounded-full ring-2 ring-white shadow-md hover:shadow-lg hover:scale-105 bg-[#0068FF] text-white flex items-center justify-center transition-all active:scale-95"
           >
-            <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" className="w-7 h-7" aria-hidden="true">
               <path
-                d="M12 3C6.9 3 3 6.5 3 10.9c0 2.4 1.2 4.6 3.2 6l-.8 3.1 3.3-1.6c1 .3 2.1.5 3.3.5 5.1 0 9-3.5 9-7.9S17.1 3 12 3z"
+                d="M18 5C10.5 5 4.5 10 4.5 16.2c0 3.5 1.9 6.6 4.9 8.6L8 30.2l5.6-2.8c1.4.4 2.9.6 4.4.6 7.5 0 13.5-5 13.5-11.2S25.5 5 18 5z"
                 fill="currentColor"
               />
               <text
-                x="12"
-                y="13.5"
+                x="18"
+                y="19.5"
                 textAnchor="middle"
                 fill="#0068FF"
-                fontSize="6.5"
+                fontSize="9.5"
                 fontWeight="900"
-                fontFamily="Arial, sans-serif"
+                fontFamily="Arial, Helvetica, sans-serif"
               >
                 Zalo
               </text>
