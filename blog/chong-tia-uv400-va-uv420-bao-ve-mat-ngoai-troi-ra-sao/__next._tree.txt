@@ -1,6 +1,6 @@
-:HL["/rockylens/_next/static/chunks/38zpv3mpwe8dg.css","style"]
+:HL["/rockylens/_next/static/chunks/2u7r9wrr15312.css","style"]
 :HL["/rockylens/images/articles/pin-chong-tia-uv400-va-uv420-bao-ve-mat-ngoai-troi-ra-sao.webp","image",{"fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"chong-tia-uv400-va-uv420-bao-ve-mat-ngoai-troi-ra-sao","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"EEKSGvVl2kluHJyspS0Kw","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"RG7w5cu1Gw_RgD3iAFDYa","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
