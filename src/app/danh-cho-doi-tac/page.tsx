@@ -7,7 +7,6 @@ import {
   Building2,
   Headphones,
   Download,
-  Phone,
   ShieldCheck,
   ArrowUpRight,
 } from 'lucide-react';
@@ -77,14 +76,6 @@ export default function PartnerPage() {
             </p>
 
             <div className="pt-2 flex flex-wrap gap-4">
-              <a
-                href={`tel:${siteConfig.phones.hotline}`}
-                className="button-primary px-6 py-3.5 rounded-xl font-bold text-sm shadow-md transition-all inline-flex items-center gap-2"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Gọi Hotline B2B: {siteConfig.phones.hotlineDisplay}</span>
-              </a>
-
               <a
                 href={siteConfig.zalo.url}
                 target="_blank"
