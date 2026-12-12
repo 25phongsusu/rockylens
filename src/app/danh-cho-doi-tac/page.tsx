@@ -43,7 +43,7 @@ const partnerFaqs: FAQItem[] = [
   },
   {
     question: 'Chính sách bảo hành lớp phủ cho khách hàng của đại lý thế nào?',
-    answer: 'Các dòng tròng kính phủ váng Nano SHMC của Rocky Lens được áp dụng chính sách bảo hành bong tróc váng phủ 24 tháng chính hãng Canada Opticians, giúp cửa hàng yên tâm khi tư vấn cho người đeo kính.',
+    answer: 'Các dòng tròng kính phủ váng Nano SHMC của Rocky Lens được áp dụng chính sách bảo hành bong tróc váng phủ 12 tháng chính hãng Canada Opticians, giúp cửa hàng yên tâm khi tư vấn cho người đeo kính.',
   },
   {
     question: 'Cửa hàng mới mở có được hướng dẫn kỹ thuật mài lắp tròng không?',

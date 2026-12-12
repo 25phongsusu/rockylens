@@ -2,7 +2,7 @@
 id: "art-025"
 slug: "lop-phu-nano-shmc-la-gi-tac-dung-chong-choi-truot-nuoc"
 title: "Lớp Phủ Nano SHMC Là Gì? Tác Dụng Chống Chói, Trượt Nước & Chống Bám Bẩn"
-description: "Giải thích cấu trúc lớp phủ chân không Nano SHMC trên tròng kính Rocky Lens: độ truyền quang 99.8%, góc trượt nước lá sen >115 độ và bảo hành 24 tháng."
+description: "Giải thích cấu trúc lớp phủ chân không Nano SHMC trên tròng kính Rocky Lens: độ truyền quang 99.8%, góc trượt nước lá sen >115 độ và bảo hành 12 tháng."
 category: "cong-nghe"
 categoryName: "Bảo Vệ Mắt Theo Lối Sống"
 coverImage: "/images/articles/pin-lop-phu-nano-shmc-la-gi-tac-dung-chong-choi-truot-nuoc.webp"
@@ -39,7 +39,7 @@ SHMC là viết tắt của **Super Hydrophobic Multi-Coating** — hệ thống
 | **Độ truyền quang ánh sáng** | ~97%–98.5% | **Lên tới 99.8%** (trong trẻo, ít lóa) |
 | **Góc trượt nước (Hydrophobic)** | Thấp, nước dễ đọng mảng mờ | **>115° (hiệu ứng lá sen, trôi giọt nhanh)** |
 | **Kháng dầu vân tay & bụi mịn** | Dễ bám vệt dầu, lau nhiều lần | **Kháng bám dầu đến 90%**, lau sạch nhanh |
-| **Bảo hành chính hãng** | Thường 6–12 tháng | **24 tháng** bong tróc lớp phủ SHMC |
+| **Bảo hành chính hãng** | Thường 6–12 tháng | **12 tháng** bong tróc lớp phủ SHMC |
 
 ---
 
@@ -51,6 +51,6 @@ Dù lớp phủ SHMC trên [Rocky 1.56 BlueCut SHMC](/trong-kinh/rocky-156-bluec
 
 ## 4. Kinh Nghiệm Kết Hợp Công Nghệ Tròng Kính Đúng Với Thói Quen Sinh Hoạt
 
-Mỗi công nghệ quang học trên tròng kính đều giải quyết một nhóm vấn đề thị giác riêng biệt, vì vậy lựa chọn khôn ngoan nhất là chọn đúng tính năng phục vụ 80% thời gian sinh hoạt hằng ngày của bạn thay vì chọn theo số lượng tính năng ghi trên bao bì. Ví dụ, người ngồi máy tính và chỉnh sửa hình ảnh trong phòng làm việc kín nên ưu tiên phôi **BlueCut UV420 Pure Clear** giữ độ truyền quang `99.8%` và màu sắc trung thực, kết hợp lớp khử tĩnh điện EMI giúp mặt kính ít hút bụi suốt cả ngày. Ngược lại, người thường xuyên di chuyển ngoài trời nắng gắt hoặc chạy xe máy vào buổi tối nên cân nhắc tách nhu cầu rõ ràng: ban ngày dùng tròng đổi màu Spin-Coating hoặc kính phân cực Polarized chống lóa mặt đường, còn ban đêm trời mưa cần tròng trong suốt chuyên dụng lọc phổ đèn pha LED như **DriveShield Ruby AR** kèm màng trượt nước góc lá sen trên `115°`. Toàn bộ công nghệ vật liệu và lớp phủ trên các dòng tròng kính Rocky Lens đều tuân thủ tiêu chuẩn kiểm định quốc tế **ISO 13485:2016**, **ISO 9001:2015**, **CE** và **FDA**, kèm bảo hành lớp váng phủ **24 tháng**. Xem thêm chi tiết tại trang [Công nghệ Quang học Rocky Lens](/cong-nghe/) hoặc bài [Lớp phủ Nano SHMC là gì?](/blog/lop-phu-nano-shmc-la-gi-tac-dung-chong-choi-truot-nuoc/).
+Mỗi công nghệ quang học trên tròng kính đều giải quyết một nhóm vấn đề thị giác riêng biệt, vì vậy lựa chọn khôn ngoan nhất là chọn đúng tính năng phục vụ 80% thời gian sinh hoạt hằng ngày của bạn thay vì chọn theo số lượng tính năng ghi trên bao bì. Ví dụ, người ngồi máy tính và chỉnh sửa hình ảnh trong phòng làm việc kín nên ưu tiên phôi **BlueCut UV420 Pure Clear** giữ độ truyền quang `99.8%` và màu sắc trung thực, kết hợp lớp khử tĩnh điện EMI giúp mặt kính ít hút bụi suốt cả ngày. Ngược lại, người thường xuyên di chuyển ngoài trời nắng gắt hoặc chạy xe máy vào buổi tối nên cân nhắc tách nhu cầu rõ ràng: ban ngày dùng tròng đổi màu Spin-Coating hoặc kính phân cực Polarized chống lóa mặt đường, còn ban đêm trời mưa cần tròng trong suốt chuyên dụng lọc phổ đèn pha LED như **DriveShield Ruby AR** kèm màng trượt nước góc lá sen trên `115°`. Toàn bộ công nghệ vật liệu và lớp phủ trên các dòng tròng kính Rocky Lens đều tuân thủ tiêu chuẩn kiểm định quốc tế **ISO 13485:2016**, **ISO 9001:2015**, **CE** và **FDA**, kèm bảo hành lớp váng phủ **12 tháng**. Xem thêm chi tiết tại trang [Công nghệ Quang học Rocky Lens](/cong-nghe/) hoặc bài [Lớp phủ Nano SHMC là gì?](/blog/lop-phu-nano-shmc-la-gi-tac-dung-chong-choi-truot-nuoc/).
 
-> **Quyền lợi bảo hành:** Toàn bộ sản phẩm phủ Nano SHMC chính hãng Rocky Lens được bảo hành lớp váng phủ **24 tháng** theo chính sách của Công ty TNHH Tầm Nhìn Sáng Việt Nam.
+> **Quyền lợi bảo hành:** Toàn bộ sản phẩm phủ Nano SHMC chính hãng Rocky Lens được bảo hành lớp váng phủ **12 tháng** theo chính sách của Công ty TNHH Tầm Nhìn Sáng Việt Nam.

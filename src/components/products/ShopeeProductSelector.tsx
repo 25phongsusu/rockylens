@@ -133,7 +133,7 @@ export default function ShopeeProductSelector({ product }: ShopeeProductSelector
             • Tiêu chuẩn y tế ISO 13485:2016
           </div>
           <div className="font-semibold text-slate-700">
-            • Bảo hành váng phủ 24 tháng chính hãng
+            • Bảo hành váng phủ 12 tháng chính hãng
           </div>
           <div className="font-semibold text-slate-700">
             • Khắc laser ký hiệu chống hàng giả

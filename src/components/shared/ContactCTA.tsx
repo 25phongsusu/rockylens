@@ -155,7 +155,7 @@ export default function ContactCTA({
               <div className="space-y-2.5 mb-8">
                 <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-200 font-medium">
                   <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
-                  <span>Hỗ trợ đại lý tận tâm &amp; chính sách bảo hành 24 tháng chính hãng</span>
+                  <span>Hỗ trợ đại lý tận tâm &amp; chính sách bảo hành 12 tháng chính hãng</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-200 font-medium">
                   <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />

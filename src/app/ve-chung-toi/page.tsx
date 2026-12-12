@@ -164,7 +164,7 @@ export default function AboutUsPage() {
                 Rocky Canada Opticians Là Ai?
               </h2>
               <p>
-                Rocky Lens (Canada Opticians) là thương hiệu tròng kính quang học từ Canada, phân phối độc quyền tại Việt Nam bởi <strong>{siteConfig.legalName}</strong> (MST: {siteConfig.taxId}). Với 24 dòng tròng kính đạt chuẩn ISO 13485:2016, CE &amp; FDA (chiết suất 1.56–1.74, bảo hành lớp phủ SHMC 24 tháng), Rocky hiện có mặt tại 34 tỉnh thành qua hơn 500 đối tác cùng trung tâm gia công Lab RX 24–48 giờ.
+                Rocky Lens (Canada Opticians) là thương hiệu tròng kính quang học từ Canada, phân phối độc quyền tại Việt Nam bởi <strong>{siteConfig.legalName}</strong> (MST: {siteConfig.taxId}). Với 24 dòng tròng kính đạt chuẩn ISO 13485:2016, CE &amp; FDA (chiết suất 1.56–1.74, bảo hành lớp phủ SHMC 12 tháng), Rocky hiện có mặt tại 34 tỉnh thành qua hơn 500 đối tác cùng trung tâm gia công Lab RX 24–48 giờ.
               </p>
 
               {/* 4 Feature Cards Grid */}

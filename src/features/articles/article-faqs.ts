@@ -267,7 +267,7 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
     {
       question: 'Tròng Rocky 1.60 MR-8 Aspheric giá bao nhiêu?',
       answer:
-        'Dòng Rocky 1.60 MR-8 Aspheric có giá bán lẻ niêm yết từ 790.000 đ (đã gồm công cắt mài) và bảo hành lớp phủ SHMC 24 tháng.',
+        'Dòng Rocky 1.60 MR-8 Aspheric có giá bán lẻ niêm yết từ 790.000 đ (đã gồm công cắt mài) và bảo hành lớp phủ SHMC 12 tháng.',
     },
   ],
 
@@ -321,7 +321,7 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
     {
       question: 'Tròng Rocky 1.74 siêu mỏng giá bao nhiêu?',
       answer:
-        'Dòng Rocky 1.74 Ultra High Index có giá niêm yết tham khảo khoảng 3.680.000 đ (đã gồm công cắt mài) và bảo hành lớp phủ 24 tháng.',
+        'Dòng Rocky 1.74 Ultra High Index có giá niêm yết tham khảo khoảng 3.680.000 đ (đã gồm công cắt mài) và bảo hành lớp phủ 12 tháng.',
     },
   ],
 
@@ -411,7 +411,7 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
     {
       question: 'Giá chênh lệch giữa BlueCut 1.56 và Smart BlueControl 1.61 là bao nhiêu?',
       answer:
-        'Rocky 1.56 BlueCut SHMC niêm yết từ 560.000 đ, còn Rocky 1.61 ASP Smart BlueControl niêm yết từ 886.000 đ (đã gồm công cắt mài và bảo hành 24 tháng).',
+        'Rocky 1.56 BlueCut SHMC niêm yết từ 560.000 đ, còn Rocky 1.61 ASP Smart BlueControl niêm yết từ 886.000 đ (đã gồm công cắt mài và bảo hành 12 tháng).',
     },
   ],
 
@@ -447,7 +447,7 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
     {
       question: 'Lớp phủ Nano SHMC của Rocky Lens được bảo hành bao lâu?',
       answer:
-        'Toàn bộ tròng kính chính hãng phủ Nano SHMC Rocky Lens được bảo hành lớp váng phủ 24 tháng.',
+        'Toàn bộ tròng kính chính hãng phủ Nano SHMC Rocky Lens được bảo hành lớp váng phủ 12 tháng.',
     },
   ],
 
@@ -591,7 +591,7 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
     {
       question: 'Khi nhận kính mới cần kiểm tra những giấy tờ gì?',
       answer:
-        'Hãy kiểm tra vỏ bao tròng nguyên seal ghi đúng thông số, phiếu đo mắt có đủ SPH/CYL/AXIS/PD và thẻ bảo hành lớp phủ chính hãng 24 tháng.',
+        'Hãy kiểm tra vỏ bao tròng nguyên seal ghi đúng thông số, phiếu đo mắt có đủ SPH/CYL/AXIS/PD và thẻ bảo hành lớp phủ chính hãng 12 tháng.',
     },
   ],
 
@@ -689,7 +689,7 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
     {
       question: 'Làm sao kiểm tra nhanh tròng kính Rocky Lens chính hãng tại cửa hàng?',
       answer:
-        'Kiểm tra bao bì nguyên seal ghi đúng dòng sản phẩm/chiết suất/độ trước khi mài, test giọt nước tròn trượt nhanh (>115°) của lớp SHMC và nhận phiếu bảo hành 24 tháng.',
+        'Kiểm tra bao bì nguyên seal ghi đúng dòng sản phẩm/chiết suất/độ trước khi mài, test giọt nước tròn trượt nhanh (>115°) của lớp SHMC và nhận phiếu bảo hành 12 tháng.',
     },
     {
       question: 'Đơn vị nào phân phối chính thức tròng kính Rocky Lens tại Việt Nam?',

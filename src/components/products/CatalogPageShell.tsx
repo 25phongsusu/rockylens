@@ -91,7 +91,7 @@ export default function CatalogPageShell({ breadcrumbHref }: CatalogPageShellPro
               Bảng Tóm Tắt Các Nhóm Tròng Kính Rocky Lens &amp; Khoảng Giá Niêm Yết
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              Tròng kính Rocky Lens gồm 4 mức chiết suất phổ biến (1.56, 1.60/1.61 MR-8 với chỉ số Abbe 41, 1.67 và 1.74 siêu mỏng) kết hợp màng phủ đa tầng Nano SHMC đạt độ truyền quang 99.8%, góc trượt nước lá sen trên 115° và bảo hành bong tróc váng phủ 24 tháng chính hãng. Mức giá bán lẻ niêm yết bên dưới đã bao gồm công cắt mài tại hệ thống đại lý ủy quyền trên 34 tỉnh thành.
+              Tròng kính Rocky Lens gồm 4 mức chiết suất phổ biến (1.56, 1.60/1.61 MR-8 với chỉ số Abbe 41, 1.67 và 1.74 siêu mỏng) kết hợp màng phủ đa tầng Nano SHMC đạt độ truyền quang 99.8%, góc trượt nước lá sen trên 115° và bảo hành bong tróc váng phủ 12 tháng chính hãng. Mức giá bán lẻ niêm yết bên dưới đã bao gồm công cắt mài tại hệ thống đại lý ủy quyền trên 34 tỉnh thành.
             </p>
           </div>
 

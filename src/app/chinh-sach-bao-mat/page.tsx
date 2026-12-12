@@ -9,11 +9,11 @@ import { siteConfig } from '@/config/site';
 export const metadata: Metadata = constructMetadata({
   title: 'Chính Sách Bảo Mật, Bảo Hành & Biên Tập',
   description:
-    'Thông tin pháp nhân Công ty TNHH Tầm Nhìn Sáng Việt Nam, chính sách bảo mật dữ liệu, bảo hành lớp phủ 24 tháng và tiêu chuẩn nội dung quang học.',
+    'Thông tin pháp nhân Công ty TNHH Tầm Nhìn Sáng Việt Nam, chính sách bảo mật dữ liệu, bảo hành lớp phủ 12 tháng và tiêu chuẩn nội dung quang học.',
   path: '/chinh-sach-bao-mat/',
   keywords: [
     'chính sách bảo mật rocky lens',
-    'bảo hành tròng kính rocky 24 tháng',
+    'bảo hành tròng kính rocky 12 tháng',
     'Công ty TNHH Tầm Nhìn Sáng Việt Nam',
     'tiêu chuẩn biên tập quang học',
   ],
@@ -61,7 +61,7 @@ export default function PrivacyAndTrustPage() {
             <h2 className="text-xl font-black text-heading">2. Chính Sách Bảo Hành Lớp Váng Phủ 24 Tháng</h2>
           </div>
           <p className="text-sm text-slate-700 leading-relaxed">
-            Toàn bộ các dòng tròng kính Rocky Lens có lớp phủ đa tầng Nano SHMC phân phối qua hệ thống đại lý ủy quyền của {siteConfig.legalName} được áp dụng chế độ <strong>bảo hành lớp váng phủ 24 tháng</strong> (lỗi bong tróc, rạn váng do nhà sản xuất).
+            Toàn bộ các dòng tròng kính Rocky Lens có lớp phủ đa tầng Nano SHMC phân phối qua hệ thống đại lý ủy quyền của {siteConfig.legalName} được áp dụng chế độ <strong>bảo hành lớp váng phủ 12 tháng</strong> (lỗi bong tróc, rạn váng do nhà sản xuất).
           </p>
           <ul className="list-disc ml-5 space-y-2 text-sm text-slate-700 leading-relaxed">
             <li><strong>Điều kiện áp dụng:</strong> Tròng kính còn thẻ/hóa đơn mua hàng từ đại lý chính hãng Rocky Lens tại Việt Nam và có ký hiệu nhận diện khắc laser trên tròng (với các dòng có khắc laser).</li>

@@ -60,5 +60,5 @@ Với phụ huynh có con đang đi học, nếu mỗi kỳ kiểm tra thấy đ
 
 ## 4. Mẹo Giữ Tròng Kính Mới Bền Đẹp Suốt 2–3 Năm
 
-- Khi thay tròng mới, hãy ưu tiên các dòng có **lớp phủ đa tầng Nano SHMC** (chống trầy, trượt nước, hạn chế bám dầu tay) như [Rocky 1.56 BlueCut SHMC](/trong-kinh/rocky-156-bluecut-shmc/) hoặc [Rocky 1.60 MR-8 Aspheric](/trong-kinh/rocky-160-mr8-aspheric/) — toàn bộ tròng phủ SHMC chính hãng Rocky Lens được bảo hành lớp váng phủ **24 tháng**.
+- Khi thay tròng mới, hãy ưu tiên các dòng có **lớp phủ đa tầng Nano SHMC** (chống trầy, trượt nước, hạn chế bám dầu tay) như [Rocky 1.56 BlueCut SHMC](/trong-kinh/rocky-156-bluecut-shmc/) hoặc [Rocky 1.60 MR-8 Aspheric](/trong-kinh/rocky-160-mr8-aspheric/) — toàn bộ tròng phủ SHMC chính hãng Rocky Lens được bảo hành lớp váng phủ **12 tháng**.
 - Luôn xả bụi dưới vòi nước trước khi lau bằng khăn Microfiber, tránh cốp xe nóng và cất kính vào hộp cứng khi không đeo theo [6 nguyên tắc bảo quản tròng kính](/blog/huong-dan-ve-sinh-bao-quan-trong-kinh/).

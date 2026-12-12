@@ -29,7 +29,7 @@ export const CHAT_SCENARIO_GROUPS: ChatScenarioGroup[] = [
         id: 'bluecut-156',
         question: 'Giá tròng chống ánh sáng xanh BlueCut 1.56 & 1.61 / 1.67?',
         answer:
-          '**Rocky BlueCut UV420 Pure Clear (1.56)** có giá bán lẻ niêm yết (đã gồm công cắt mài):\n• **1.56 ASP BlueCut (Độ chuẩn):** 560.000 ₫ (Loạn cao: 660.000 ₫)\n• **1.61 MR-8 ASP BlueCut Luxury:** 1.238.000 ₫\n• **1.67 ASP BlueCut:** 1.228.000 ₫\n• **1.61 ASP Smart BlueControl:** 886.000 ₫\nTất cả đều bảo hành lớp phủ Nano SHMC **24 tháng**.',
+          '**Rocky BlueCut UV420 Pure Clear (1.56)** có giá bán lẻ niêm yết (đã gồm công cắt mài):\n• **1.56 ASP BlueCut (Độ chuẩn):** 560.000 ₫ (Loạn cao: 660.000 ₫)\n• **1.61 MR-8 ASP BlueCut Luxury:** 1.238.000 ₫\n• **1.67 ASP BlueCut:** 1.228.000 ₫\n• **1.61 ASP Smart BlueControl:** 886.000 ₫\nTất cả đều bảo hành lớp phủ Nano SHMC **12 tháng**.',
         sources: [
           { title: 'Rocky BlueCut UV420', url: '/trong-kinh/rocky-anh-sang-xanh-bluecut/' },
           { title: 'Bảng giá Catalogue', url: '/trong-kinh/' },
@@ -137,7 +137,7 @@ export const CHAT_SCENARIO_GROUPS: ChatScenarioGroup[] = [
   {
     id: 'rx-warranty',
     title: 'Lab RX, Bảo hành & Chăm sóc',
-    subtitle: '4 kịch bản về gia công độ cao, bảo hành 24 tháng, thích nghi kính',
+    subtitle: '4 kịch bản về gia công độ cao, bảo hành 12 tháng, thích nghi kính',
     items: [
       {
         id: 'rx-lab-time',
@@ -151,9 +151,9 @@ export const CHAT_SCENARIO_GROUPS: ChatScenarioGroup[] = [
       },
       {
         id: 'warranty-24m',
-        question: 'Chính sách bảo hành lớp váng phủ 24 tháng áp dụng ra sao?',
+        question: 'Chính sách bảo hành lớp váng phủ 12 tháng áp dụng ra sao?',
         answer:
-          `Tất cả tròng kính Rocky Lens chính hãng phân phối bởi **${siteConfig.legalName}** được bảo hành **24 tháng** đối với lỗi bong tróc lớp váng phủ **Nano SHMC** (lỗi kỹ thuật từ nhà sản xuất).\n• Nếu cần hỗ trợ kiểm tra bảo hành, liên hệ Miền Nam **${siteConfig.phones.southDisplay}** hoặc Miền Bắc **${siteConfig.phones.northDisplay}**.`,
+          `Tất cả tròng kính Rocky Lens chính hãng phân phối bởi **${siteConfig.legalName}** được bảo hành **12 tháng** đối với lỗi bong tróc lớp váng phủ **Nano SHMC** (lỗi kỹ thuật từ nhà sản xuất).\n• Nếu cần hỗ trợ kiểm tra bảo hành, liên hệ Miền Nam **${siteConfig.phones.southDisplay}** hoặc Miền Bắc **${siteConfig.phones.northDisplay}**.`,
         sources: [
           { title: 'Chính sách Bảo mật & Bảo hành', url: '/chinh-sach-bao-mat/' },
           { title: 'Liên hệ hỗ trợ', url: '/lien-he/' },
