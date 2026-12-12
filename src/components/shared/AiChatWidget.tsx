@@ -247,7 +247,11 @@ export default function AiChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div
+      className={`fixed bottom-5 right-5 flex flex-col items-end gap-3 ${
+        isOpen ? 'z-[2147483000]' : 'z-40'
+      }`}
+    >
       {/* Delayed Bitrix24 Handoff Popup (5-10 min) */}
       {showBitrixPrompt && !isOpen && (
         <div
@@ -324,15 +328,6 @@ export default function AiChatWidget() {
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={handleHandoffToBitrix}
-                title="Chuyển sang tư vấn viên Bitrix24"
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold text-white transition-colors cursor-pointer"
-              >
-                <Headphones className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Tư vấn viên</span>
-              </button>
               <button
                 type="button"
                 onClick={handleReset}
