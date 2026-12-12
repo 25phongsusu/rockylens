@@ -28,21 +28,33 @@ export default function Header() {
       {/* TOP SLIM BAR: OFFICIAL IDENTITY & CONTACT */}
       <div data-seo-geo="geo-topbar" className="bg-[var(--b2b-end)] text-white py-1 px-6 text-base">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="text-[var(--button-start)] font-semibold text-base">Rocky Lens Canada</span>
-            <span className="text-slate-300 font-medium text-base hidden sm:inline">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="text-[var(--button-start)] font-semibold text-sm sm:text-base whitespace-nowrap">
+              Rocky Lens Canada
+            </span>
+            <span className="text-slate-300 font-medium text-sm hidden xl:inline truncate">
               Phân phối độc quyền bởi {siteConfig.legalName}
             </span>
           </div>
-          <div className="flex items-center gap-6 text-base font-medium">
-            <a href={`tel:${siteConfig.phones.hotline}`} className="text-white hover:text-[var(--button-start)] transition-colors">
-              Hotline: {siteConfig.phones.hotlineDisplay}
+          <div className="flex items-center gap-4 text-xs sm:text-sm md:text-base font-medium shrink-0">
+            <a
+              href={`tel:${siteConfig.phones.south}`}
+              className="text-white hover:text-[var(--button-start)] transition-colors whitespace-nowrap"
+            >
+              Miền Nam: {siteConfig.phones.southDisplay}
+            </a>
+            <span className="text-slate-500 hidden sm:inline">|</span>
+            <a
+              href={`tel:${siteConfig.phones.north}`}
+              className="text-white hover:text-[var(--button-start)] transition-colors whitespace-nowrap hidden sm:inline"
+            >
+              Miền Bắc: {siteConfig.phones.northDisplay}
             </a>
             <a
               href={siteConfig.zalo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--button-start)] hover:text-white transition-colors"
+              className="text-[var(--button-start)] hover:text-white transition-colors whitespace-nowrap"
             >
               Tư Vấn Zalo
             </a>
