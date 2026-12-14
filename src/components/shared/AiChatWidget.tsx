@@ -595,7 +595,7 @@ export default function AiChatWidget() {
           <MessageCircle className="w-5 h-5" />
         )}
         <span className="text-xs sm:text-sm font-bold">
-          {isOpen ? 'Đóng Tư Vấn' : 'Chat & Tư Vấn'}
+          {isOpen ? 'Đóng Tư Vấn' : 'Tham khảo nhanh'}
         </span>
       </button>
     </div>
