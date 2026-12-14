@@ -38,7 +38,7 @@ Vào ban đêm, đồng tử mắt mở rộng hơn để thu ánh sáng nên hi
 | :--- | :--- | :--- |
 | **Chạy xe máy đi làm tối hằng ngày** | [Rocky DriveShield Ruby 1.56](/trong-kinh/rocky-driveshield-ruby/) | `1.56 ASP` — **1.000.000 ₫** |
 | **Cận từ 2.5 độ trở lên / gọng khoan** | [Rocky DriveShield Night Vision 1.61 MR-8](/trong-kinh/rocky-driveshield-night-vision/) | `1.61 MR-8 ASP` — **1.696.000 ₫** |
-| **Chạy xe đường dài ban ngày nắng gắt** | [Rocky Polarized HD](/trong-kinh/rocky-polarized-driving-sports/) | Chống lóa mặt đường ban ngày (không đeo đêm) |
+| **Chạy xe đường dài ban ngày nắng gắt** | Tròng đổi màu Trendy / Chameleon | Chống lóa mặt đường ban ngày (không đeo đêm) |
 
 ---
 

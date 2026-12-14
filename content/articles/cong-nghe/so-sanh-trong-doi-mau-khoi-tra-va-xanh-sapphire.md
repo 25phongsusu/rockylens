@@ -12,7 +12,6 @@ author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"
 readTime: "6 phút đọc"
 relatedProductIds:
   - "rocky-trendy-photochromic-grey"
-  - "rocky-trendy-photochromic-brown"
   - "rocky-chameleon-photochromic"
 relatedArticleIds:
   - "co-che-hoat-dong-trong-doi-mau"
@@ -45,7 +44,7 @@ Trên cùng công nghệ phủ xoay Spin-Coating nhạy tia UV, ba nhóm màu ph
 
 ## 3. Lưu Ý Khi Chọn Tròng Đổi Màu Để Dùng Đẹp Cả Trong Nhà Lẫn Ngoài Trời
 
-Khi ở trong phòng mát không có tia UV, cả ba màu trên đều nhả về trạng thái **trong suốt** để bạn làm việc văn phòng bình thường. Tuy nhiên, nếu bạn chọn các dòng tích hợp lọc ánh sáng xanh 2 trong 1 như [Rocky Trendy Photochromic](/trong-kinh/rocky-trendy-photochromic-brown/) thì vừa bảo vệ mắt trước màn hình trong nhà, vừa chống chói UV400 ngay khi bước ra nắng. Để hiểu rõ tốc độ đổi màu và nhả màu trong từng điều kiện thời tiết, bạn có thể xem thêm bài [Cơ chế hoạt động tròng đổi màu Spin-Coating](/blog/co-che-hoat-dong-trong-doi-mau/) và [Cách bảo quản kính đổi màu giữ độ nhạy sáng lâu dài](/blog/cach-bao-quan-kinh-trong-doi-mau-giu-do-nhay-sang-lau/).
+Khi ở trong phòng mát không có tia UV, cả ba màu trên đều nhả về trạng thái **trong suốt** để bạn làm việc văn phòng bình thường. Tuy nhiên, nếu bạn chọn các dòng tích hợp lọc ánh sáng xanh 2 trong 1 như [Rocky Trendy Photochromic](/trong-kinh/rocky-trendy-photochromic-grey/) thì vừa bảo vệ mắt trước màn hình trong nhà, vừa chống chói UV400 ngay khi bước ra nắng. Để hiểu rõ tốc độ đổi màu và nhả màu trong từng điều kiện thời tiết, bạn có thể xem thêm bài [Cơ chế hoạt động tròng đổi màu Spin-Coating](/blog/co-che-hoat-dong-trong-doi-mau/) và [Cách bảo quản kính đổi màu giữ độ nhạy sáng lâu dài](/blog/cach-bao-quan-kinh-trong-doi-mau-giu-do-nhay-sang-lau/).
 
 ---
 

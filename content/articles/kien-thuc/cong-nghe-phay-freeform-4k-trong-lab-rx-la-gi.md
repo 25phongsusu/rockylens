@@ -12,7 +12,6 @@ author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"
 readTime: "6 phút đọc"
 relatedProductIds:
   - "rocky-freeform-progressive-hd"
-  - "rocky-progressive-short-corridor"
 relatedArticleIds:
   - "do-loan-thi-la-gi-cach-chon-trong-cho-nguoi-loan-cao"
   - "can-lech-hai-mat-chon-trong-kinh-nhu-the-nao"
@@ -28,7 +27,7 @@ Trước đây, hầu hết tròng kính thuốc đều được đúc sẵn the
 
 ## 1. Công Nghệ Phay Freeform 4K Tại Lab RX Hoạt Động Như Thế Nào?
 
-Thay vì đúc khuôn cố định hàng loạt, công nghệ Freeform 4K sử dụng phần mềm CAD/CAM để tính toán hàng chục nghìn vi điểm quang học lên **mặt sau của phôi tròng kính** dựa trên chính xác đơn khúc xạ (`SPH`, `CYL`, `AXIS`, `ADD`), khoảng cách đồng tử `PD` từng mắt và biên dạng gọng kính thực tế của người đeo. Mũi dao kim cương siêu mịn sẽ phay trực tiếp bề mặt mặt sau với **dung sai dưới 0.01D**, đặt vùng thiết kế quang học sát mắt hơn để mở rộng tối đa trường nhìn rõ. Nhờ đó, các dòng cao cấp như [Rocky Freeform Progressive HD](/trong-kinh/rocky-freeform-progressive-hd/) hay [Rocky Short Corridor](/trong-kinh/rocky-progressive-short-corridor/) giảm rõ rệt vùng nhiễu hai bên rìa và giúp người mới đeo thích nghi nhanh hơn hẳn tròng đúc truyền thống.
+Thay vì đúc khuôn cố định hàng loạt, công nghệ Freeform 4K sử dụng phần mềm CAD/CAM để tính toán hàng chục nghìn vi điểm quang học lên **mặt sau của phôi tròng kính** dựa trên chính xác đơn khúc xạ (`SPH`, `CYL`, `AXIS`, `ADD`), khoảng cách đồng tử `PD` từng mắt và biên dạng gọng kính thực tế của người đeo. Mũi dao kim cương siêu mịn sẽ phay trực tiếp bề mặt mặt sau với **dung sai dưới 0.01D**, đặt vùng thiết kế quang học sát mắt hơn để mở rộng tối đa trường nhìn rõ. Nhờ đó, các dòng cao cấp như [Rocky Freeform Progressive HD](/trong-kinh/rocky-freeform-progressive-hd/) giảm rõ rệt vùng nhiễu hai bên rìa và giúp người mới đeo thích nghi nhanh hơn hẳn tròng đúc truyền thống.
 
 ---
 

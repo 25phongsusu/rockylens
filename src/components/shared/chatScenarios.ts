@@ -96,20 +96,20 @@ export const CHAT_SCENARIO_GROUPS: ChatScenarioGroup[] = [
         id: 'progressive-presbyopia',
         question: 'Người lớn tuổi (lão thị) chọn đa tròng Freeform hay hai tròng?',
         answer:
-          '• **Đa tròng Freeform HD:** Nhìn mượt cả 3 vùng **Xa – Trung – Gần** trên cùng 1 tròng kính, **không có đường ngấn** gây già mắt, có cả phiên bản **Compact Pro 1.67** cho gọng mắt nhỏ.\n• **Hai tròng Invisible:** Phù hợp người đã quen nhìn rõ 2 vùng xa/gần tách biệt với chi phí tiết kiệm hơn.',
+          '• **Đa tròng Freeform HD:** Nhìn mượt cả 3 vùng **Xa – Trung – Gần** trên cùng 1 tròng kính, **không có đường ngấn** gây già mắt.\n• **Hai tròng Invisible:** Phù hợp người đã quen nhìn rõ 2 vùng xa/gần tách biệt với chi phí tiết kiệm hơn.',
         sources: [
           { title: 'Đa Tròng Freeform HD', url: '/trong-kinh/rocky-freeform-progressive-hd/' },
           { title: 'Khi nào nên dùng đa tròng', url: '/blog/khi-nao-nen-dung-kinh-da-trong/' },
         ],
       },
       {
-        id: 'polarized-sun',
-        question: 'Kính râm cận & tròng phân cực Polarized đi nắng, thể thao?',
+        id: 'photochromic-fashion',
+        question: 'Kính cận đổi màu đa sắc thời trang (Chameleon / Trendy)?',
         answer:
-          '**Rocky Polarized HD (1.50 / 1.60)** cắt bỏ tia sáng phản xạ chói lòa từ mặt đường, mặt nước và kính xe:\n• Phù hợp lái xe ban ngày, đi biển, câu cá, chơi golf & thể thao ngoài trời.\n• Hỗ trợ làm có độ cận/loạn theo đơn kính cá nhân hóa.',
+          '**Rocky Chameleon & Đổi Màu Trendy** tự động đậm màu dưới ánh nắng UV400 để chống chói như kính râm có độ:\n• Trong nhà trong suốt tự nhiên, ra nắng đổi màu nhanh & đều nhờ công nghệ phủ xoay.\n• Đa dạng màu sắc thời trang cá tính, kết hợp váng phủ **Nano SHMC** trượt nước.',
         sources: [
-          { title: 'Rocky Polarized HD', url: '/trong-kinh/rocky-polarized-driving-sports/' },
-          { title: 'Kính râm cận Polarized', url: '/blog/kinh-ram-can-va-trong-phan-cuc-polarized-di-nang/' },
+          { title: 'Rocky Chameleon Đổi Màu', url: '/trong-kinh/rocky-chameleon-photochromic/' },
+          { title: 'Rocky Đổi Màu Trendy', url: '/trong-kinh/rocky-doi-mau-trendy/' },
         ],
       },
       {
@@ -129,7 +129,7 @@ export const CHAT_SCENARIO_GROUPS: ChatScenarioGroup[] = [
           '• **Designer / Nhiếp ảnh / Làm việc màu sắc chuẩn:** Chọn **1.56 / 1.61 BlueCut Pure Clear** hoặc **Smart BlueControl** để lọc ánh sáng xanh có hại mà **không bị ám vàng**, giữ màu sắc trung thực.\n• **Làm việc máy tính + hay di chuyển ngoài nắng:** Chọn **Trendy Sun Grey 1.60 MR-8** (vừa lọc ánh sáng xanh vừa đổi màu).',
         sources: [
           { title: 'Smart BlueControl SHMC', url: '/trong-kinh/rocky-smart-bluecontrol/' },
-          { title: 'Digital Relax chống mỏi', url: '/trong-kinh/rocky-antifatigue-relax/' },
+          { title: 'BlueCut UV420 Pure Clear', url: '/trong-kinh/rocky-anh-sang-xanh-bluecut/' },
         ],
       },
     ],

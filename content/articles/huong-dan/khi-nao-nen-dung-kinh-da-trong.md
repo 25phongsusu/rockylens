@@ -12,7 +12,6 @@ author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"
 readTime: "7 phút đọc"
 relatedProductIds:
   - "rocky-freeform-progressive-hd"
-  - "rocky-progressive-short-corridor"
   - "rocky-hai-trong-invisible"
 relatedArticleIds:
   - "moi-mat-khi-deo-kinh-moi-nguyen-nhan-va-cach-thich-nghi"
@@ -52,7 +51,6 @@ Kính đa tròng tích hợp liền mạch **3 vùng nhìn** trên cùng một c
 
 ## 3. Chọn Dòng Đa Tròng Nào Hợp Với Gọng Kính Của Bạn?
 
-- **Gọng kính dáng vừa hoặc gọng thời trang tròng thấp:** Chọn [Kính đa tròng hành lang ngắn Rocky Progressive Short Corridor](/trong-kinh/rocky-progressive-short-corridor/) để thu gọn hành lang chuyển tiếp, không bị mất vùng đọc sách khi khung gọng hơi dẹt.
 - **Người làm việc máy tính nhiều, cần trường nhìn rộng:** Chọn [Kính đa tròng kỹ thuật số Rocky Freeform Progressive HD](/trong-kinh/rocky-freeform-progressive-hd/) được tính toán phay mặt sau theo thông số gọng và khoảng cách đồng tử (PD) thực tế.
 - **Người lớn tuổi đã quen dùng kính hai tròng nhưng muốn đẹp mắt hơn:** Có thể cân nhắc [Rocky Hai Tròng Tàng Hình Invisible](/trong-kinh/rocky-hai-trong-invisible/) giúp giấu nhẹ đường phân cách nhìn từ bên ngoài với mức chi phí tiết kiệm (từ `590.000 ₫`).
 
@@ -65,5 +63,5 @@ Kính đa tròng tích hợp liền mạch **3 vùng nhìn** trên cùng một c
 3. **Đo đúng chiều cao tâm mắt trên chiếc gọng bạn chọn:** Kính đa tròng đòi hỏi kỹ thuật viên chấm tâm đồng tử trực tiếp khi bạn đeo thử gọng trên mặt. Nếu mới đeo kính đa tròng lần đầu thấy hơi choáng, bạn có thể tham khảo thêm bài [Đeo kính mới bị chóng mặt, mỏi mắt: nguyên nhân & cách làm quen](/blog/moi-mat-khi-deo-kinh-moi-nguyen-nhan-va-cach-thich-nghi/).
 
 ### Nên chọn gọng thế nào khi cắt kính đa tròng?
-- **Ưu tiên gọng có chiều cao mắt kính từ `30mm` trở lên** để đủ không gian bố trí cả vùng nhìn xa, trung gian và đọc sách; nếu thích gọng dẹt thời trang thì chọn dòng hành lang ngắn [Rocky Progressive Short Corridor](/trong-kinh/rocky-progressive-short-corridor/).
+- **Ưu tiên gọng có chiều cao mắt kính từ `30mm` trở lên** để đủ không gian bố trí cả vùng nhìn xa, trung gian và đọc sách.
 - **Có ve mũi điều chỉnh được càng tốt:** Đệm mũi giúp kỹ thuật viên cân chỉnh độ cao và độ nghiêng gọng ôm khít sống mũi, giữ kính không bị tụt khi bạn cúi đầu đọc tài liệu.

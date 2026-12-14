@@ -14,7 +14,6 @@ relatedProductIds:
   - "rocky-156-bluecut-shmc"
   - "rocky-smart-bluecontrol"
   - "rocky-167-ultra-thin-bluecut"
-  - "rocky-antifatigue-relax"
 relatedArticleIds:
   - "moi-mat-khi-deo-kinh-moi-nguyen-nhan-va-cach-thich-nghi"
   - "so-sanh-chiet-suat-trong-kinh"
@@ -52,7 +51,6 @@ Trung bình dân văn phòng, lập trình viên và người làm thiết kế 
 
 - **Thiết kế đồ họa, chỉnh ảnh, dựng video (cần chuẩn màu):** Ưu tiên dòng trong suốt không đổi màu như [Rocky 1.56 BlueCut SHMC](/trong-kinh/rocky-156-bluecut-shmc/) hoặc nếu độ cận vừa/cao chọn [Rocky 1.67 Ultra Thin BlueCut](/trong-kinh/rocky-167-ultra-thin-bluecut/) để ảnh qua kính không bị ngả vàng.
 - **Nhân viên văn phòng, viết lách, kế toán ngồi máy tính liên tục:** Có thể chọn [Rocky Smart BlueControl](/trong-kinh/rocky-smart-bluecontrol/) giúp dịu mắt dưới ánh đèn huỳnh quang văn phòng.
-- **Người hay đau hốc mắt, mỏi điều tiết cuối ngày (18–38 tuổi):** Cân nhắc [Rocky Digital Relax](/trong-kinh/rocky-antifatigue-relax/) có vùng trợ lực `+0.60 ADD` ở phần dưới giúp cơ mắt thư giãn khi đọc chữ nhỏ hoặc code nhiều giờ.
 - **Hay chạy xe giữa văn phòng và ngoài trời:** Chọn dòng 2-trong-1 vừa lọc ánh sáng xanh vừa tự đổi màu râm khi ra nắng như [Rocky Trendy Smart BlueCut Photo](/trong-kinh/rocky-trendy-photochromic-grey/).
 
 ---

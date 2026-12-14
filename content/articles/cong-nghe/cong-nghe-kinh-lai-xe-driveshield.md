@@ -13,7 +13,6 @@ readTime: "6 phút đọc"
 relatedProductIds:
   - "rocky-driveshield-night-vision"
   - "rocky-driveshield-ruby"
-  - "rocky-polarized-driving-sports"
 relatedArticleIds:
   - "kinh-ram-can-va-trong-phan-cuc-polarized-di-nang"
   - "bao-lau-nen-do-mat-va-thay-trong-kinh-mot-lan"
@@ -51,7 +50,7 @@ Trên thị trường có một số loại kính lái xe đêm phủ màu vàng
 ## 3. Phân Biệt Nhu Cầu Lái Xe Ban Đêm Và Lái Xe Ban Ngày
 
 - **Nếu hay chạy xe buổi tối, đi làm về khuya hoặc chạy trời mưa:** Chọn [Rocky DriveShield Night Vision](/trong-kinh/rocky-driveshield-night-vision/) hoặc [DriveShield Ruby](/trong-kinh/rocky-driveshield-ruby/) (có đủ bản theo độ cận, viễn, loạn).
-- **Nếu chạy đường dài ban ngày, đi cao tốc giữa trưa nắng gắt:** Tròng DriveShield trong suốt không thay thế được kính râm chống nắng. Khi lái xe ban ngày, bạn nên dùng [tròng phân cực Rocky Polarized HD](/trong-kinh/rocky-polarized-driving-sports/) để cắt tia nắng chói phản xạ từ mặt đường nhựa và nắp ca-pô ô tô (xem thêm bài [Kính râm cận & tròng phân cực Polarized](/blog/kinh-ram-can-va-trong-phan-cuc-polarized-di-nang/)).
+- **Nếu chạy đường dài ban ngày, đi cao tốc giữa trưa nắng gắt:** Tròng DriveShield trong suốt không thay thế được kính râm chống nắng. Khi lái xe ban ngày, bạn nên dùng tròng phân cực chống nắng (hoặc kính râm có độ) để cắt tia nắng chói phản xạ từ mặt đường nhựa và nắp ca-pô ô tô (xem thêm bài [Kính râm cận & tròng phân cực Polarized](/blog/kinh-ram-can-va-trong-phan-cuc-polarized-di-nang/)).
 
 ---
 

@@ -339,7 +339,7 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
     {
       question: 'Khi nào cần chấm lại tâm mắt trên gọng mới?',
       answer:
-        'Nên chấm tâm trực tiếp khi bạn đeo gọng kính mẫu lên mặt nếu bạn cận từ 3.00D trở lên, có độ loạn cao hoặc cắt kính đa tròng, kính chống mỏi Digital Relax.',
+        'Nên chấm tâm trực tiếp khi bạn đeo gọng kính mẫu lên mặt nếu bạn cận từ 3.00D trở lên, có độ loạn cao hoặc cắt kính đa tròng.',
     },
   ],
 
@@ -412,24 +412,6 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
       question: 'Giá chênh lệch giữa BlueCut 1.56 và Smart BlueControl 1.61 là bao nhiêu?',
       answer:
         'Rocky 1.56 BlueCut SHMC niêm yết từ 560.000 đ, còn Rocky 1.61 ASP Smart BlueControl niêm yết từ 886.000 đ (đã gồm công cắt mài và bảo hành 12 tháng).',
-    },
-  ],
-
-  'trong-kinh-chong-moi-dieu-tiet-digital-relax-cho-ai': [
-    {
-      question: 'Tròng Digital Relax (+0.60 ADD) dành cho độ tuổi nào?',
-      answer:
-        'Dòng Rocky Digital Relax thiết kế chuyên cho người trẻ từ 18 đến 38 tuổi làm việc máy tính, điện thoại từ 6-10 tiếng mỗi ngày hay bị mỏi mắt về chiều.',
-    },
-    {
-      question: 'Đeo tròng Digital Relax có bị chóng mặt như kính đa tròng không?',
-      answer:
-        'Không. Mức cộng +0.60 ADD ở vùng dưới rất nhẹ và chuyển tiếp mượt nên hầu hết người trẻ làm quen ngay trong 1-2 ngày đầu.',
-    },
-    {
-      question: 'Người chưa có độ cận (0 độ) có cắt tròng Digital Relax được không?',
-      answer:
-        'Có thể đặt cắt với độ nhìn xa 0.00D để tận dụng vùng hỗ trợ điều tiết +0.60 ADD và lọc ánh sáng xanh khi ngồi màn hình kéo dài.',
     },
   ],
 
@@ -681,7 +663,7 @@ export const articleFaqMap: Record<string, FAQItem[]> = {
     {
       question: 'Ngoài quy tắc 20-20-20, dòng tròng nào hỗ trợ thêm cho người ngồi máy tính nhiều?',
       answer:
-        'Bạn có thể kết hợp tròng lọc ánh sáng xanh UV420 hoặc dòng chống mỏi điều tiết Rocky Digital Relax (+0.60 ADD) nếu hay nhức mắt về chiều.',
+        'Bạn có thể kết hợp tròng lọc ánh sáng xanh UV420 BlueCut hoặc Smart BlueControl để giảm chói màn hình và bảo vệ mắt khi làm việc lâu.',
     },
   ],
 

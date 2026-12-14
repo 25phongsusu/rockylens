@@ -12,7 +12,6 @@ author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"
 readTime: "6 phút đọc"
 relatedProductIds:
   - "rocky-160-mr8-aspheric"
-  - "rocky-antifatigue-relax"
   - "rocky-freeform-progressive-hd"
 relatedArticleIds:
   - "cach-doc-don-kinh-can-vien-loan-sph-cyl-pd"
@@ -48,6 +47,6 @@ Không phải cảm giác khó chịu nào cũng nên cố chịu đựng. Bản
 
 ## 3. Làm Thế Nào Để Quen Kính Mới Nhanh Và Đỡ Mỏi Mắt Trong 3–7 Ngày Đầu?
 
-Để rút ngắn thời gian thích nghi xuống còn 2 đến 4 ngày và giảm nhức trán, người đeo kính mới nên tuân thủ bốn bước thực hành đơn giản. Trước hết, hãy bắt đầu đeo kính mới vào buổi sáng ngay sau khi thức dậy lúc cơ mắt đang thư giãn nhất, tránh thử kính lần đầu vào buổi tối sau 8 đến 10 giờ làm việc mệt mỏi. Thứ hai, đeo liên tục kính mới trong ngày thay vì tháo ra lắp lại kính cũ liên tục, bởi việc đổi qua lại buộc não phải liên tục nạp lại hai bộ thông số quang học khác nhau. Thứ ba, nếu bạn ngồi máy tính nhiều ở độ tuổi 18 đến 38 và thường mỏi mắt về chiều, hãy cân nhắc [tròng hỗ trợ điều tiết Rocky Digital Relax (+0.60 ADD)](/trong-kinh/rocky-antifatigue-relax/) hoặc nếu trên 40 tuổi hãy xem bài [Khi nào nên dùng kính đa tròng](/blog/khi-nao-nen-dung-kinh-da-trong/). Cuối cùng, luôn giữ lại phiếu đo để đối chiếu `SPH`, `CYL`, `AXIS` và `PD` theo hướng dẫn [Cách đọc đơn kính cận, viễn, loạn](/blog/cach-doc-don-kinh-can-vien-loan-sph-cyl-pd/).
+Để rút ngắn thời gian thích nghi xuống còn 2 đến 4 ngày và giảm nhức trán, người đeo kính mới nên tuân thủ bốn bước thực hành đơn giản. Trước hết, hãy bắt đầu đeo kính mới vào buổi sáng ngay sau khi thức dậy lúc cơ mắt đang thư giãn nhất, tránh thử kính lần đầu vào buổi tối sau 8 đến 10 giờ làm việc mệt mỏi. Thứ hai, đeo liên tục kính mới trong ngày thay vì tháo ra lắp lại kính cũ liên tục, bởi việc đổi qua lại buộc não phải liên tục nạp lại hai bộ thông số quang học khác nhau. Thứ ba, nếu trên 40 tuổi hãy xem bài [Khi nào nên dùng kính đa tròng](/blog/khi-nao-nen-dung-kinh-da-trong/). Cuối cùng, luôn giữ lại phiếu đo để đối chiếu `SPH`, `CYL`, `AXIS` và `PD` theo hướng dẫn [Cách đọc đơn kính cận, viễn, loạn](/blog/cach-doc-don-kinh-can-vien-loan-sph-cyl-pd/).
 
 > **Khi nào cần quay lại phòng khám hoặc cửa hàng ngay?** Nếu sau **5–7 ngày đeo liên tục** mà tình trạng chóng mặt, nhức đầu hoặc nhòe chữ không thuyên giảm, hãy mang cả kính mới và kính cũ quay lại cửa hàng mắt kính hoặc chuyên viên khúc xạ để kiểm tra lại tâm quang học (`PD`), trục loạn (`AXIS`), độ cao tâm mắt và độ cân bằng của càng gọng.

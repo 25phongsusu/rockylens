@@ -11,7 +11,6 @@ updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"
 readTime: "6 phút đọc"
 relatedProductIds:
-  - "rocky-polarized-driving-sports"
   - "rocky-chameleon-photochromic"
   - "rocky-trendy-photochromic-grey"
 relatedArticleIds:
@@ -32,7 +31,7 @@ Người bị cận, viễn hay loạn thị khi lái xe đường dài vào bu�
 Nhiều người nhầm lẫn rằng kính càng tối màu thì chống lóa càng tốt. Thực tế, **kính râm nhuộm màu thông thường chỉ giảm tổng lượng ánh sáng đi vào mắt**, còn **tròng phân cực Polarized có thêm lớp phim lọc theo chiều ngang**.
 
 - Khi ánh nắng chiếu xuống mặt đường nhựa ướt, nắp ca-pô ô tô, mặt kính tòa nhà hay mặt nước biển, tia sáng phản xạ lại bị phân cực theo phương nằm ngang — đây chính là thứ gây lóa trắng xóa khiến bạn phải nheo mắt.
-- Lớp màng phân cực trên [tròng phân cực thể thao Rocky Polarized HD](/trong-kinh/rocky-polarized-driving-sports/) hoạt động như chiếc rèm dọc li ti, chặn phần lớn tia chói nằm ngang nhưng vẫn giữ lại ánh sáng có ích theo phương thẳng đứng. Nhờ vậy cảnh vật giữ được độ tương phản rõ và màu sắc trung thực hơn.
+- Lớp màng phân cực trên tròng phân cực chuyên dụng hoạt động như chiếc rèm dọc li ti, chặn phần lớn tia chói nằm ngang nhưng vẫn giữ lại ánh sáng có ích theo phương thẳng đứng. Nhờ vậy cảnh vật giữ được độ tương phản rõ và màu sắc trung thực hơn.
 
 ---
 
@@ -44,7 +43,7 @@ Nhiều người nhầm lẫn rằng kính càng tối màu thì chống lóa c�
 | **Chống lóa mặt đường / mặt nước** | Giảm sáng chung, vẫn còn lóa phản xạ | **Triệt tiêu tới 99% tia chói nằm ngang** | Giảm chói ngoài trời tốt |
 | **Dùng trong nhà / ban đêm** | Không phù hợp (tối) | Không phù hợp (tối) | **Tiện lợi 2 trong 1** (tự nhả trong suốt) |
 | **Hiệu quả trong cabin ô tô** | Tối sẵn, chống nắng trong xe tốt | **Chống chói qua kính lái ô tô rất tốt** | Chỉ đổi màu nhẹ do kính lái cản tia UV |
-| **Dòng sản phẩm tham khảo** | Đặt nhuộm tại [Lab RX Rocky](/rx-lab/) | [Rocky Polarized HD 1.50 / 1.60](/trong-kinh/rocky-polarized-driving-sports/) | [Rocky Chameleon](/trong-kinh/rocky-chameleon-photochromic/) / [Trendy](/trong-kinh/rocky-trendy-photochromic-grey/) |
+| **Dòng sản phẩm tham khảo** | Đặt nhuộm tại [Lab RX Rocky](/rx-lab/) | Tham khảo tròng râm cận nhuộm màu tại Lab RX | [Rocky Chameleon](/trong-kinh/rocky-chameleon-photochromic/) / [Trendy](/trong-kinh/rocky-trendy-photochromic-grey/) |
 
 ---
 

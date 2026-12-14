@@ -11,7 +11,6 @@ updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"
 readTime: "6 phút đọc"
 relatedProductIds:
-  - "rocky-polarized-driving-sports"
   - "rocky-trendy-photochromic-grey"
   - "rocky-kinh-khoan-chong-va-dap"
 relatedArticleIds:
@@ -29,7 +28,7 @@ Người cận thị khi chạy bộ buổi sáng, đạp xe đường dài ho�
 
 ## 1. Người Chạy Bộ, Đạp Xe & Bơi Lội Cần Chọn Tròng Kính Như Thế Nào?
 
-Tùy theo môn thể thao ngoài trời mà nhu cầu bảo vệ thị giác cũng khác nhau. Với **chạy bộ và đạp xe ban ngày dưới nắng gắt**, dòng [Rocky Polarized Driving & Sports](/trong-kinh/rocky-polarized-driving-sports/) tích hợp màng lọc phân cực giúp triệt tiêu ánh sáng chói phản xạ ngang từ mặt đường nhựa và vũng nước, giúp nhìn rõ mặt đường hơn mà không phải nheo mắt. Nếu bạn hay chạy từ sáng sớm lúc trời còn dịu đến giữa trưa nắng lên, tròng đổi màu trên phôi dai `1.60 MR-8` như [Rocky Trendy Photochromic](/trong-kinh/rocky-trendy-photochromic-grey/) hoặc dòng chịu lực [Rocky Kính Khoan Chống Va Đập](/trong-kinh/rocky-kinh-khoan-chong-va-dap/) sẽ tự điều chỉnh độ râm linh hoạt theo tia UV. Riêng với **bơi lội**, bạn không nên đeo kính cận thường xuống hồ bơi vì nước clo làm hỏng lớp phủ SHMC và dễ rơi mất; hãy dùng **kính bơi có độ cận chuyên dụng** với độ cận tương đương hoặc giảm nhẹ `0.25D–0.50D` nếu độ cao.
+Tùy theo môn thể thao ngoài trời mà nhu cầu bảo vệ thị giác cũng khác nhau. Với **chạy bộ và đạp xe ban ngày dưới nắng gắt**, bạn nên ưu tiên gọng ôm sát kèm tròng chịu lực và chống chói tốt để nhìn rõ mặt đường hơn mà không phải nheo mắt. Nếu bạn hay chạy từ sáng sớm lúc trời còn dịu đến giữa trưa nắng lên, tròng đổi màu trên phôi dai `1.60 MR-8` như [Rocky Trendy Photochromic](/trong-kinh/rocky-trendy-photochromic-grey/) hoặc dòng chịu lực [Rocky Kính Khoan Chống Va Đập](/trong-kinh/rocky-kinh-khoan-chong-va-dap/) sẽ tự điều chỉnh độ râm linh hoạt theo tia UV. Riêng với **bơi lội**, bạn không nên đeo kính cận thường xuống hồ bơi vì nước clo làm hỏng lớp phủ SHMC và dễ rơi mất; hãy dùng **kính bơi có độ cận chuyên dụng** với độ cận tương đương hoặc giảm nhẹ `0.25D–0.50D` nếu độ cao.
 
 ---
 
@@ -38,7 +37,7 @@ Tùy theo môn thể thao ngoài trời mà nhu cầu bảo vệ thị giác cũ
 | Hoạt động thể thao | Giải pháp tròng kính khuyên dùng | Phụ kiện cố định nên kèm theo |
 | :--- | :--- | :--- |
 | **Chạy bộ / Đạp xe sáng sớm – chiều muộn** | **Đổi màu `1.60 MR-8`** (chịu lực, UV400) | Móc tai silicon hoặc dây đeo thể thao |
-| **Đạp xe / Leo núi dưới nắng trưa gắt** | [Rocky Polarized Sports](/trong-kinh/rocky-polarized-driving-sports/) | Mũ lưỡi trai + dây giữ gọng sau đầu |
+| **Đạp xe / Leo núi dưới nắng trưa gắt** | [Rocky Đổi Màu Trendy](/trong-kinh/rocky-doi-mau-trendy/) | Mũ lưỡi trai + dây giữ gọng sau đầu |
 | **Thể thao đối kháng (bóng đá, bóng rổ)** | **Polycarbonate 1.59** / gọng thể thao ôm đầu | Không nên đeo gọng kim loại mảnh |
 | **Bơi lội trong hồ bơi / biển** | **Kính bơi có độ cận chuyên dụng** | Rửa lại bằng nước ngọt sạch sau khi bơi |
 

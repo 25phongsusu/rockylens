@@ -39,7 +39,7 @@ Các phân tử đổi màu trên dòng [Rocky Trendy Photochromic](/trong-kinh/
 | **1. Tránh nhiệt độ cao > 60°C** | Nhiệt nóng làm chai phân tử nhạy sáng | Luôn cất kính vào hộp cứng khi không đeo |
 | **2. Rửa kính bằng nước mát & pH trung tính** | Cồn/chất tẩy mạnh ăn mòn lớp phủ ngoài | Dùng nước rửa kính chuyên dụng & khăn Microfiber |
 | **3. Tránh để kính phơi nắng gắt lâu khi không dùng** | Kích hoạt UV liên tục làm giảm tuổi thọ chu kỳ | Không đặt kính trần trên bàn ngoài sân nắng |
-| **4. Hiểu đúng giới hạn trong cabin ô tô** | Kính chắn gió ô tô chặn sẵn tia UV | Nếu lái xe nắng nhiều, cân nhắc thêm [kính Polarized](/trong-kinh/rocky-polarized-driving-sports/) |
+| **4. Hiểu đúng giới hạn trong cabin ô tô** | Kính chắn gió ô tô chặn sẵn tia UV | Nếu lái xe nắng nhiều, cân nhắc thêm kính râm chống nắng chuyên dụng |
 | **5. Không dùng nước nóng rửa mặt kính** | Giãn nở nhiệt giữa phôi và màng Spin-Coating | Luôn xả bằng nước lạnh/mát tự nhiên |
 
 ---

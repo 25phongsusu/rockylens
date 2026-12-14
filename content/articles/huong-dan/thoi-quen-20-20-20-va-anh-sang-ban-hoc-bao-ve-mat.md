@@ -11,10 +11,8 @@ updatedAt: "2026-12-10"
 author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"
 readTime: "5 phút đọc"
 relatedProductIds:
-  - "rocky-antifatigue-relax"
   - "rocky-156-bluecut-shmc"
 relatedArticleIds:
-  - "trong-kinh-chong-moi-dieu-tiet-digital-relax-cho-ai"
   - "giai-phap-chong-anh-sang-xanh-uv420"
 tags:
   - "Quy tắc 20-20-20"
@@ -39,13 +37,12 @@ Quy tắc **20-20-20** là phương pháp thư giãn cơ thể mi đơn giản n
 | **Chu kỳ nghỉ mắt** | **20 phút nhìn gần → 20 giây nhìn xa 6m** | Thả lỏng cơ điều tiết, giảm khô rát giác mạc |
 | **Khoảng cách màn hình** | **55 – 65 cm** (cỡ một sải tay) | Giảm áp lực hội tụ hai mắt liên tục |
 | **Ánh sáng đèn bàn học** | **4000K – 5000K** (trung tính, không nhấp nháy) | Đủ sáng đọc chữ, không chói gắt như đèn 6500K quá xanh |
-| **Tròng kính hỗ trợ** | [Rocky 1.56 BlueCut](/trong-kinh/rocky-156-bluecut-shmc/) hoặc [Digital Relax](/trong-kinh/rocky-antifatigue-relax/) | Giảm chói màn hình và giảm mỏi cơ mắt về chiều |
+| **Tròng kính hỗ trợ** | [Rocky 1.56 BlueCut](/trong-kinh/rocky-156-bluecut-shmc/) | Giảm chói màn hình và giảm mỏi cơ mắt về chiều |
 
 ---
 
 ## 3. Kết Hợp Tròng Kính Phù Hợp Nếu Bạn Ngồi Máy Tính Trên 8 Tiếng/Ngày
 
-- **Người trẻ 18–38 tuổi hay nhức mắt cuối ngày:** Tham khảo thêm dòng hỗ trợ điều tiết `+0.60 ADD` trong bài [Tròng Digital Relax phù hợp với ai?](/blog/trong-kinh-chong-moi-dieu-tiet-digital-relax-cho-ai/).
 - **Người cần chuẩn màu đồ họa:** Xem bài [Kính chống ánh sáng xanh UV420](/blog/giai-phap-chong-anh-sang-xanh-uv420/) để chọn tròng trong suốt 99.8%.
 
 ---

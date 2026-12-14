@@ -12,7 +12,6 @@ author: "Đội ngũ Chuyên viên Khúc xạ Rocky Lens"
 readTime: "6 phút đọc"
 relatedProductIds:
   - "rocky-trendy-photochromic-grey"
-  - "rocky-trendy-photochromic-brown"
   - "rocky-chameleon-photochromic"
   - "rocky-doi-mau-smart"
 relatedArticleIds:
@@ -49,7 +48,7 @@ Nhiều người ngại đeo kính đổi màu vì từng thấy kính của ng�
 | **Tốc độ đổi & nhả màu** | Nhả màu về trong suốt chậm hơn | **Nhả màu nhanh hơn khoảng 2 lần** khi vào nhà |
 | **Độ bền & lựa chọn màu** | Ít màu (thường chỉ khói hoặc trà) | Nhiều tông màu thời trang (Khói, Trà, Xanh, Tím...) |
 
-Trên các dòng như [Rocky Trendy Photochromic Grey](/trong-kinh/rocky-trendy-photochromic-grey/), [Rocky Trendy Photochromic Brown](/trong-kinh/rocky-trendy-photochromic-brown/) hay bộ sưu tập 7 sắc màu [Rocky Chameleon Photochromic](/trong-kinh/rocky-chameleon-photochromic/), công nghệ phủ xoay Spin-Coating giữ độ đồng đều màu trên toàn bộ mặt tròng. Nếu cần thêm khả năng lọc ánh sáng xanh khi ngồi máy tính, bạn có thể xem [Rocky Đổi Màu Smart](/trong-kinh/rocky-doi-mau-smart/).
+Trên các dòng như [Rocky Trendy Photochromic Grey](/trong-kinh/rocky-trendy-photochromic-grey/) hay bộ sưu tập 7 sắc màu [Rocky Chameleon Photochromic](/trong-kinh/rocky-chameleon-photochromic/), công nghệ phủ xoay Spin-Coating giữ độ đồng đều màu trên toàn bộ mặt tròng. Nếu cần thêm khả năng lọc ánh sáng xanh khi ngồi máy tính, bạn có thể xem [Rocky Đổi Màu Smart](/trong-kinh/rocky-doi-mau-smart/).
 
 ---
 
