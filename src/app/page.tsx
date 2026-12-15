@@ -32,29 +32,37 @@ export const metadata: Metadata = constructMetadata({
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--site-bg-start)]">
+    <div className="flex flex-col min-h-screen bg-white">
       {/* SECTION 1 — BRAND HERO */}
       <HeroSection />
 
-      {/* SECTION 2 — WHY ROCKY, CERTIFICATE SLIDER & HỢP TÁC ĐỐI TÁC */}
-      <ScrollRevealSection>
-        <WhyRockySection />
-      </ScrollRevealSection>
+      {/* SECTION 2 — WHY ROCKY, CERTIFICATE SLIDER & DẤU ẤN HỢP TÁC */}
+      <div className="bg-[#F4FAFC]">
+        <ScrollRevealSection>
+          <WhyRockySection />
+        </ScrollRevealSection>
+      </div>
 
       {/* SECTION 3 — BRAND PHILOSOPHY (HIỂU TỪNG NHU CẦU) */}
-      <ScrollRevealSection>
-        <BrandPhilosophy />
-      </ScrollRevealSection>
+      <div className="bg-white">
+        <ScrollRevealSection>
+          <BrandPhilosophy />
+        </ScrollRevealSection>
+      </div>
 
       {/* SECTION 4 — EXPLORE ROCKY LENSES (SẢN PHẨM TRÒNG KÍNH) */}
-      <ScrollRevealSection>
-        <ProductCategories />
-      </ScrollRevealSection>
+      <div className="bg-[#F4FAFC]">
+        <ScrollRevealSection>
+          <ProductCategories />
+        </ScrollRevealSection>
+      </div>
 
       {/* SECTION 5 — BLOG & CUSTOMER INSIGHTS */}
-      <ScrollRevealSection>
-        <BlogSection />
-      </ScrollRevealSection>
+      <div className="bg-white">
+        <ScrollRevealSection>
+          <BlogSection />
+        </ScrollRevealSection>
+      </div>
 
       {/* SECTION 6 — PARTNER WITH ROCKY (COMPACT 1-ROW CTA) */}
       <ScrollRevealSection>
