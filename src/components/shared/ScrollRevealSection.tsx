@@ -9,10 +9,10 @@ interface ScrollRevealSectionProps {
 }
 
 /**
- * Bidirectional section focus effect (Apple / Clearly / Essilor style):
- * the section currently in the viewport glides into crisp focus while
- * adjacent off-focus sections softly recede — working smoothly both
- * when scrolling down and scrolling back up.
+ * Intentional scroll-triggered reveal:
+ * keeps each section hidden until it actually scrolls well into view
+ * (~28% above the bottom edge of the viewport), then glides cleanly in.
+ * Resets only when scrolled back above so re-scrolling down replays smoothly.
  */
 export default function ScrollRevealSection({
   children,
@@ -20,7 +20,7 @@ export default function ScrollRevealSection({
   delayMs = 0,
 }: ScrollRevealSectionProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [isActive, setIsActive] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -30,19 +30,25 @@ export default function ScrollRevealSection({
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      setIsActive(true);
+      setIsVisible(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          setIsActive(entry.isIntersecting);
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+          } else if (entry.boundingClientRect.top > window.innerHeight * 0.85) {
+            // Reset only when the section is below the viewport so scrolling
+            // down again replays the reveal, without hiding sections already passed.
+            setIsVisible(false);
+          }
         });
       },
       {
-        threshold: [0.05, 0.15, 0.3],
-        rootMargin: '-12% 0px -12% 0px',
+        threshold: 0.06,
+        rootMargin: '0px 0px -28% 0px',
       }
     );
 
@@ -54,10 +60,10 @@ export default function ScrollRevealSection({
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-        isActive
+      className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+        isVisible
           ? 'opacity-100 translate-y-0 scale-100'
-          : 'opacity-35 translate-y-12 scale-[0.97]'
+          : 'opacity-0 translate-y-14 scale-[0.98]'
       } ${className}`}
     >
       {children}
