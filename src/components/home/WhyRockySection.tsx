@@ -258,10 +258,6 @@ export default function WhyRockySection() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent" />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-bold text-[var(--color-heading)] shadow-xs">
-                    {item.tag}
-                  </span>
                 </div>
                 <div className="p-3.5 sm:p-4 bg-white">
                   <p className="text-xs sm:text-sm font-bold text-heading leading-snug line-clamp-2">
