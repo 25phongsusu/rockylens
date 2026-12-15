@@ -869,48 +869,63 @@ body {
   transform-origin: center right;
 }
 
-/* Staggered Scroll Reveal: Top-to-Bottom, Left-to-Right */
-.scroll-reveal-scope section > div > *,
-.scroll-reveal-scope section .grid > * {
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+/* Staggered Scroll Reveal: Keyframes (never overridden by Tailwind hover transitions) */
+@keyframes rockyRevealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.scroll-reveal-scope[data-scroll-reveal="false"] section > div > * {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0);
+@keyframes rockyRevealLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
+.scroll-reveal-scope[data-scroll-reveal="false"] section > div > *,
 .scroll-reveal-scope[data-scroll-reveal="false"] section .grid > * {
   opacity: 0;
-  transform: translate3d(-20px, 16px, 0);
 }
 
-.scroll-reveal-scope[data-scroll-reveal="true"] section > div > *,
+.scroll-reveal-scope[data-scroll-reveal="true"] section > div > * {
+  animation: rockyRevealUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .scroll-reveal-scope[data-scroll-reveal="true"] section .grid > * {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+  animation: rockyRevealLeft 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Top-to-bottom delays for direct section blocks */
-.scroll-reveal-scope[data-scroll-reveal="true"] section > div > *:nth-child(1) { transition-delay: 0ms; }
-.scroll-reveal-scope[data-scroll-reveal="true"] section > div > *:nth-child(2) { transition-delay: 140ms; }
-.scroll-reveal-scope[data-scroll-reveal="true"] section > div > *:nth-child(3) { transition-delay: 280ms; }
-.scroll-reveal-scope[data-scroll-reveal="true"] section > div > *:nth-child(4) { transition-delay: 420ms; }
+.scroll-reveal-scope[data-scroll-reveal="true"] section > div > *:nth-child(1) { animation-delay: 0ms; }
+.scroll-reveal-scope[data-scroll-reveal="true"] section > div > *:nth-child(2) { animation-delay: 220ms; }
+.scroll-reveal-scope[data-scroll-reveal="true"] section > div > *:nth-child(3) { animation-delay: 440ms; }
+.scroll-reveal-scope[data-scroll-reveal="true"] section > div > *:nth-child(4) { animation-delay: 660ms; }
 
 /* Left-to-right delays for grid columns/cards */
-.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(1) { transition-delay: 80ms; }
-.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(2) { transition-delay: 170ms; }
-.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(3) { transition-delay: 260ms; }
-.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(4) { transition-delay: 350ms; }
-.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(5) { transition-delay: 440ms; }
-.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(6) { transition-delay: 530ms; }
+.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(1) { animation-delay: 140ms; }
+.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(2) { animation-delay: 300ms; }
+.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(3) { animation-delay: 460ms; }
+.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(4) { animation-delay: 620ms; }
+.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(5) { animation-delay: 780ms; }
+.scroll-reveal-scope[data-scroll-reveal="true"] section .grid > *:nth-child(6) { animation-delay: 940ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal-scope[data-scroll-reveal="false"] section > div > *,
   .scroll-reveal-scope[data-scroll-reveal="false"] section .grid > * {
     opacity: 1;
-    transform: none;
+  }
+  .scroll-reveal-scope[data-scroll-reveal="true"] section > div > *,
+  .scroll-reveal-scope[data-scroll-reveal="true"] section .grid > * {
+    animation: none;
   }
 }
