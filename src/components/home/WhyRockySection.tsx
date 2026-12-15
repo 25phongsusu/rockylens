@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, X, Handshake } from 'lucide-react';
 import homeContent from '@/../content/home_content.json';
@@ -209,64 +210,74 @@ export default function WhyRockySection() {
         </div>
       </div>
 
-      {/* Interactive Lightbox Modal */}
-      {lightbox !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightbox.items[lightbox.index].title}
-          className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-          onClick={() => setLightbox(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setLightbox(null)}
-            className="absolute top-5 right-5 sm:top-8 sm:right-8 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900/90 hover:bg-red-600 text-white border-2 border-white/40 shadow-2xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 z-50 cursor-pointer"
-            aria-label="Đóng"
-          >
-            <X className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.5]" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => stepLightbox(-1, e)}
-            className="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-slate-900/90 hover:bg-[var(--button-middle)] text-white border-2 border-white/40 shadow-2xl flex items-center justify-center transition-all duration-200 z-50 hover:scale-110 active:scale-95 cursor-pointer"
-            aria-label="Ảnh trước"
-          >
-            <ChevronLeft className="w-7 h-7 sm:w-9 sm:h-9 stroke-[2.5]" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => stepLightbox(1, e)}
-            className="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-slate-900/90 hover:bg-[var(--button-middle)] text-white border-2 border-white/40 shadow-2xl flex items-center justify-center transition-all duration-200 z-50 hover:scale-110 active:scale-95 cursor-pointer"
-            aria-label="Ảnh tiếp theo"
-          >
-            <ChevronRight className="w-7 h-7 sm:w-9 sm:h-9 stroke-[2.5]" />
-          </button>
-
+      {/* Minimalist Lightbox Modal rendered on document.body (fixes transform stacking context) */}
+      {lightbox !== null &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="max-w-4xl w-full flex flex-col items-center justify-center space-y-4 max-h-full"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightbox.items[lightbox.index].title}
+            className="fixed inset-0 z-[9999] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+            onClick={() => setLightbox(null)}
           >
-            <div className="relative max-h-[75vh] w-auto max-w-full rounded-2xl overflow-hidden bg-black/60 flex items-center justify-center p-2 shadow-2xl border border-white/10">
-              <img
-                src={assetUrl(lightbox.items[lightbox.index].src)}
-                alt={lightbox.items[lightbox.index].title}
-                className="max-h-[72vh] w-auto max-w-full object-contain rounded-xl shadow-lg"
-              />
-            </div>
-            <div className="text-center space-y-1.5">
-              <div className="text-base sm:text-lg font-bold text-white max-w-2xl px-4 drop-shadow-md">
-                {lightbox.items[lightbox.index].title}
+            <div
+              className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Compact Top Bar inside Modal */}
+              <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-100">
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-slate-800 truncate">
+                    {lightbox.items[lightbox.index].title}
+                  </div>
+                  <div className="text-[11px] font-medium text-slate-400">
+                    {lightbox.index + 1} / {lightbox.items.length}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightbox(null)}
+                  className="w-8 h-8 shrink-0 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+                  aria-label="Đóng"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <div className="inline-block px-3.5 py-1 rounded-full bg-slate-900/80 border border-white/20 text-xs sm:text-sm font-bold text-[var(--button-start)] shadow-md">
-                {lightbox.index + 1} / {lightbox.items.length}
+
+              {/* Clean Centered Image with Subtle Flanking Arrows */}
+              <div className="relative bg-slate-50 flex items-center justify-center p-3 sm:p-5 min-h-[300px]">
+                <img
+                  src={assetUrl(lightbox.items[lightbox.index].src)}
+                  alt={lightbox.items[lightbox.index].title}
+                  className="max-h-[72vh] w-auto max-w-full object-contain rounded-lg"
+                />
+
+                {lightbox.items.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={(e) => stepLightbox(-1, e)}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 hover:bg-[var(--button-middle)] text-slate-700 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-colors cursor-pointer"
+                      aria-label="Ảnh trước"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => stepLightbox(1, e)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 hover:bg-[var(--button-middle)] text-slate-700 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-colors cursor-pointer"
+                      aria-label="Ảnh tiếp theo"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
