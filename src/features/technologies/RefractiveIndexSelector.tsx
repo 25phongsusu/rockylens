@@ -91,8 +91,12 @@ export default function RefractiveIndexSelector() {
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                   }`}
                 >
-                  <span>{opt.label}</span>
-                  {active && <Check className="w-4 h-4 text-[var(--button-middle)] shrink-0" />}
+                  <span className="leading-tight">{opt.label}</span>
+                  <Check
+                    className={`w-4 h-4 text-[var(--button-middle)] shrink-0 transition-opacity ${
+                      active ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
                 </button>
               );
             })}
@@ -117,8 +121,12 @@ export default function RefractiveIndexSelector() {
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                   }`}
                 >
-                  <span>{opt.label}</span>
-                  {active && <Check className="w-4 h-4 text-[var(--button-middle)] shrink-0" />}
+                  <span className="leading-tight">{opt.label}</span>
+                  <Check
+                    className={`w-4 h-4 text-[var(--button-middle)] shrink-0 transition-opacity ${
+                      active ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
                 </button>
               );
             })}
