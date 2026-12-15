@@ -34,6 +34,7 @@ DEPLOY_FOLDERS = [
     "rx-lab",
     "san-pham",
     "su-kien",
+    "tim-hieu-nhu-cau",
     "trong-kinh",
     "lien-he",
     "ve-chung-toi",
