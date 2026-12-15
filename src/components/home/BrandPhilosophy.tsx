@@ -69,7 +69,7 @@ const DEMO_SCENES: DemoScene[] = [
     alt: 'Mô phỏng trải nghiệm tròng kính lái xe đêm chống chói DriveShield Rocky Lens',
     beforeLabel: 'Bị chói đèn',
     afterLabel: 'Rocky Lens',
-    beforeFilter: 'brightness(1.14) contrast(1.06) saturate(1.04)',
+    beforeFilter: 'brightness(1.08) contrast(1.02) saturate(1.02)',
     hasGlareOverlay: true,
     productHref: '/trong-kinh/rocky-driveshield-night-vision/',
     hint: 'Kéo thanh trượt trên ảnh để so sánh · Hình ảnh minh họa mô phỏng',
@@ -173,20 +173,18 @@ export default function BrandPhilosophy() {
                       style={{
                         mixBlendMode: 'screen',
                         backgroundImage: [
-                          // Car headlights intense glare & halo bloom (3:2 ratio: Y = X * 1.5 for true circles)
-                          'radial-gradient(ellipse 14% 21% at 26.5% 58.2%, rgba(255,255,255,0.92) 0%, rgba(224,242,254,0.52) 38%, rgba(255,255,255,0) 100%)',
-                          'radial-gradient(ellipse 16% 24% at 35.7% 57.3%, rgba(255,255,255,0.95) 0%, rgba(224,242,254,0.55) 40%, rgba(255,255,255,0) 100%)',
-                          // Horizontal & road headlight lens flare streaks
-                          'radial-gradient(ellipse 34% 4.5% at 31% 57.8%, rgba(255,255,255,0.78) 0%, rgba(186,230,253,0.32) 48%, rgba(255,255,255,0) 100%)',
-                          'radial-gradient(ellipse 24% 16% at 31% 65%, rgba(255,250,240,0.4) 0%, rgba(255,255,255,0) 100%)',
-                          // Streetlights glare halos (left orange, mid, right white)
-                          'radial-gradient(ellipse 14% 21% at 30.6% 24.8%, rgba(255,244,214,0.9) 0%, rgba(251,191,36,0.42) 42%, rgba(255,255,255,0) 100%)',
-                          'radial-gradient(ellipse 10% 15% at 42.4% 36.2%, rgba(255,255,255,0.78) 0%, rgba(219,234,254,0.34) 48%, rgba(255,255,255,0) 100%)',
-                          'radial-gradient(ellipse 12% 18% at 61.8% 34.5%, rgba(255,255,255,0.88) 0%, rgba(219,234,254,0.42) 46%, rgba(255,255,255,0) 100%)',
-                          'radial-gradient(ellipse 11% 16.5% at 57.5% 51.8%, rgba(255,255,255,0.84) 0%, rgba(254,243,199,0.38) 45%, rgba(255,255,255,0) 100%)',
-                          'radial-gradient(ellipse 24% 36% at 79.5% 2%, rgba(255,255,255,0.84) 0%, rgba(219,234,254,0.38) 46%, rgba(255,255,255,0) 100%)',
-                          // Wet road & windshield glare sheen on right lane
-                          'radial-gradient(ellipse 28% 20% at 66% 64%, rgba(255,252,240,0.32) 0%, rgba(255,255,255,0) 100%)',
+                          // Car headlights tight natural glare (smooth exponential falloff, no hard edge)
+                          'radial-gradient(ellipse 7.5% 11% at 26.5% 58.2%, rgba(255,255,255,0.58) 0%, rgba(224,242,254,0.22) 24%, rgba(224,242,254,0.05) 55%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 8.5% 12.5% at 35.7% 57.3%, rgba(255,255,255,0.62) 0%, rgba(224,242,254,0.24) 24%, rgba(224,242,254,0.05) 55%, rgba(255,255,255,0) 100%)',
+                          // Subtle thin horizontal lens flare streak across headlights
+                          'radial-gradient(ellipse 22% 1.8% at 31% 57.8%, rgba(255,255,255,0.42) 0%, rgba(186,230,253,0.12) 40%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 14% 7% at 31% 63.5%, rgba(255,250,240,0.14) 0%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0) 100%)',
+                          // Streetlights delicate natural glow (no visible circle cutoff)
+                          'radial-gradient(ellipse 7.5% 11% at 30.6% 24.8%, rgba(255,244,214,0.42) 0%, rgba(251,191,36,0.14) 28%, rgba(251,191,36,0.03) 58%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 5% 7.5% at 42.4% 36.2%, rgba(255,255,255,0.34) 0%, rgba(219,234,254,0.10) 30%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 6.5% 9.75% at 61.8% 34.5%, rgba(255,255,255,0.38) 0%, rgba(219,234,254,0.12) 28%, rgba(219,234,254,0.02) 58%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 6% 9% at 57.5% 51.8%, rgba(255,255,255,0.38) 0%, rgba(254,243,199,0.12) 30%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 14% 21% at 79.5% 2%, rgba(255,255,255,0.36) 0%, rgba(219,234,254,0.10) 32%, rgba(255,255,255,0) 100%)',
                         ].join(', '),
                       }}
                     />
