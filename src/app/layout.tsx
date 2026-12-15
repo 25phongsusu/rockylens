@@ -37,7 +37,7 @@ export default function RootLayout({
         <AiChatWidget />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/60000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://cdn.bitrix24.vn/b38674793/crm/site_button/loader_2_75ynbh.js');`,
+            __html: `(function(w,d,u){var loaded=false;function load(){if(loaded)return;loaded=true;var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/60000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);}function schedule(){if('requestIdleCallback' in w){w.requestIdleCallback(load,{timeout:3500});}else{w.setTimeout(load,2500);}}['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,load,{once:true,passive:true});});if(d.readyState==='complete'){schedule();}else{w.addEventListener('load',schedule,{once:true});}})(window,document,'https://cdn.bitrix24.vn/b38674793/crm/site_button/loader_2_75ynbh.js');`,
           }}
         />
       </body>

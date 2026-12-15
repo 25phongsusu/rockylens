@@ -116,8 +116,43 @@ export default function AiChatWidget() {
   const [isLoading, setIsLoading] = useState(false);
   const [showBitrixPrompt, setShowBitrixPrompt] = useState(false);
   const [hasHandedOff, setHasHandedOff] = useState(false);
+  const [bitrixReady, setBitrixReady] = useState(false);
   const listEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Reveal "Tham khảo nhanh" button right after the Bitrix24 widget appears (with fallback for ad-blockers)
+  useEffect(() => {
+    let revealTimer: number | undefined;
+    let done = false;
+
+    const markReady = (delay = 0) => {
+      if (done) return;
+      done = true;
+      observer?.disconnect();
+      window.clearTimeout(fallbackTimer);
+      revealTimer = window.setTimeout(() => setBitrixReady(true), delay);
+    };
+
+    const observer = new MutationObserver(() => {
+      if (document.querySelector('.b24-widget-button-wrapper')) {
+        markReady(200);
+      }
+    });
+
+    if (document.querySelector('.b24-widget-button-wrapper')) {
+      markReady(0);
+    } else {
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    const fallbackTimer = window.setTimeout(() => markReady(0), 6500);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallbackTimer);
+      if (revealTimer !== undefined) window.clearTimeout(revealTimer);
+    };
+  }, []);
 
   const activeGroup = CHAT_SCENARIO_GROUPS.find((g) => g.id === activeGroupId) || null;
 
@@ -587,7 +622,13 @@ export default function AiChatWidget() {
         }}
         aria-label={isOpen ? 'Đóng trợ lý Rocky Lens' : 'Mở trợ lý Rocky Lens'}
         aria-expanded={isOpen}
-        className="button-primary px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-xl hover:shadow-2xl transition-all flex items-center gap-2 cursor-pointer active:scale-95"
+        aria-hidden={!bitrixReady && !isOpen}
+        tabIndex={bitrixReady || isOpen ? 0 : -1}
+        className={`button-primary px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-xl hover:shadow-2xl transition-all duration-500 ease-out flex items-center gap-2 cursor-pointer active:scale-95 ${
+          bitrixReady || isOpen
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 translate-y-2 pointer-events-none'
+        }`}
       >
         {isOpen ? (
           <X className="w-5 h-5" />

@@ -14,7 +14,7 @@ const UV_COLORS = [
   { id: 'rose', name: 'Hồng Rose', hex: '#be185d', opacity: 0.68 },
 ] as const;
 
-// Lens inner contours matched to public/images/home/demo-uv-photochromic.jpg (viewBox 0 0 1000 667)
+// Lens inner contours matched to public/images/home/demo-uv-photochromic.webp (viewBox 0 0 1000 667)
 const LEFT_LENS_PATH =
   'M 157 265 C 158 241, 178 236, 218 241 C 262 248, 308 268, 328 304 C 337 324, 333 376, 314 406 C 296 430, 264 434, 228 421 C 190 405, 170 368, 160 322 C 156 294, 156 276, 157 265 Z';
 const RIGHT_LENS_PATH =
@@ -52,7 +52,7 @@ const DEMO_SCENES: DemoScene[] = [
     type: 'compare',
     title: 'Thiết bị số & Ánh sáng xanh',
     icon: Monitor,
-    image: '/images/home/demo-screen-clear.jpg',
+    image: '/images/home/demo-screen-clear.webp',
     alt: 'Mô phỏng trải nghiệm tròng kính thiết bị số và ánh sáng xanh Rocky Lens',
     beforeLabel: 'Chưa lọc',
     afterLabel: 'Rocky Lens',
@@ -65,7 +65,7 @@ const DEMO_SCENES: DemoScene[] = [
     type: 'compare',
     title: 'Lái xe đêm & Chống chói',
     icon: Car,
-    image: '/images/home/demo-night-drive.jpg',
+    image: '/images/home/demo-night-drive.webp',
     alt: 'Mô phỏng trải nghiệm tròng kính lái xe đêm chống chói DriveShield Rocky Lens',
     beforeLabel: 'Bị chói đèn',
     afterLabel: 'Rocky Lens',
@@ -79,7 +79,7 @@ const DEMO_SCENES: DemoScene[] = [
     type: 'uv',
     title: 'Đổi màu UV (Photochromic)',
     icon: Sun,
-    image: '/images/home/demo-uv-photochromic.jpg',
+    image: '/images/home/demo-uv-photochromic.webp',
     alt: 'Mô phỏng tròng kính đổi màu quang học khi chiếu đèn UV',
     productHref: '/trong-kinh/rocky-chameleon-photochromic/',
     hint: 'Chọn màu tròng rồi bấm Bật đèn UV · Hình ảnh minh họa mô phỏng',
