@@ -44,7 +44,7 @@ export default function Header() {
             />
           </Link>
 
-          {/* Desktop 4-Group Minimalist Navigation with Clean Dropdowns */}
+          {/* Desktop 4-Group Minimalist Navigation with Nested Submenu */}
           <nav
             data-seo-geo="seo-nav"
             aria-label="Menu chính"
@@ -72,7 +72,7 @@ export default function Header() {
               }
 
               return (
-                <div key={item.title} className="relative group">
+                <div key={item.title} className="relative group/nav">
                   <Link
                     href={item.href}
                     className={`inline-flex items-center gap-1 py-2 transition-colors ${
@@ -82,28 +82,68 @@ export default function Header() {
                     }`}
                   >
                     <span>{item.title}</span>
-                    <ChevronDown className="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 group-hover:rotate-180 group-hover:text-[var(--color-primary)]" />
+                    <ChevronDown className="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 group-hover/nav:rotate-180 group-hover/nav:text-[var(--color-primary)]" />
                   </Link>
 
-                  {/* Hover Dropdown Panel */}
-                  <div className="invisible opacity-0 translate-y-1.5 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 z-50 min-w-[270px]">
+                  {/* Level-1 Dropdown Panel */}
+                  <div className="invisible opacity-0 translate-y-1.5 group-hover/nav:visible group-hover/nav:opacity-100 group-hover/nav:translate-y-0 group-focus-within/nav:visible group-focus-within/nav:opacity-100 group-focus-within/nav:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 z-50 min-w-[270px]">
                     <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xl shadow-slate-900/8 p-2 space-y-0.5">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className="block rounded-xl px-3.5 py-2.5 hover:bg-slate-50 transition-colors"
-                        >
-                          <div className="text-sm font-semibold text-slate-800 hover:text-[var(--color-primary)] leading-snug">
-                            {child.title}
-                          </div>
-                          {child.description && (
-                            <div className="text-xs text-slate-500 mt-0.5 leading-snug">
-                              {child.description}
+                      {item.children.map((child) => {
+                        if (child.children?.length) {
+                          return (
+                            <div key={child.href} className="relative group/sub">
+                              <Link
+                                href={child.href}
+                                className="flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 hover:bg-slate-50 transition-colors"
+                              >
+                                <div className="min-w-0">
+                                  <div className="text-sm font-semibold text-slate-800 group-hover/sub:text-[var(--color-primary)] leading-snug">
+                                    {child.title}
+                                  </div>
+                                  {child.description && (
+                                    <div className="text-xs text-slate-500 mt-0.5 leading-snug">
+                                      {child.description}
+                                    </div>
+                                  )}
+                                </div>
+                                <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 group-hover/sub:text-[var(--color-primary)]" />
+                              </Link>
+
+                              {/* Level-2 Flyout Submenu */}
+                              <div className="invisible opacity-0 translate-x-1 group-hover/sub:visible group-hover/sub:opacity-100 group-hover/sub:translate-x-0 group-focus-within/sub:visible group-focus-within/sub:opacity-100 group-focus-within/sub:translate-x-0 transition-all duration-200 absolute left-full top-0 pl-2 z-50 min-w-[240px]">
+                                <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xl shadow-slate-900/8 p-2 space-y-0.5">
+                                  {child.children.map((sub) => (
+                                    <Link
+                                      key={sub.href}
+                                      href={sub.href}
+                                      className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:text-[var(--color-primary)] hover:bg-slate-50 transition-colors"
+                                    >
+                                      {sub.title}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
                             </div>
-                          )}
-                        </Link>
-                      ))}
+                          );
+                        }
+
+                        return (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            className="block rounded-xl px-3.5 py-2.5 hover:bg-slate-50 transition-colors"
+                          >
+                            <div className="text-sm font-semibold text-slate-800 hover:text-[var(--color-primary)] leading-snug">
+                              {child.title}
+                            </div>
+                            {child.description && (
+                              <div className="text-xs text-slate-500 mt-0.5 leading-snug">
+                                {child.description}
+                              </div>
+                            )}
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -150,14 +190,29 @@ export default function Header() {
                   {item.children && (
                     <div className="pl-3 border-l-2 border-slate-100 space-y-1">
                       {item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          onClick={() => setIsMobileOpen(false)}
-                          className="block py-1.5 text-sm font-medium text-slate-600 hover:text-[var(--color-primary)]"
-                        >
-                          {child.title}
-                        </Link>
+                        <div key={child.href} className="space-y-1">
+                          <Link
+                            href={child.href}
+                            onClick={() => setIsMobileOpen(false)}
+                            className="block py-1.5 text-sm font-semibold text-slate-700 hover:text-[var(--color-primary)]"
+                          >
+                            {child.title}
+                          </Link>
+                          {child.children && (
+                            <div className="pl-3 border-l border-slate-100 space-y-0.5">
+                              {child.children.map((sub) => (
+                                <Link
+                                  key={sub.href}
+                                  href={sub.href}
+                                  onClick={() => setIsMobileOpen(false)}
+                                  className="block py-1 text-xs font-medium text-slate-500 hover:text-[var(--color-primary)]"
+                                >
+                                  {sub.title}
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                   )}

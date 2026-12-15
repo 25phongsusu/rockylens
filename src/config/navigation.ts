@@ -1,13 +1,20 @@
-export interface NavItem {
+export interface NavSubItem {
   title: string;
   href: string;
   description?: string;
-  badge?: string;
   children?: {
     title: string;
     href: string;
     description?: string;
   }[];
+}
+
+export interface NavItem {
+  title: string;
+  href: string;
+  description?: string;
+  badge?: string;
+  children?: NavSubItem[];
 }
 
 export const mainNavigation: NavItem[] = [
@@ -18,28 +25,30 @@ export const mainNavigation: NavItem[] = [
       {
         title: 'Tìm tròng kính phù hợp',
         href: '/tim-hieu-nhu-cau/',
-        description: 'Trả lời 4 bước chọn đúng nhu cầu & chiết suất',
+        description: 'Trả lời 3 bước theo nhu cầu & lối sống',
       },
       {
         title: 'Tất cả tròng kính',
         href: '/trong-kinh/',
         description: 'Xem toàn bộ danh mục & bảng giá niêm yết',
-      },
-      {
-        title: 'Ánh sáng xanh & Văn phòng',
-        href: '/trong-kinh/?category=don-trong',
-      },
-      {
-        title: 'Đổi màu Trendy',
-        href: '/trong-kinh/?category=doi-mau',
-      },
-      {
-        title: 'Lái xe đêm DriveShield',
-        href: '/trong-kinh/?category=lai-xe',
-      },
-      {
-        title: 'Đa tròng & Kiểm soát cận thị',
-        href: '/trong-kinh/?category=da-trong',
+        children: [
+          {
+            title: 'Ánh sáng xanh & Văn phòng',
+            href: '/trong-kinh/?category=don-trong',
+          },
+          {
+            title: 'Đổi màu Trendy',
+            href: '/trong-kinh/?category=doi-mau',
+          },
+          {
+            title: 'Lái xe đêm DriveShield',
+            href: '/trong-kinh/?category=lai-xe',
+          },
+          {
+            title: 'Đa tròng & Kiểm soát cận thị',
+            href: '/trong-kinh/?category=da-trong',
+          },
+        ],
       },
     ],
   },
