@@ -1,6 +1,6 @@
-:HL["/rockylens/_next/static/chunks/27ervmtkwqd38.css","style"]
+:HL["/rockylens/_next/static/chunks/2kteqe77fy1uw.css","style"]
 :HL["/rockylens/images/articles/pin-deo-kinh-bi-hap-hoi-khi-deo-khau-trang-cach-khac-phuc.webp","image",{"fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"deo-kinh-bi-hap-hoi-khi-deo-khau-trang-cach-khac-phuc","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"Lp8PbER4bxBAQH4eaCn-e","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"x-Jay2RC6uG0JNyL2Ahs7","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
