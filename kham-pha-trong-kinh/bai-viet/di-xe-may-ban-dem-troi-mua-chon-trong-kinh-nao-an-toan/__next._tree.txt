@@ -1,7 +1,7 @@
-:HL["/rockylens/_next/static/chunks/1d_7wu4up7e4d.css","style"]
+:HL["/rockylens/_next/static/chunks/3cxlon3mn_7ui.css","style"]
 :HL["/rockylens/images/articles/pin-di-xe-may-ban-dem-troi-mua-chon-trong-kinh-nao-an-toan.webp","image",{"fetchPriority":"high"}]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"di-xe-may-ban-dem-troi-mua-chon-trong-kinh-nao-an-toan","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":"bai-viet","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"kham-pha-trong-kinh","h":64,"c":"$Q2"}]]
-0:{"b":"4BMB5-myngzOXk0UDOdoh","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"H6JXsy7cbixh4msLIcjsB","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
