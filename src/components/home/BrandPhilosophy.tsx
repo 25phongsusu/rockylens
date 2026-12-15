@@ -16,9 +16,9 @@ const UV_COLORS = [
 
 // Lens inner contours matched to public/images/home/demo-uv-photochromic.jpg (viewBox 0 0 1000 667)
 const LEFT_LENS_PATH =
-  'M 157 318 C 155 276, 178 259, 232 259 C 288 260, 325 274, 332 308 C 336 334, 328 386, 304 411 C 282 431, 236 434, 200 417 C 168 401, 159 360, 157 318 Z';
+  'M 157 265 C 158 241, 178 236, 218 241 C 262 248, 308 268, 328 304 C 337 324, 333 376, 314 406 C 296 430, 264 434, 228 421 C 190 405, 170 368, 160 322 C 156 294, 156 276, 157 265 Z';
 const RIGHT_LENS_PATH =
-  'M 412 340 C 413 298, 456 286, 520 291 C 582 296, 622 308, 627 352 C 632 396, 616 456, 580 481 C 548 501, 488 494, 452 464 C 424 440, 412 384, 412 340 Z';
+  'M 415 324 C 420 293, 454 285, 508 290 C 564 294, 619 308, 639 346 C 648 368, 642 420, 622 458 C 601 493, 554 497, 502 479 C 455 459, 430 418, 419 372 C 413 348, 413 334, 415 324 Z';
 
 type DemoScene =
   | {
@@ -31,6 +31,7 @@ type DemoScene =
       beforeLabel: string;
       afterLabel: string;
       beforeFilter: string;
+      hasGlareOverlay?: boolean;
       productHref: string;
       hint: string;
     }
@@ -68,7 +69,8 @@ const DEMO_SCENES: DemoScene[] = [
     alt: 'Mô phỏng trải nghiệm tròng kính lái xe đêm chống chói DriveShield Rocky Lens',
     beforeLabel: 'Bị chói đèn',
     afterLabel: 'Rocky Lens',
-    beforeFilter: 'brightness(1.26) contrast(0.82) blur(1.4px)',
+    beforeFilter: 'brightness(1.14) contrast(1.06) saturate(1.04)',
+    hasGlareOverlay: true,
     productHref: '/trong-kinh/rocky-driveshield-night-vision/',
     hint: 'Kéo thanh trượt trên ảnh để so sánh · Hình ảnh minh họa mô phỏng',
   },
@@ -155,14 +157,41 @@ export default function BrandPhilosophy() {
                 onPointerCancel={() => setIsDragging(false)}
                 className="relative aspect-[3/2] w-full rounded-3xl overflow-hidden shadow-md bg-slate-100 select-none touch-none cursor-ew-resize"
               >
-                {/* Base Layer (RIGHT): Unfiltered / Glare Before Image */}
-                <img
-                  src={assetUrl(scene.image)}
-                  alt={scene.alt}
-                  draggable={false}
-                  style={{ filter: scene.beforeFilter }}
-                  className="absolute inset-0 w-full h-full object-cover object-center"
-                />
+                {/* Base Layer: Unfiltered / Glare Before Image */}
+                <div className="absolute inset-0">
+                  <img
+                    src={assetUrl(scene.image)}
+                    alt={scene.alt}
+                    draggable={false}
+                    style={{ filter: scene.beforeFilter }}
+                    className="w-full h-full object-cover object-center"
+                  />
+                  {scene.hasGlareOverlay && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        mixBlendMode: 'screen',
+                        backgroundImage: [
+                          // Car headlights intense glare & halo bloom (3:2 ratio: Y = X * 1.5 for true circles)
+                          'radial-gradient(ellipse 14% 21% at 26.5% 58.2%, rgba(255,255,255,0.92) 0%, rgba(224,242,254,0.52) 38%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 16% 24% at 35.7% 57.3%, rgba(255,255,255,0.95) 0%, rgba(224,242,254,0.55) 40%, rgba(255,255,255,0) 100%)',
+                          // Horizontal & road headlight lens flare streaks
+                          'radial-gradient(ellipse 34% 4.5% at 31% 57.8%, rgba(255,255,255,0.78) 0%, rgba(186,230,253,0.32) 48%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 24% 16% at 31% 65%, rgba(255,250,240,0.4) 0%, rgba(255,255,255,0) 100%)',
+                          // Streetlights glare halos (left orange, mid, right white)
+                          'radial-gradient(ellipse 14% 21% at 30.6% 24.8%, rgba(255,244,214,0.9) 0%, rgba(251,191,36,0.42) 42%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 10% 15% at 42.4% 36.2%, rgba(255,255,255,0.78) 0%, rgba(219,234,254,0.34) 48%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 12% 18% at 61.8% 34.5%, rgba(255,255,255,0.88) 0%, rgba(219,234,254,0.42) 46%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 11% 16.5% at 57.5% 51.8%, rgba(255,255,255,0.84) 0%, rgba(254,243,199,0.38) 45%, rgba(255,255,255,0) 100%)',
+                          'radial-gradient(ellipse 24% 36% at 79.5% 2%, rgba(255,255,255,0.84) 0%, rgba(219,234,254,0.38) 46%, rgba(255,255,255,0) 100%)',
+                          // Wet road & windshield glare sheen on right lane
+                          'radial-gradient(ellipse 28% 20% at 66% 64%, rgba(255,252,240,0.32) 0%, rgba(255,255,255,0) 100%)',
+                        ].join(', '),
+                      }}
+                    />
+                  )}
+                </div>
 
                 {/* Clipped Overlay (LEFT): Crisp Rocky Lens After Image */}
                 <div
@@ -187,11 +216,11 @@ export default function BrandPhilosophy() {
                   </div>
                 </div>
 
-                <span className="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-[var(--button-middle)]/90 backdrop-blur-sm text-white text-[11px] font-semibold">
-                  {scene.afterLabel}
-                </span>
-                <span className="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-slate-950/65 backdrop-blur-sm text-white text-[11px] font-semibold">
+                <span className="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/65 backdrop-blur-sm text-white text-[11px] font-semibold">
                   {scene.beforeLabel}
+                </span>
+                <span className="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[var(--button-middle)]/90 backdrop-blur-sm text-white text-[11px] font-semibold">
+                  {scene.afterLabel}
                 </span>
 
                 <input
@@ -205,144 +234,111 @@ export default function BrandPhilosophy() {
                 />
               </div>
             ) : (
-              <div className="space-y-3">
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={toggleUvLamp}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      toggleUvLamp();
-                    }
-                  }}
-                  aria-label={uvOn ? 'Tắt đèn UV' : `Bật đèn UV chiếu màu ${selectedUvColor.name}`}
-                  className="relative aspect-[3/2] w-full rounded-3xl overflow-hidden shadow-md bg-slate-100 select-none cursor-pointer group"
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={toggleUvLamp}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleUvLamp();
+                  }
+                }}
+                aria-label={uvOn ? 'Tắt đèn UV' : `Bật đèn UV chiếu màu ${selectedUvColor.name}`}
+                className="relative aspect-[3/2] w-full rounded-3xl overflow-hidden shadow-md bg-slate-100 select-none cursor-pointer group"
+              >
+                {/* Base Crisp Studio Glasses Image */}
+                <img
+                  src={assetUrl(scene.image)}
+                  alt={scene.alt}
+                  draggable={false}
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+
+                {/* Realistic Multi-Color Photochromic Tint Precisely Over Both Lenses */}
+                <svg
+                  viewBox="0 0 1000 667"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 w-full h-full"
+                  style={{ mixBlendMode: 'multiply' }}
                 >
-                  {/* Base Crisp Studio Glasses Image */}
-                  <img
-                    src={assetUrl(scene.image)}
-                    alt={scene.alt}
-                    draggable={false}
-                    className="absolute inset-0 w-full h-full object-cover object-center"
-                  />
-
-                  {/* Realistic Multi-Color Photochromic Tint Precisely Over Both Lenses */}
-                  <svg
-                    viewBox="0 0 1000 667"
-                    preserveAspectRatio="xMidYMid slice"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 w-full h-full"
-                    style={{ mixBlendMode: 'multiply' }}
-                  >
-                    <defs>
-                      <filter id="rocky-uv-lens-soft" x="-5%" y="-5%" width="110%" height="110%">
-                        <feGaussianBlur stdDeviation="1.4" />
-                      </filter>
-                      <linearGradient id="rocky-uv-tint-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor={selectedUvColor.hex} stopOpacity="1" />
-                        <stop offset="65%" stopColor={selectedUvColor.hex} stopOpacity="0.88" />
-                        <stop offset="100%" stopColor={selectedUvColor.hex} stopOpacity="0.72" />
-                      </linearGradient>
-                    </defs>
-                    <g
-                      filter="url(#rocky-uv-lens-soft)"
-                      style={{
-                        opacity: uvOn ? selectedUvColor.opacity : 0,
-                        transition: uvOn
-                          ? 'opacity 2200ms cubic-bezier(0.22, 1, 0.36, 1)'
-                          : 'opacity 2400ms cubic-bezier(0.4, 0, 0.2, 1)',
-                      }}
-                    >
-                      <path
-                        d={LEFT_LENS_PATH}
-                        fill="url(#rocky-uv-tint-grad)"
-                        style={{ transition: 'fill 500ms ease' }}
-                      />
-                      <path
-                        d={RIGHT_LENS_PATH}
-                        fill="url(#rocky-uv-tint-grad)"
-                        style={{ transition: 'fill 500ms ease' }}
-                      />
-                    </g>
-                  </svg>
-
-                  {/* Soft Specular Glass Sheen on Tinted Lenses */}
-                  <svg
-                    viewBox="0 0 1000 667"
-                    preserveAspectRatio="xMidYMid slice"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 w-full h-full"
-                  >
-                    <defs>
-                      <linearGradient id="rocky-uv-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
-                        <stop offset="32%" stopColor="#ffffff" stopOpacity="0.08" />
-                        <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <g
-                      style={{
-                        opacity: uvOn ? 0.55 : 0,
-                        transition: uvOn
-                          ? 'opacity 2200ms ease-out'
-                          : 'opacity 2400ms ease-in-out',
-                      }}
-                    >
-                      <path d={LEFT_LENS_PATH} fill="url(#rocky-uv-sheen)" />
-                      <path d={RIGHT_LENS_PATH} fill="url(#rocky-uv-sheen)" />
-                    </g>
-                  </svg>
-
-                  {/* Soft Violet UV Light Beam from Top-Left */}
-                  <div
-                    className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
-                      uvOn ? 'opacity-100' : 'opacity-0'
-                    }`}
+                  <defs>
+                    <filter id="rocky-uv-lens-soft" x="-5%" y="-5%" width="110%" height="110%">
+                      <feGaussianBlur stdDeviation="0.8" />
+                    </filter>
+                    <linearGradient id="rocky-uv-tint-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor={selectedUvColor.hex} stopOpacity="1" />
+                      <stop offset="65%" stopColor={selectedUvColor.hex} stopOpacity="0.88" />
+                      <stop offset="100%" stopColor={selectedUvColor.hex} stopOpacity="0.72" />
+                    </linearGradient>
+                  </defs>
+                  <g
+                    filter="url(#rocky-uv-lens-soft)"
                     style={{
-                      background:
-                        'radial-gradient(ellipse 68% 66% at 18% 12%, rgba(168, 85, 247, 0.42) 0%, rgba(124, 58, 237, 0.16) 42%, rgba(124, 58, 237, 0) 78%)',
+                      opacity: uvOn ? selectedUvColor.opacity : 0,
+                      transition: uvOn
+                        ? 'opacity 2200ms cubic-bezier(0.22, 1, 0.36, 1)'
+                        : 'opacity 2400ms cubic-bezier(0.4, 0, 0.2, 1)',
                     }}
-                  />
-
-                  {/* Interactive Status Pill */}
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-sm text-[11px] font-bold text-slate-700 shadow-xs flex items-center gap-1.5">
-                    <span
-                      className="w-2 h-2 rounded-full shrink-0 transition-colors duration-500"
-                      style={{
-                        backgroundColor: uvOn
-                          ? selectedUvColor.hex
-                          : uvFading
-                          ? '#a78bfa'
-                          : '#cbd5e1',
-                      }}
-                    />
-                    <span>
-                      {uvOn
-                        ? `Chiếu đèn UV · ${selectedUvColor.name}`
-                        : uvFading
-                        ? 'Tắt đèn UV · Đang nhả màu...'
-                        : 'Trong nhà · Trong suốt'}
-                    </span>
-                  </div>
-
-                  {/* Toggle Lamp Button */}
-                  <div
-                    className={`absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold shadow-lg transition-all duration-300 whitespace-nowrap ${
-                      uvOn
-                        ? 'bg-violet-600 text-white ring-2 ring-violet-300/70'
-                        : 'bg-slate-900/90 text-white group-hover:bg-violet-700'
-                    }`}
                   >
-                    <Flashlight className="w-3.5 h-3.5" />
-                    <span>{uvOn ? 'Tắt đèn UV' : 'Bật đèn UV'}</span>
-                  </div>
-                </div>
+                    <path
+                      d={LEFT_LENS_PATH}
+                      fill="url(#rocky-uv-tint-grad)"
+                      style={{ transition: 'fill 500ms ease' }}
+                    />
+                    <path
+                      d={RIGHT_LENS_PATH}
+                      fill="url(#rocky-uv-tint-grad)"
+                      style={{ transition: 'fill 500ms ease' }}
+                    />
+                  </g>
+                </svg>
 
-                {/* Color Swatch Selector */}
+                {/* Soft Specular Glass Sheen on Tinted Lenses */}
+                <svg
+                  viewBox="0 0 1000 667"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 w-full h-full"
+                >
+                  <defs>
+                    <linearGradient id="rocky-uv-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
+                      <stop offset="32%" stopColor="#ffffff" stopOpacity="0.08" />
+                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <g
+                    style={{
+                      opacity: uvOn ? 0.55 : 0,
+                      transition: uvOn
+                        ? 'opacity 2200ms ease-out'
+                        : 'opacity 2400ms ease-in-out',
+                    }}
+                  >
+                    <path d={LEFT_LENS_PATH} fill="url(#rocky-uv-sheen)" />
+                    <path d={RIGHT_LENS_PATH} fill="url(#rocky-uv-sheen)" />
+                  </g>
+                </svg>
+
+                {/* Soft Violet UV Light Beam from Top-Left */}
                 <div
-                  className="flex flex-wrap items-center justify-center gap-2"
+                  className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+                    uvOn ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 68% 66% at 18% 12%, rgba(168, 85, 247, 0.42) 0%, rgba(124, 58, 237, 0.16) 42%, rgba(124, 58, 237, 0) 78%)',
+                  }}
+                />
+
+                {/* Vertical Color Swatch Column Directly on Image (Zero Layout Shift) */}
+                <div
                   onClick={(e) => e.stopPropagation()}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex flex-col items-center gap-2 p-1.5 rounded-full bg-white/85 backdrop-blur-md shadow-md ring-1 ring-slate-200/70"
+                  role="group"
+                  aria-label="Chọn màu tròng kính đổi màu"
                 >
                   {UV_COLORS.map((color) => {
                     const isSelected = selectedUvColor.id === color.id;
@@ -351,21 +347,51 @@ export default function BrandPhilosophy() {
                         key={color.id}
                         type="button"
                         onClick={() => setSelectedUvColor(color)}
+                        title={color.name}
+                        aria-label={`Chọn màu ${color.name}`}
                         aria-pressed={isSelected}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all duration-200 cursor-pointer ${
+                        className={`w-6 h-6 rounded-full transition-all duration-200 cursor-pointer relative ${
                           isSelected
-                            ? 'border-[var(--button-middle)] bg-white text-heading shadow-xs ring-1 ring-[var(--button-middle)]/25'
-                            : 'border-slate-200 bg-white/70 text-slate-600 hover:border-slate-300 hover:bg-white'
+                            ? 'scale-110 ring-2 ring-[var(--button-middle)] ring-offset-2 ring-offset-white shadow-sm'
+                            : 'opacity-85 hover:opacity-100 hover:scale-105 ring-1 ring-black/15'
                         }`}
-                      >
-                        <span
-                          className="w-3 h-3 rounded-full shrink-0 ring-1 ring-black/10"
-                          style={{ backgroundColor: color.hex }}
-                        />
-                        <span>{color.name}</span>
-                      </button>
+                        style={{ backgroundColor: color.hex }}
+                      />
                     );
                   })}
+                </div>
+
+                {/* Interactive Status Pill */}
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-sm text-[11px] font-bold text-slate-700 shadow-xs flex items-center gap-1.5">
+                  <span
+                    className="w-2 h-2 rounded-full shrink-0 transition-colors duration-500"
+                    style={{
+                      backgroundColor: uvOn
+                        ? selectedUvColor.hex
+                        : uvFading
+                        ? '#a78bfa'
+                        : '#cbd5e1',
+                    }}
+                  />
+                  <span>
+                    {uvOn
+                      ? `Chiếu đèn UV · ${selectedUvColor.name}`
+                      : uvFading
+                      ? `Tắt đèn UV · Đang nhả màu...`
+                      : `Trong nhà · Màu ${selectedUvColor.name}`}
+                  </span>
+                </div>
+
+                {/* Toggle Lamp Button */}
+                <div
+                  className={`absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold shadow-lg transition-all duration-300 whitespace-nowrap ${
+                    uvOn
+                      ? 'bg-violet-600 text-white ring-2 ring-violet-300/70'
+                      : 'bg-slate-900/90 text-white group-hover:bg-violet-700'
+                  }`}
+                >
+                  <Flashlight className="w-3.5 h-3.5" />
+                  <span>{uvOn ? 'Tắt đèn UV' : 'Bật đèn UV'}</span>
                 </div>
               </div>
             )}
