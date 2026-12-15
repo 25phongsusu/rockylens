@@ -133,7 +133,7 @@ def main():
             shutil.rmtree(dest_folder)
         src_folder = os.path.join(OUT_DIR, folder)
         if os.path.exists(src_folder):
-            shutil.copytree(src_folder, dest_folder)
+            shutil.copytree(src_folder, dest_folder, ignore=shutil.ignore_patterns("config.local.php"))
             print(f"  ✓ Synced folder: {folder}")
 
     for file_name in DEPLOY_FILES:
