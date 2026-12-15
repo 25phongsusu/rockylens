@@ -240,98 +240,77 @@ export default function CongNghePage() {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
-        {/* 2. FOUR CORE TECHNOLOGIES (HOW IT WORKS -> BENEFIT -> PRODUCT) */}
-        <section id="tru-cot-cong-nghe" className="space-y-8 scroll-mt-24">
-          <div className="max-w-4xl mx-auto space-y-5">
-            <div className="text-center space-y-3">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold uppercase tracking-widest border border-sky-200/80">
-                ROCKY LENS TECHNOLOGY
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-black text-heading tracking-tight uppercase">
-                4 nền tảng công nghệ cốt lõi
-              </h2>
-              <p className="text-brand-muted text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-                Khám phá cách mỗi công nghệ hoạt động, lợi ích mang lại khi đeo kính và các dòng sản phẩm được ứng dụng tại Rocky Lens.
-              </p>
-            </div>
-
-            <div className="pt-5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4 text-left max-w-3xl mx-auto">
-              <div>
-                <div className="text-sm sm:text-base font-bold text-heading">01. Công nghệ quang học</div>
-                <div className="text-xs sm:text-sm text-brand-muted">Tối ưu chất lượng hình ảnh.</div>
-              </div>
-              <div>
-                <div className="text-sm sm:text-base font-bold text-heading">02. Công nghệ lớp phủ</div>
-                <div className="text-xs sm:text-sm text-brand-muted">Tăng cường khả năng bảo vệ bề mặt.</div>
-              </div>
-              <div>
-                <div className="text-sm sm:text-base font-bold text-heading">03. Công nghệ vật liệu</div>
-                <div className="text-xs sm:text-sm text-brand-muted">Đáp ứng nhu cầu sử dụng đa dạng.</div>
-              </div>
-              <div>
-                <div className="text-sm sm:text-base font-bold text-heading">04. Công nghệ gia công</div>
-                <div className="text-xs sm:text-sm text-brand-muted">Tối ưu độ chính xác của tròng kính.</div>
-              </div>
-            </div>
+        {/* 2. FOUR CORE TECHNOLOGIES — SPACIOUS 2x2 EDITORIAL SPLIT CARDS */}
+        <section id="tru-cot-cong-nghe" className="space-y-10 scroll-mt-24">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-teal-50 text-teal-800 text-[11px] font-bold uppercase tracking-widest border border-teal-200/80">
+              Rocky Lens Technology
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-heading tracking-tight">
+              4 nền tảng công nghệ cốt lõi
+            </h2>
+            <p className="text-brand-muted text-sm sm:text-base leading-relaxed">
+              Khám phá cách mỗi công nghệ hoạt động, lợi ích thực tế khi đeo kính và các dòng sản phẩm ứng dụng tại Rocky Lens.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {coreTechnologies.map((tech) => (
-              <div
+              <article
                 key={tech.number}
-                className="rounded-3xl p-5 bg-white border border-[var(--color-border)]/80 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group"
+                className="group rounded-3xl overflow-hidden bg-white border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-[var(--button-middle)]/40 transition-all duration-300 grid grid-cols-1 sm:grid-cols-12"
               >
-                <div className="space-y-4">
-                  <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-50 border border-slate-200/70">
-                    <Image
-                      src={assetUrl(tech.image)}
-                      alt={tech.imageAlt}
-                      fill
-                      className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 768px) 100vw, 25vw"
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-black text-primary tracking-wider uppercase">
-                      CÔNG NGHỆ {tech.number}
-                    </span>
-                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                      {tech.badge}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-base sm:text-lg font-bold text-heading leading-snug">
-                      {tech.title}
-                    </h3>
-                    <p className="text-[11px] text-slate-500 font-medium mt-0.5">
-                      {tech.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="space-y-2.5 pt-2 border-t border-slate-100 text-xs leading-relaxed">
-                    <div>
-                      <span className="font-bold text-heading">Hoạt động: </span>
-                      <span className="text-slate-600">{tech.howItWorks}</span>
-                    </div>
-                    <div>
-                      <span className="font-bold text-teal-700">Lợi ích: </span>
-                      <span className="text-slate-600">{tech.benefit}</span>
-                    </div>
-                  </div>
+                {/* Full-bleed edge-to-edge visual (no nested box/padding) */}
+                <div className="sm:col-span-5 relative aspect-[4/3] sm:aspect-auto sm:min-h-[260px] bg-slate-100 overflow-hidden">
+                  <Image
+                    src={assetUrl(tech.image)}
+                    alt={tech.imageAlt}
+                    fill
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 42vw, 25vw"
+                  />
                 </div>
 
-                <Link
-                  href={tech.productHref}
-                  className="mt-5 pt-3 border-t border-slate-100 inline-flex items-center justify-between gap-2 text-xs font-bold text-primary hover:underline"
-                >
-                  <span className="truncate">{tech.productLabel}</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                </Link>
-              </div>
+                {/* Clean editorial content column */}
+                <div className="sm:col-span-7 p-6 flex flex-col justify-between gap-4">
+                  <div className="space-y-3">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-primary">
+                      {tech.number} · {tech.badge}
+                    </div>
+
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-extrabold text-heading leading-snug">
+                        {tech.title}
+                      </h3>
+                      <p className="text-xs text-slate-500 font-medium mt-0.5">
+                        {tech.subtitle}
+                      </p>
+                    </div>
+
+                    <div className="space-y-2 pt-3 border-t border-slate-100 text-[13px] leading-relaxed">
+                      <p className="text-slate-600">
+                        <strong className="text-slate-900 font-semibold">Hoạt động: </strong>
+                        {tech.howItWorks}
+                      </p>
+                      <p className="text-slate-600">
+                        <strong className="text-teal-700 font-semibold">Lợi ích: </strong>
+                        {tech.benefit}
+                      </p>
+                    </div>
+                  </div>
+
+                  <Link
+                    href={tech.productHref}
+                    className="inline-flex items-center justify-between gap-2 min-h-[44px] pt-2 border-t border-slate-100 text-xs sm:text-sm font-bold text-primary hover:text-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded-lg transition-colors"
+                  >
+                    <span className="truncate">{tech.productLabel}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
+
           <p className="text-center text-xs text-slate-500 max-w-2xl mx-auto">
             Hệ thống quản lý chất lượng tuân thủ tiêu chuẩn <strong>ISO 13485:2016</strong> đối với thiết bị y tế (áp dụng cho phạm vi phân phối &amp; kiểm soát chất lượng được chứng nhận).
           </p>
