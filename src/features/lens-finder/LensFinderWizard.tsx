@@ -9,10 +9,7 @@ import {
   Check,
   MapPin,
   RotateCcw,
-  Shield,
   Sparkles,
-  Sun,
-  Users,
 } from 'lucide-react';
 import homeContent from '@/../content/home_content.json';
 import { assetUrl } from '@/lib/utils';
@@ -25,76 +22,89 @@ interface OptionCard<T extends string> {
   id: T;
   title: string;
   subtitle: string;
+  image: string;
 }
 
-const STEP_LABELS = ['1. Đối tượng', '2. Hoàn cảnh', '3. Ưu tiên', '4. Gợi ý'];
+const STEP_LABELS = ['Đối tượng', 'Hoàn cảnh', 'Ưu tiên', 'Gợi ý'];
 
 const AUDIENCE_OPTIONS: OptionCard<AudienceId>[] = [
   {
     id: 'adult',
-    title: 'Người trưởng thành làm việc & học tập',
-    subtitle: 'Cần tầm nhìn rõ nét, êm dịu và thoải mái suốt ngày dài.',
+    title: 'Người trưởng thành',
+    subtitle: 'Làm việc, học tập & sinh hoạt hằng ngày',
+    image: '/uploads/solutions/trong-kinh-do-hoa-designer-chuan-mau.webp',
   },
   {
     id: 'senior40',
-    title: 'Người từ 40 tuổi trở lên',
-    subtitle: 'Muốn nhìn liền mạch từ đọc gần, làm việc màn hình đến đi lại xa.',
+    title: 'Từ 40 tuổi trở lên',
+    subtitle: 'Nhìn liền mạch từ gần, trung đến xa',
+    image: '/uploads/solutions/trong-kinh-da-trong-xa-trung-gan.webp',
   },
   {
     id: 'kids',
     title: 'Trẻ em & học sinh',
-    subtitle: 'Cần giải pháp bảo vệ và chăm sóc thị lực học đường hằng ngày.',
+    subtitle: 'Chăm sóc thị lực học đường mỗi ngày',
+    image: '/uploads/solutions/trong-kinh-kiem-soat-can-thi-tre-em.webp',
   },
   {
     id: 'everyday',
-    title: 'Đeo hằng ngày & bảo vệ mắt',
-    subtitle: 'Tìm cặp kính nhẹ, dễ chịu, phù hợp nhu cầu sinh hoạt linh hoạt.',
+    title: 'Đeo bảo vệ mắt',
+    subtitle: 'Nhẹ êm, linh hoạt trong mọi hoạt động',
+    image: '/uploads/solutions/trong-kinh-ngoai-troi-chong-tia-uv.webp',
   },
 ];
 
 const CONTEXT_OPTIONS: OptionCard<ContextId>[] = [
   {
     id: 'screen_color',
-    title: 'Làm việc máy tính & thiết kế đồ họa',
-    subtitle: 'Tiếp xúc màn hình nhiều giờ, cần hình ảnh trong trẻo và màu sắc trung thực.',
+    title: 'Máy tính & thiết kế',
+    subtitle: 'Tiếp xúc màn hình nhiều giờ liên tục',
+    image: '/uploads/solutions/trong-kinh-do-hoa-designer-chuan-mau.webp',
   },
   {
     id: 'office_outdoor',
-    title: 'Văn phòng & thường xuyên ra ngoài',
-    subtitle: 'Chuyển đổi liên tục giữa ánh sáng trong nhà và ánh nắng ngoài trời.',
+    title: 'Văn phòng & ra ngoài',
+    subtitle: 'Chuyển đổi giữa trong nhà và ngoài nắng',
+    image: '/uploads/solutions/trong-kinh-van-phong-chong-asx-doi-mau.webp',
   },
   {
     id: 'outdoor_style',
-    title: 'Hoạt động ngoài trời & du lịch',
-    subtitle: 'Muốn dịu mắt dưới nắng gắt và thể hiện phong cách thời trang riêng.',
+    title: 'Ngoài trời & du lịch',
+    subtitle: 'Dịu mắt dưới nắng & hợp phong cách riêng',
+    image: '/uploads/solutions/trong-kinh-doi-mau-thoi-trang-trendy.webp',
   },
   {
     id: 'night_drive',
-    title: 'Hay lái xe ban đêm & đi trời mưa',
-    subtitle: 'Cần giảm chói đèn pha ngược chiều và giữ tầm nhìn rõ ràng khi di chuyển.',
+    title: 'Lái xe đêm & đi mưa',
+    subtitle: 'Giảm chói đèn pha, tầm nhìn rõ ràng',
+    image: '/uploads/solutions/trong-kinh-lai-xe-ban-dem-driveshield.webp',
   },
 ];
 
 const PRIORITY_OPTIONS: OptionCard<PriorityId>[] = [
   {
     id: 'clear_color',
-    title: 'Trong suốt & chuẩn màu tự nhiên',
-    subtitle: 'Giữ nguyên sắc độ màu gốc, không ám vàng khi làm việc hoặc giải trí.',
+    title: 'Trong suốt & chuẩn màu',
+    subtitle: 'Giữ nguyên màu gốc, không ám vàng',
+    image: '/uploads/solutions/trong-kinh-do-hoa-designer-chuan-mau.webp',
   },
   {
     id: 'two_in_one',
-    title: 'Tiện lợi 2 trong 1 (trong nhà & ra nắng)',
-    subtitle: 'Một cặp kính duy nhất tự động thích ứng khi bước ra ngoài trời.',
+    title: 'Tiện lợi 2 trong 1',
+    subtitle: 'Một cặp kính cho cả trong nhà & ngoài trời',
+    image: '/uploads/solutions/trong-kinh-doi-mau-thoi-trang-trendy.webp',
   },
   {
     id: 'anti_glare',
-    title: 'Chống chói lóa & trượt nước mưa',
-    subtitle: 'Dịu mắt hơn ban đêm, hạn chế bám hơi nước và dễ vệ sinh bề mặt.',
+    title: 'Chống chói & trượt nước',
+    subtitle: 'Dịu mắt ban đêm, hạn chế bám hơi nước',
+    image: '/uploads/solutions/trong-kinh-lai-xe-ban-dem-driveshield.webp',
   },
   {
     id: 'slim_rimless',
-    title: 'Gọn nhẹ, thẩm mỹ hoặc gọng không viền',
-    subtitle: 'Ưu tiên sự thanh thoát, đeo nhẹ êm trên sống mũi suốt cả ngày.',
+    title: 'Gọn nhẹ & không viền',
+    subtitle: 'Thanh thoát, êm nhẹ trên sống mũi',
+    image: '/uploads/solutions/trong-kinh-gong-khoan-chong-vo-mr8.webp',
   },
 ];
 
@@ -111,6 +121,10 @@ export default function LensFinderWizard() {
     });
     return map;
   }, []);
+
+  const selectedAudience = AUDIENCE_OPTIONS.find((o) => o.id === audience) || AUDIENCE_OPTIONS[0];
+  const selectedContext = CONTEXT_OPTIONS.find((o) => o.id === context) || CONTEXT_OPTIONS[0];
+  const selectedPriority = PRIORITY_OPTIONS.find((o) => o.id === priority) || PRIORITY_OPTIONS[0];
 
   const result = useMemo(() => {
     const pick = (link: string) => productMap.get(link) || homeContent.products.items[0];
@@ -153,11 +167,12 @@ export default function LensFinderWizard() {
     return {
       primary,
       secondary: secondary.link === primary.link ? null : secondary,
-      audienceLabel: AUDIENCE_OPTIONS.find((o) => o.id === audience)?.title || '',
-      contextLabel: CONTEXT_OPTIONS.find((o) => o.id === context)?.title || '',
-      priorityLabel: PRIORITY_OPTIONS.find((o) => o.id === priority)?.title || '',
     };
   }, [audience, context, priority, productMap]);
+
+  const advance = (nextStep: number) => {
+    window.setTimeout(() => setStep(nextStep), 180);
+  };
 
   const resetAll = () => {
     setAudience('adult');
@@ -166,250 +181,238 @@ export default function LensFinderWizard() {
     setStep(1);
   };
 
+  const progressPercent = (step / STEP_LABELS.length) * 100;
+
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-20 space-y-8">
-      {/* Intro Header */}
-      <div className="text-center space-y-3 pt-2">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[var(--color-border)] text-primary text-xs font-bold uppercase tracking-wider shadow-xs">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-20 space-y-6">
+      {/* Minimal Visual Header */}
+      <div className="text-center space-y-2 pt-2">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[var(--color-border)] text-primary text-[11px] font-bold uppercase tracking-wider shadow-xs">
           <Sparkles className="w-3.5 h-3.5" />
-          Tìm Hiểu Nhu Cầu Của Bạn
+          Tìm Hiểu Nhu Cầu
         </span>
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-heading tracking-tight">
-          Chọn Giải Pháp Tròng Kính Phù Hợp
+        <h1 className="text-2xl sm:text-4xl font-black text-heading tracking-tight">
+          Chọn tròng kính theo lối sống của bạn
         </h1>
-        <p className="text-brand-muted text-sm sm:text-base max-w-xl mx-auto">
-          Chỉ 3 câu hỏi ngắn về thói quen sinh hoạt để gợi ý dòng tròng kính Rocky Lens phù hợp nhất với bạn.
-        </p>
       </div>
 
-      {/* 4-Step Progress Indicator */}
-      <div className="bg-white/95 rounded-2xl border border-slate-200/80 p-3 sm:p-4 shadow-xs">
+      {/* Slim Visual Progress Bar */}
+      <div className="space-y-2.5">
+        <div className="h-1.5 w-full rounded-full bg-slate-200/80 overflow-hidden">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-[var(--button-start)] to-[var(--button-middle)] transition-all duration-500 ease-out"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
         <div className="grid grid-cols-4 gap-2">
           {STEP_LABELS.map((label, idx) => {
             const stepNum = idx + 1;
-            const isCurrent = step === stepNum;
-            const isCompleted = step > stepNum;
             const canClick = stepNum <= step;
+            const isCurrent = step === stepNum;
+            const isDone = step > stepNum;
             return (
               <button
                 key={label}
                 type="button"
                 disabled={!canClick}
                 onClick={() => canClick && setStep(stepNum)}
-                className={`flex flex-col items-center gap-1.5 p-2 rounded-xl transition-all text-center ${
-                  canClick ? 'cursor-pointer' : 'cursor-default opacity-60'
-                } ${isCurrent ? 'bg-[var(--site-bg-middle)]' : ''}`}
+                className={`flex items-center justify-center gap-1.5 py-1 text-xs font-bold transition-colors ${
+                  canClick ? 'cursor-pointer' : 'cursor-default opacity-50'
+                } ${isCurrent ? 'text-[var(--button-middle)]' : isDone ? 'text-emerald-600' : 'text-slate-500'}`}
               >
                 <span
-                  className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black transition-all ${
+                  className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] font-black ${
                     isCurrent
-                      ? 'bg-[var(--button-middle)] text-white shadow-md scale-105'
-                      : isCompleted
+                      ? 'bg-[var(--button-middle)] text-white'
+                      : isDone
                         ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-100 text-slate-500'
+                        : 'bg-slate-200 text-slate-600'
                   }`}
                 >
-                  {isCompleted ? <Check className="w-4 h-4" /> : stepNum}
+                  {isDone ? <Check className="w-3 h-3" /> : stepNum}
                 </span>
-                <span
-                  className={`text-[11px] sm:text-xs font-bold leading-tight ${
-                    isCurrent ? 'text-heading' : 'text-slate-500'
-                  }`}
-                >
-                  {label}
-                </span>
+                <span className="hidden sm:inline">{label}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Active Step Panel */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-lg p-6 sm:p-10 space-y-7">
+      {/* Active Visual Step */}
+      <div className="bg-white/95 rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 space-y-6">
         {step === 1 && (
-          <StepOptionGrid
-            icon={<Users className="w-5 h-5 text-primary" />}
-            eyebrow="BƯỚC 1 / 3 • ĐỐI TƯỢNG SỬ DỤNG"
-            title="Bạn đang tìm tròng kính cho ai?"
+          <VisualOptionGrid
+            title="1. Bạn đang tìm kính cho ai?"
             options={AUDIENCE_OPTIONS}
             selected={audience}
             onSelect={(id) => {
               setAudience(id);
-              setStep(2);
+              advance(2);
             }}
           />
         )}
 
         {step === 2 && (
-          <StepOptionGrid
-            icon={<Sun className="w-5 h-5 text-primary" />}
-            eyebrow="BƯỚC 2 / 3 • HOÀN CẢNH SỬ DỤNG"
-            title="Bạn sử dụng kính trong hoàn cảnh nào nhiều nhất?"
+          <VisualOptionGrid
+            title="2. Bạn dùng kính trong hoàn cảnh nào nhiều nhất?"
             options={CONTEXT_OPTIONS}
             selected={context}
             onSelect={(id) => {
               setContext(id);
-              setStep(3);
+              advance(3);
             }}
           />
         )}
 
         {step === 3 && (
-          <StepOptionGrid
-            icon={<Shield className="w-5 h-5 text-primary" />}
-            eyebrow="BƯỚC 3 / 3 • TRẢI NGHIỆM ƯU TIÊN"
-            title="Điều gì quan trọng nhất với bạn khi đeo kính?"
+          <VisualOptionGrid
+            title="3. Trải nghiệm nào quan trọng nhất với bạn?"
             options={PRIORITY_OPTIONS}
             selected={priority}
             onSelect={(id) => {
               setPriority(id);
-              setStep(4);
+              advance(4);
             }}
           />
         )}
 
         {step === 4 && (
-          <div className="space-y-8">
-            <div className="text-center space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-                <Check className="w-3.5 h-3.5" />
-                Gợi Ý Dành Riêng Cho Bạn
+          <div className="space-y-6">
+            <div className="text-center space-y-1">
+              <div className="text-xs font-bold text-emerald-600 uppercase tracking-wider">
+                Kết quả gợi ý cho bạn
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-heading">
-                Giải pháp Rocky Lens phù hợp với nhu cầu của bạn
+                Giải pháp Rocky Lens phù hợp nhất
               </h2>
             </div>
 
-            {/* 3 Needs Summary Chips */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-[var(--site-bg-middle)]/70 border border-[var(--color-border)] space-y-1">
-                <div className="text-[11px] font-black text-primary uppercase tracking-wider">
-                  Đối tượng
+            {/* 3 Visual Selection Summary Chips */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {[
+                { label: 'Đối tượng', item: selectedAudience },
+                { label: 'Hoàn cảnh', item: selectedContext },
+                { label: 'Ưu tiên', item: selectedPriority },
+              ].map(({ label, item }) => (
+                <div
+                  key={label}
+                  className="flex items-center gap-3 p-2.5 rounded-2xl bg-[var(--site-bg-middle)]/70 border border-[var(--color-border)]"
+                >
+                  <img
+                    src={assetUrl(item.image)}
+                    alt={item.title}
+                    className="w-12 h-12 rounded-xl object-cover shrink-0 bg-white"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold text-primary uppercase tracking-wider">
+                      {label}
+                    </div>
+                    <div className="text-xs sm:text-sm font-bold text-heading truncate">
+                      {item.title}
+                    </div>
+                  </div>
                 </div>
-                <div className="text-sm font-bold text-heading">{result.audienceLabel}</div>
-              </div>
-              <div className="p-4 rounded-2xl bg-[var(--site-bg-middle)]/70 border border-[var(--color-border)] space-y-1">
-                <div className="text-[11px] font-black text-primary uppercase tracking-wider">
-                  Hoàn cảnh
+              ))}
+            </div>
+
+            {/* Hero Recommended Product */}
+            <div className="rounded-3xl overflow-hidden border border-[var(--button-middle)]/40 bg-gradient-to-br from-white to-[var(--site-bg-middle)]/60 shadow-md">
+              <div className="grid grid-cols-1 md:grid-cols-12 items-center">
+                <div className="md:col-span-6 h-56 sm:h-72 relative bg-slate-100 overflow-hidden">
+                  <img
+                    src={assetUrl(result.primary.image)}
+                    alt={result.primary.alt || result.primary.productName}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <div className="text-sm font-bold text-heading">{result.contextLabel}</div>
-              </div>
-              <div className="p-4 rounded-2xl bg-[var(--site-bg-middle)]/70 border border-[var(--color-border)] space-y-1">
-                <div className="text-[11px] font-black text-primary uppercase tracking-wider">
-                  Ưu tiên
+                <div className="md:col-span-6 p-6 sm:p-8 space-y-4">
+                  <div className="text-xs font-bold text-primary uppercase tracking-wider">
+                    {result.primary.subTag}
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-black text-heading leading-tight">
+                    {result.primary.productName}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {result.primary.desc}
+                  </p>
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
+                    <Link
+                      href={result.primary.link}
+                      className="button-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold"
+                    >
+                      <span>Xem chi tiết &amp; Giá</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      href="/lien-he/"
+                      className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-bold transition-colors"
+                    >
+                      <MapPin className="w-4 h-4 text-primary" />
+                      <span>Tìm đại lý</span>
+                    </Link>
+                  </div>
                 </div>
-                <div className="text-sm font-bold text-heading">{result.priorityLabel}</div>
               </div>
             </div>
 
-            {/* Primary & Secondary Real Rocky Lens Products */}
-            <div className="space-y-4">
-              <div className="rounded-3xl border-2 border-[var(--button-middle)] bg-gradient-to-br from-white to-[var(--site-bg-middle)]/60 p-5 sm:p-6 shadow-md">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                  <div className="md:col-span-5">
-                    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-sm">
-                      <img
-                        src={assetUrl(result.primary.image)}
-                        alt={result.primary.alt || result.primary.productName}
-                        className="w-full h-full object-cover"
-                      />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[var(--button-middle)] text-white text-[11px] font-bold shadow">
-                        Phù Hợp Nhất
-                      </span>
+            {result.secondary && (
+              <Link
+                href={result.secondary.link}
+                className="group rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[var(--button-middle)]/50 p-3.5 sm:p-4 flex items-center justify-between gap-4 transition-all"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <img
+                    src={assetUrl(result.secondary.image)}
+                    alt={result.secondary.productName}
+                    className="w-16 h-12 rounded-xl object-cover shrink-0 bg-white"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold text-primary uppercase tracking-wider">
+                      Gợi ý thêm
                     </div>
-                  </div>
-                  <div className="md:col-span-7 space-y-3">
-                    <div className="text-xs font-bold text-primary uppercase tracking-wider">
-                      {result.primary.subTag}
-                    </div>
-                    <h3 className="text-2xl font-black text-heading leading-tight">
-                      {result.primary.productName}
-                    </h3>
-                    <p className="text-sm text-slate-700 leading-relaxed">
-                      {result.primary.desc}
-                    </p>
-                    <div className="pt-2 flex flex-wrap items-center gap-3">
-                      <Link
-                        href={result.primary.link}
-                        className="button-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold"
-                      >
-                        <span>Xem chi tiết &amp; Bảng giá</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
-                      <Link
-                        href="/lien-he/"
-                        className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-bold transition-colors"
-                      >
-                        <MapPin className="w-4 h-4 text-primary" />
-                        <span>Tìm đại lý gần bạn</span>
-                      </Link>
+                    <div className="font-bold text-heading text-sm sm:text-base truncate">
+                      {result.secondary.productName}
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {result.secondary && (
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={assetUrl(result.secondary.image)}
-                      alt={result.secondary.productName}
-                      className="w-20 h-14 rounded-xl object-cover shrink-0 bg-white border border-slate-200"
-                    />
-                    <div>
-                      <div className="text-[11px] font-bold text-primary uppercase">
-                        Lựa chọn khác đáng cân nhắc
-                      </div>
-                      <div className="font-bold text-heading text-base">
-                        {result.secondary.productName}
-                      </div>
-                    </div>
-                  </div>
-                  <Link
-                    href={result.secondary.link}
-                    className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-300 hover:border-[var(--button-middle)] text-xs font-bold text-heading transition-colors"
-                  >
-                    <span>Xem sản phẩm</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              )}
-            </div>
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-primary shrink-0" />
+              </Link>
+            )}
           </div>
         )}
 
-        {/* Wizard Footer Navigation */}
-        <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        {/* Footer Navigation */}
+        <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
           {step > 1 ? (
             <button
               type="button"
               onClick={() => setStep((s) => Math.max(1, s - 1))}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Quay lại</span>
             </button>
           ) : (
-            <span className="text-xs text-slate-500">Chọn 1 phương án để tự động chuyển bước</span>
+            <span className="text-xs text-slate-400">Bấm trực tiếp vào ảnh để chọn</span>
           )}
 
           {step < 4 ? (
             <button
               type="button"
               onClick={() => setStep((s) => Math.min(4, s + 1))}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--button-middle)] hover:bg-[var(--button-end)] text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[var(--button-middle)] hover:bg-[var(--button-end)] text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
             >
-              <span>{step === 3 ? 'Xem gợi ý' : 'Tiếp tục'}</span>
+              <span>{step === 3 ? 'Xem gợi ý' : 'Tiếp theo'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
             <button
               type="button"
               onClick={resetAll}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>Làm lại khảo sát</span>
+              <span>Chọn lại</span>
             </button>
           )}
         </div>
@@ -418,30 +421,22 @@ export default function LensFinderWizard() {
   );
 }
 
-function StepOptionGrid<T extends string>({
-  icon,
-  eyebrow,
+function VisualOptionGrid<T extends string>({
   title,
   options,
   selected,
   onSelect,
 }: {
-  icon: React.ReactNode;
-  eyebrow: string;
   title: string;
   options: OptionCard<T>[];
   selected: T;
   onSelect: (id: T) => void;
 }) {
   return (
-    <div className="space-y-6">
-      <div className="space-y-1.5">
-        <div className="inline-flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-wider">
-          {icon}
-          <span>{eyebrow}</span>
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-heading tracking-tight">{title}</h2>
-      </div>
+    <div className="space-y-5">
+      <h2 className="text-xl sm:text-2xl font-black text-heading tracking-tight text-center">
+        {title}
+      </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {options.map((opt) => {
@@ -451,27 +446,32 @@ function StepOptionGrid<T extends string>({
               key={opt.id}
               type="button"
               onClick={() => onSelect(opt.id)}
-              className={`p-5 rounded-2xl border-2 text-left transition-all duration-200 cursor-pointer flex flex-col justify-between gap-2 group ${
+              className={`group rounded-2xl overflow-hidden text-left border-2 transition-all duration-200 cursor-pointer bg-white ${
                 isSelected
-                  ? 'border-[var(--button-middle)] bg-[var(--site-bg-middle)]/70 shadow-md'
-                  : 'border-slate-200 bg-white hover:border-[var(--button-start)] hover:-translate-y-0.5 hover:shadow-sm'
+                  ? 'border-[var(--button-middle)] shadow-lg ring-2 ring-[var(--button-start)]/30'
+                  : 'border-slate-200/90 hover:border-[var(--button-start)] hover:shadow-md hover:-translate-y-0.5'
               }`}
             >
-              <div className="flex items-start justify-between gap-3">
+              <div className="relative aspect-[16/9] w-full bg-slate-100 overflow-hidden">
+                <img
+                  src={assetUrl(opt.image)}
+                  alt={opt.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                {isSelected && (
+                  <span className="absolute top-3 right-3 w-7 h-7 rounded-full bg-[var(--button-middle)] text-white flex items-center justify-center shadow-md">
+                    <Check className="w-4 h-4 stroke-[3]" />
+                  </span>
+                )}
+              </div>
+              <div className="p-4 space-y-0.5">
                 <div className="text-base sm:text-lg font-extrabold text-heading leading-snug">
                   {opt.title}
                 </div>
-                <span
-                  className={`w-5 h-5 mt-0.5 shrink-0 rounded-full flex items-center justify-center border ${
-                    isSelected
-                      ? 'bg-[var(--button-middle)] border-[var(--button-middle)] text-white'
-                      : 'border-slate-300 group-hover:border-[var(--button-middle)]'
-                  }`}
-                >
-                  {isSelected && <Check className="w-3 h-3" />}
-                </span>
+                <p className="text-xs sm:text-sm text-brand-muted leading-snug">
+                  {opt.subtitle}
+                </p>
               </div>
-              <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">{opt.subtitle}</p>
             </button>
           );
         })}
