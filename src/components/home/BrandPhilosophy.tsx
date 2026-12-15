@@ -2,36 +2,71 @@
 
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
-import { Monitor, Sun, Eye, MoveHorizontal } from 'lucide-react';
+import { Monitor, Car, Sun, MoveHorizontal, Flashlight } from 'lucide-react';
 import homeContent from '@/../content/home_content.json';
 import { assetUrl } from '@/lib/utils';
 
-const PILLAR_ICONS = [Monitor, Sun, Eye];
+type DemoScene =
+  | {
+      id: string;
+      type: 'compare';
+      title: string;
+      icon: typeof Monitor;
+      image: string;
+      alt: string;
+      beforeLabel: string;
+      afterLabel: string;
+      beforeFilter: string;
+      productHref: string;
+      hint: string;
+    }
+  | {
+      id: string;
+      type: 'uv';
+      title: string;
+      icon: typeof Sun;
+      image: string;
+      alt: string;
+      productHref: string;
+      hint: string;
+    };
 
-const PILLAR_SCENES = [
+const DEMO_SCENES: DemoScene[] = [
   {
-    image: '/uploads/solutions/trong-kinh-do-hoa-designer-chuan-mau.webp',
+    id: 'screen',
+    type: 'compare',
+    title: 'Thiết bị số & Ánh sáng xanh',
+    icon: Monitor,
+    image: '/images/home/demo-screen-clear.jpg',
     alt: 'Mô phỏng trải nghiệm tròng kính thiết bị số và ánh sáng xanh Rocky Lens',
     beforeLabel: 'Chưa lọc',
     afterLabel: 'Rocky Lens',
-    beforeFilter: 'brightness(1.08) contrast(0.86) sepia(0.26) saturate(1.12)',
+    beforeFilter: 'brightness(1.06) contrast(0.86) sepia(0.28) saturate(1.12)',
     productHref: '/trong-kinh/rocky-156-bluecut-shmc/',
+    hint: 'Kéo thanh trượt trên ảnh để so sánh · Hình ảnh minh họa mô phỏng',
   },
   {
-    image: '/uploads/solutions/trong-kinh-lai-xe-ban-dem-driveshield.webp',
-    alt: 'Mô phỏng trải nghiệm tròng kính lái xe chống chói DriveShield Rocky Lens',
+    id: 'drive',
+    type: 'compare',
+    title: 'Lái xe đêm & Chống chói',
+    icon: Car,
+    image: '/images/home/demo-night-drive.jpg',
+    alt: 'Mô phỏng trải nghiệm tròng kính lái xe đêm chống chói DriveShield Rocky Lens',
     beforeLabel: 'Bị chói đèn',
     afterLabel: 'Rocky Lens',
-    beforeFilter: 'brightness(1.24) contrast(0.84) blur(1.4px)',
+    beforeFilter: 'brightness(1.26) contrast(0.82) blur(1.4px)',
     productHref: '/trong-kinh/rocky-driveshield-night-vision/',
+    hint: 'Kéo thanh trượt trên ảnh để so sánh · Hình ảnh minh họa mô phỏng',
   },
   {
-    image: '/uploads/solutions/trong-kinh-da-trong-xa-trung-gan.webp',
-    alt: 'Mô phỏng trải nghiệm tròng đa tròng nhìn xa trung gần Rocky Lens',
-    beforeLabel: 'Chuyển vùng mờ',
-    afterLabel: 'Rocky Lens',
-    beforeFilter: 'blur(2px) brightness(0.95)',
-    productHref: '/trong-kinh/rocky-freeform-progressive-hd/',
+    id: 'uv',
+    type: 'uv',
+    title: 'Đổi màu UV (Photochromic)',
+    icon: Sun,
+    image: '/images/home/demo-uv-photochromic.jpg',
+    alt: 'Mô phỏng tròng kính đổi màu quang học khi chiếu đèn UV',
+    productHref: '/trong-kinh/rocky-chameleon-photochromic/',
+    hint: 'Bấm vào ảnh hoặc nút Bật đèn UV để xem hiệu ứng đổi màu mô phỏng',
   },
 ];
 
@@ -40,9 +75,10 @@ export default function BrandPhilosophy() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [split, setSplit] = useState(48);
   const [isDragging, setIsDragging] = useState(false);
+  const [uvOn, setUvOn] = useState(false);
   const frameRef = useRef<HTMLDivElement | null>(null);
 
-  const scene = PILLAR_SCENES[activeIdx] || PILLAR_SCENES[0];
+  const scene = DEMO_SCENES[activeIdx] || DEMO_SCENES[0];
 
   const updateSplitFromClientX = (clientX: number) => {
     const el = frameRef.current;
@@ -56,82 +92,131 @@ export default function BrandPhilosophy() {
     <section id="triet-ly" className="relative py-16 sm:py-20 px-6 bg-transparent overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Column: Interactive Before / After Comparison Slider */}
+          {/* Left Column: Interactive Compare Slider OR Click-to-Shine UV Lamp */}
           <div className="lg:col-span-5 order-2 lg:order-1 space-y-2.5">
-            <div
-              ref={frameRef}
-              onPointerDown={(e) => {
-                setIsDragging(true);
-                e.currentTarget.setPointerCapture(e.pointerId);
-                updateSplitFromClientX(e.clientX);
-              }}
-              onPointerMove={(e) => {
-                if (!isDragging) return;
-                updateSplitFromClientX(e.clientX);
-              }}
-              onPointerUp={() => setIsDragging(false)}
-              onPointerCancel={() => setIsDragging(false)}
-              className="relative aspect-[4/3] sm:aspect-[16/11] w-full rounded-3xl overflow-hidden shadow-md bg-slate-100 select-none touch-none cursor-ew-resize"
-            >
-              {/* AFTER Layer (Crisp Rocky Lens Clarity) */}
-              <img
-                src={assetUrl(scene.image)}
-                alt={scene.alt}
-                draggable={false}
-                className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300"
-              />
-
-              {/* BEFORE Layer (Clipped by Split Position) */}
+            {scene.type === 'compare' ? (
               <div
-                className="absolute inset-0 overflow-hidden"
-                style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
+                ref={frameRef}
+                onPointerDown={(e) => {
+                  setIsDragging(true);
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  updateSplitFromClientX(e.clientX);
+                }}
+                onPointerMove={(e) => {
+                  if (!isDragging) return;
+                  updateSplitFromClientX(e.clientX);
+                }}
+                onPointerUp={() => setIsDragging(false)}
+                onPointerCancel={() => setIsDragging(false)}
+                className="relative aspect-[3/2] w-full rounded-3xl overflow-hidden shadow-md bg-slate-100 select-none touch-none cursor-ew-resize"
               >
                 <img
                   src={assetUrl(scene.image)}
-                  alt=""
-                  aria-hidden="true"
+                  alt={scene.alt}
                   draggable={false}
-                  style={{ filter: scene.beforeFilter }}
                   className="absolute inset-0 w-full h-full object-cover object-center"
                 />
-              </div>
 
-              {/* Divider Hairline & Handle */}
+                <div
+                  className="absolute inset-0 overflow-hidden"
+                  style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
+                >
+                  <img
+                    src={assetUrl(scene.image)}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    style={{ filter: scene.beforeFilter }}
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                  />
+                </div>
+
+                <div
+                  className="absolute inset-y-0 w-0.5 bg-white/95 shadow-[0_0_10px_rgba(15,23,42,0.45)] pointer-events-none"
+                  style={{ left: `${split}%` }}
+                >
+                  <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-[var(--button-middle)] shadow-lg ring-2 ring-white/70 flex items-center justify-center">
+                    <MoveHorizontal className="w-4 h-4" />
+                  </div>
+                </div>
+
+                <span className="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/65 backdrop-blur-sm text-white text-[11px] font-semibold">
+                  {scene.beforeLabel}
+                </span>
+                <span className="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[var(--button-middle)]/90 backdrop-blur-sm text-white text-[11px] font-semibold">
+                  {scene.afterLabel}
+                </span>
+
+                <input
+                  type="range"
+                  min={8}
+                  max={92}
+                  value={Math.round(split)}
+                  onChange={(e) => setSplit(Number(e.target.value))}
+                  aria-label="Kéo để so sánh trước và sau khi đeo tròng Rocky Lens"
+                  className="sr-only"
+                />
+              </div>
+            ) : (
               <div
-                className="absolute inset-y-0 w-0.5 bg-white/95 shadow-[0_0_10px_rgba(15,23,42,0.45)] pointer-events-none"
-                style={{ left: `${split}%` }}
+                role="button"
+                tabIndex={0}
+                onClick={() => setUvOn((v) => !v)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setUvOn((v) => !v);
+                  }
+                }}
+                aria-label={uvOn ? 'Tắt đèn UV' : 'Bật đèn UV chiếu lên tròng kính'}
+                className="relative aspect-[3/2] w-full rounded-3xl overflow-hidden shadow-md bg-slate-100 select-none cursor-pointer group"
               >
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-[var(--button-middle)] shadow-lg ring-2 ring-white/70 flex items-center justify-center">
-                  <MoveHorizontal className="w-4 h-4" />
+                {/* Base Studio Glasses Image smoothly darkening under UV */}
+                <img
+                  src={assetUrl(scene.image)}
+                  alt={scene.alt}
+                  draggable={false}
+                  style={{
+                    filter: uvOn
+                      ? 'brightness(0.58) contrast(1.18) saturate(0.85)'
+                      : 'brightness(1) contrast(1) saturate(1)',
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out"
+                />
+
+                {/* Soft Violet UV Light Beam from Top-Left */}
+                <div
+                  className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                    uvOn ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 75% 70% at 22% 18%, rgba(168, 85, 247, 0.50) 0%, rgba(124, 58, 237, 0.22) 38%, rgba(15, 23, 42, 0.28) 100%)',
+                  }}
+                />
+
+                {/* Interactive Status & Toggle Button */}
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-bold text-slate-700 shadow-xs">
+                  {uvOn ? 'Chiếu đèn UV · Đang sậm màu' : 'Trong nhà · Trong suốt'}
+                </div>
+
+                <div
+                  className={`absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold shadow-lg transition-all duration-300 ${
+                    uvOn
+                      ? 'bg-violet-600 text-white ring-2 ring-violet-300/70'
+                      : 'bg-slate-900/90 text-white group-hover:bg-violet-700'
+                  }`}
+                >
+                  <Flashlight className="w-3.5 h-3.5" />
+                  <span>{uvOn ? 'Tắt đèn UV' : 'Bật đèn UV'}</span>
                 </div>
               </div>
+            )}
 
-              {/* Minimal Corner Labels */}
-              <span className="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/65 backdrop-blur-sm text-white text-[11px] font-semibold">
-                {scene.beforeLabel}
-              </span>
-              <span className="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[var(--button-middle)]/90 backdrop-blur-sm text-white text-[11px] font-semibold">
-                {scene.afterLabel}
-              </span>
-
-              {/* Keyboard-accessible range control */}
-              <input
-                type="range"
-                min={8}
-                max={92}
-                value={Math.round(split)}
-                onChange={(e) => setSplit(Number(e.target.value))}
-                aria-label="Kéo để so sánh trước và sau khi đeo tròng Rocky Lens"
-                className="sr-only"
-              />
-            </div>
-
-            <p className="text-center text-[11px] text-slate-400">
-              Kéo thanh trượt trên ảnh để so sánh · Hình ảnh minh họa mô phỏng
-            </p>
+            <p className="text-center text-[11px] text-slate-400">{scene.hint}</p>
           </div>
 
-          {/* Right Column: Minimalist Heading & Interactive Need Cards */}
+          {/* Right Column: Minimalist Heading & Click-Only Need Cards */}
           <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-heading tracking-tight leading-[1.16]">
               {philosophy.title} <br className="hidden sm:inline" />
@@ -140,17 +225,19 @@ export default function BrandPhilosophy() {
               </span>
             </h2>
 
-            {/* 3 Interactive Need Cards (Hover / Click switches left comparison) */}
+            {/* 3 Click-Only Interactive Need Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              {philosophy.pillars.map((pillar, idx) => {
-                const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+              {DEMO_SCENES.map((item, idx) => {
+                const Icon = item.icon;
                 const isActive = activeIdx === idx;
                 return (
                   <button
-                    key={pillar.title}
+                    key={item.id}
                     type="button"
-                    onClick={() => setActiveIdx(idx)}
-                    onMouseEnter={() => setActiveIdx(idx)}
+                    onClick={() => {
+                      setActiveIdx(idx);
+                      if (item.type !== 'uv') setUvOn(false);
+                    }}
                     className={`p-5 rounded-2xl text-left transition-all duration-200 cursor-pointer border-2 ${
                       isActive
                         ? 'border-[var(--button-middle)] bg-[var(--site-bg-middle)]/70 shadow-sm -translate-y-0.5'
@@ -163,7 +250,7 @@ export default function BrandPhilosophy() {
                       }`}
                     />
                     <div className="text-sm sm:text-base font-bold text-heading leading-snug">
-                      {pillar.title}
+                      {item.title}
                     </div>
                   </button>
                 );
