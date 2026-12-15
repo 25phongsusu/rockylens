@@ -210,7 +210,13 @@ export default function BrandPhilosophy() {
                   style={{ left: `${split}%` }}
                 >
                   <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-[var(--button-middle)] shadow-lg ring-2 ring-white/70 flex items-center justify-center">
-                    <MoveHorizontal className="w-4 h-4" />
+                    {!isDragging && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full ring-2 ring-[var(--button-middle)]/65 rocky-breathe-ring pointer-events-none"
+                      />
+                    )}
+                    <MoveHorizontal className={`w-4 h-4 ${isDragging ? '' : 'rocky-nudge-x'}`} />
                   </div>
                 </div>
 
@@ -388,6 +394,12 @@ export default function BrandPhilosophy() {
                       : 'bg-slate-900/90 text-white group-hover:bg-violet-700'
                   }`}
                 >
+                  {!uvOn && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full ring-2 ring-violet-400/70 rocky-breathe-ring pointer-events-none"
+                    />
+                  )}
                   <Flashlight className="w-3.5 h-3.5" />
                   <span>{uvOn ? 'Tắt đèn UV' : 'Bật đèn UV'}</span>
                 </div>
@@ -419,10 +431,11 @@ export default function BrandPhilosophy() {
                       setActiveIdx(idx);
                       if (item.type !== 'uv') resetUv();
                     }}
+                    style={isActive ? undefined : { animationDelay: `${idx * 700}ms` }}
                     className={`p-5 rounded-2xl text-left transition-all duration-200 cursor-pointer border-2 ${
                       isActive
                         ? 'border-[var(--button-middle)] bg-[var(--site-bg-middle)]/70 shadow-sm -translate-y-0.5'
-                        : 'border-slate-200/80 bg-white hover:border-[var(--button-start)]/60 hover:shadow-xs'
+                        : 'border-slate-200/80 bg-white rocky-card-breathe hover:border-[var(--button-start)]/60 hover:shadow-xs'
                     }`}
                   >
                     <Icon
