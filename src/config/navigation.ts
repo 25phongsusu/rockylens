@@ -71,18 +71,6 @@ export const mainNavigation: NavItem[] = [
   {
     title: 'Kiến thức',
     href: '/blog/',
-    children: [
-      {
-        title: 'Blog & Cẩm nang',
-        href: '/blog/',
-        description: 'Kiến thức chọn tròng & bảo vệ thị lực',
-      },
-      {
-        title: 'Sự kiện & Hoạt động',
-        href: '/su-kien/',
-        description: 'Hội nghị nhãn khoa VOS & đối tác toàn quốc',
-      },
-    ],
   },
   {
     title: 'Về Rocky',
@@ -92,6 +80,11 @@ export const mainNavigation: NavItem[] = [
         title: 'Về chúng tôi',
         href: '/ve-chung-toi/',
         description: 'Hành trình thương hiệu Rocky Canada Opticians',
+      },
+      {
+        title: 'Sự kiện & Hoạt động',
+        href: '/su-kien/',
+        description: 'Hội nghị nhãn khoa VOS & đối tác toàn quốc',
       },
       {
         title: 'Hợp tác đối tác',
