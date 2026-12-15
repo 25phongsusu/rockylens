@@ -12,6 +12,7 @@ export default function PartnerSection() {
       className="relative py-8 sm:py-10 w-full text-white overflow-hidden"
       style={{ background: 'var(--gradient-b2b)' }}
     >
+      <div className="cta-shimmer-beam" aria-hidden="true" />
       <div className="absolute -right-16 -top-16 w-72 h-72 bg-[var(--button-start)]/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -43,7 +44,7 @@ export default function PartnerSection() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/danh-cho-doi-tac/"
-              className="group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[var(--b2b-end)] font-bold text-xs sm:text-sm hover:bg-cyan-50 hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all shadow-sm"
+              className="cta-soft-pulse group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[var(--b2b-end)] font-bold text-xs sm:text-sm hover:bg-cyan-50 hover:scale-[1.03] active:scale-95 transition-all"
             >
               <span>Đăng ký hợp tác</span>
               <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
