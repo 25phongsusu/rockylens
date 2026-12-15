@@ -242,13 +242,37 @@ export default function CongNghePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
         {/* 2. FOUR CORE TECHNOLOGIES (HOW IT WORKS -> BENEFIT -> PRODUCT) */}
         <section id="tru-cot-cong-nghe" className="space-y-8 scroll-mt-24">
-          <div className="text-center max-w-3xl mx-auto space-y-2">
-            <h2 className="text-2xl sm:text-4xl font-black text-heading tracking-tight">
-              4 nền tảng công nghệ dễ hiểu
-            </h2>
-            <p className="text-brand-muted text-sm leading-relaxed">
-              Mỗi công nghệ trả lời rõ 3 điều: hoạt động thế nào, mang lại lợi ích gì khi đeo kính và ứng dụng ở dòng sản phẩm nào. Hệ thống quản lý chất lượng tuân thủ tiêu chuẩn <strong>ISO 13485:2016</strong> đối với thiết bị y tế (áp dụng cho phạm vi phân phối &amp; kiểm soát chất lượng được chứng nhận).
-            </p>
+          <div className="max-w-4xl mx-auto space-y-5">
+            <div className="text-center space-y-3">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold uppercase tracking-widest border border-sky-200/80">
+                ROCKY LENS TECHNOLOGY
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-black text-heading tracking-tight uppercase">
+                4 nền tảng công nghệ cốt lõi
+              </h2>
+              <p className="text-brand-muted text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                Khám phá cách mỗi công nghệ hoạt động, lợi ích mang lại khi đeo kính và các dòng sản phẩm được ứng dụng tại Rocky Lens.
+              </p>
+            </div>
+
+            <div className="pt-5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4 text-left max-w-3xl mx-auto">
+              <div>
+                <div className="text-sm sm:text-base font-bold text-heading">01. Công nghệ quang học</div>
+                <div className="text-xs sm:text-sm text-brand-muted">Tối ưu chất lượng hình ảnh.</div>
+              </div>
+              <div>
+                <div className="text-sm sm:text-base font-bold text-heading">02. Công nghệ lớp phủ</div>
+                <div className="text-xs sm:text-sm text-brand-muted">Tăng cường khả năng bảo vệ bề mặt.</div>
+              </div>
+              <div>
+                <div className="text-sm sm:text-base font-bold text-heading">03. Công nghệ vật liệu</div>
+                <div className="text-xs sm:text-sm text-brand-muted">Đáp ứng nhu cầu sử dụng đa dạng.</div>
+              </div>
+              <div>
+                <div className="text-sm sm:text-base font-bold text-heading">04. Công nghệ gia công</div>
+                <div className="text-xs sm:text-sm text-brand-muted">Tối ưu độ chính xác của tròng kính.</div>
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -308,6 +332,9 @@ export default function CongNghePage() {
               </div>
             ))}
           </div>
+          <p className="text-center text-xs text-slate-500 max-w-2xl mx-auto">
+            Hệ thống quản lý chất lượng tuân thủ tiêu chuẩn <strong>ISO 13485:2016</strong> đối với thiết bị y tế (áp dụng cho phạm vi phân phối &amp; kiểm soát chất lượng được chứng nhận).
+          </p>
         </section>
 
         {/* 3. DEDICATED FREEFORM 4K SPOTLIGHT */}
