@@ -4,11 +4,11 @@ import { constructMetadata } from '@/lib/seo/metadata';
 import HeroSection from '@/components/home/HeroSection';
 import BrandPhilosophy from '@/components/home/BrandPhilosophy';
 import ProductCategories from '@/components/home/ProductCategories';
-import TechnologyHighlights from '@/components/home/TechnologyHighlights';
 import WhyRockySection from '@/components/home/WhyRockySection';
 import PartnerSection from '@/components/home/PartnerSection';
 import SeoGeoModeOverlay from '@/components/home/SeoGeoModeOverlay';
 import BlogSection from '@/components/home/BlogSection';
+import ScrollRevealSection from '@/components/shared/ScrollRevealSection';
 
 export const metadata: Metadata = constructMetadata({
   title: 'Tròng Kính Chuẩn Canada • Giải Pháp Thị Lực Toàn Diện',
@@ -36,23 +36,30 @@ export default function HomePage() {
       {/* SECTION 1 — BRAND HERO */}
       <HeroSection />
 
-      {/* SECTION 2 — WHY ROCKY & BẰNG KHEN / CHỨNG NHẬN */}
-      <WhyRockySection />
+      {/* SECTION 2 — WHY ROCKY, CERTIFICATE SLIDER & HỢP TÁC ĐỐI TÁC */}
+      <ScrollRevealSection>
+        <WhyRockySection />
+      </ScrollRevealSection>
 
       {/* SECTION 3 — BRAND PHILOSOPHY (HIỂU TỪNG NHU CẦU) */}
-      <BrandPhilosophy />
+      <ScrollRevealSection>
+        <BrandPhilosophy />
+      </ScrollRevealSection>
 
-      {/* SECTION 4 — TECHNOLOGY & QUALITY */}
-      <TechnologyHighlights />
+      {/* SECTION 4 — EXPLORE ROCKY LENSES (SẢN PHẨM TRÒNG KÍNH) */}
+      <ScrollRevealSection>
+        <ProductCategories />
+      </ScrollRevealSection>
 
-      {/* SECTION 5 — EXPLORE ROCKY LENSES (SẢN PHẨM TRÒNG KÍNH) */}
-      <ProductCategories />
+      {/* SECTION 5 — BLOG & CUSTOMER INSIGHTS */}
+      <ScrollRevealSection>
+        <BlogSection />
+      </ScrollRevealSection>
 
-      {/* SECTION 6 — BLOG & CUSTOMER INSIGHTS */}
-      <BlogSection />
-
-      {/* SECTION 7 — PARTNER WITH ROCKY */}
-      <PartnerSection />
+      {/* SECTION 6 — PARTNER WITH ROCKY (COMPACT 1-ROW CTA) */}
+      <ScrollRevealSection>
+        <PartnerSection />
+      </ScrollRevealSection>
 
       {/* HOME-ONLY SEO / GEO VISUAL AUDIT MODE */}
       <SeoGeoModeOverlay />

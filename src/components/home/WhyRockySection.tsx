@@ -2,49 +2,46 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, ZoomIn, Handshake } from 'lucide-react';
 import homeContent from '@/../content/home_content.json';
 import { assetUrl } from '@/lib/utils';
 
 const allCerts = [
-  { src: '/images/bangkhen/11.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Thao Nguyen)' },
-  { src: '/images/bangkhen/12.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Ha Vu)' },
-  { src: '/images/bangkhen/13.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Tan Dang)' },
-  { src: '/images/bangkhen/14.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Tiep Truong)' },
-  { src: '/images/bangkhen/15.webp', title: 'Georgian College of Applied Arts and Technology - Bằng tốt nghiệp Optician Canada' },
-  { src: '/images/bangkhen/16.webp', title: 'National Association of Canadian Optician Regulators (NACOR Certificate)' },
-  { src: '/images/bangkhen/1.webp', title: 'Giấy chứng nhận ISO 13485:2016 - Hệ thống quản lý chất lượng thiết bị y tế quốc tế' },
-  { src: '/images/bangkhen/2.webp', title: 'Diễn đàn hợp tác kinh tế Việt Nam - Asia 2024: Thương hiệu uy tín hội nhập Châu Á' },
-  { src: '/images/bangkhen/3.webp', title: 'Chứng nhận Sản phẩm & Dịch vụ chất lượng Châu Á 2024 (Asia Quality Products & Services)' },
-  { src: '/images/bangkhen/4.webp', title: 'The Best of Vietnam 2024 - Top 20 Sản phẩm dịch vụ chất lượng tốt nhất Việt Nam' },
-  { src: '/images/bangkhen/31.webp', title: 'Giấy khen Hội cứu trợ trẻ em tàn tật Việt Nam - Tích cực vì sức khỏe thị lực trẻ em' },
-  { src: '/images/bangkhen/32.webp', title: 'Giấy khen Hội nạn nhân chất độc da cam / Dioxin Việt Nam - Hoạt động thiện nguyện' },
+  { src: '/images/bangkhen/11.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Thao Nguyen)', groupIdx: 0 },
+  { src: '/images/bangkhen/12.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Ha Vu)', groupIdx: 0 },
+  { src: '/images/bangkhen/13.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Tan Dang)', groupIdx: 0 },
+  { src: '/images/bangkhen/14.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Tiep Truong)', groupIdx: 0 },
+  { src: '/images/bangkhen/15.webp', title: 'Georgian College of Applied Arts and Technology - Bằng tốt nghiệp Optician Canada', groupIdx: 0 },
+  { src: '/images/bangkhen/16.webp', title: 'National Association of Canadian Optician Regulators (NACOR Certificate)', groupIdx: 0 },
+  { src: '/images/bangkhen/1.webp', title: 'Giấy chứng nhận ISO 13485:2016 - Hệ thống quản lý chất lượng thiết bị y tế quốc tế', groupIdx: 1 },
+  { src: '/images/bangkhen/2.webp', title: 'Diễn đàn hợp tác kinh tế Việt Nam - Asia 2024: Thương hiệu uy tín hội nhập Châu Á', groupIdx: 1 },
+  { src: '/images/bangkhen/3.webp', title: 'Chứng nhận Sản phẩm & Dịch vụ chất lượng Châu Á 2024 (Asia Quality Products & Services)', groupIdx: 1 },
+  { src: '/images/bangkhen/4.webp', title: 'The Best of Vietnam 2024 - Top 20 Sản phẩm dịch vụ chất lượng tốt nhất Việt Nam', groupIdx: 1 },
+  { src: '/images/bangkhen/31.webp', title: 'Giấy khen Hội cứu trợ trẻ em tàn tật Việt Nam - Tích cực vì sức khỏe thị lực trẻ em', groupIdx: 2 },
+  { src: '/images/bangkhen/32.webp', title: 'Giấy khen Hội nạn nhân chất độc da cam / Dioxin Việt Nam - Hoạt động thiện nguyện', groupIdx: 2 },
 ];
 
-const CERT_GROUPS = [
+const CERT_PILLS = [
+  { label: 'Chứng chỉ Canada', startIndex: 0, groupIdx: 0 },
+  { label: 'Tiêu chuẩn & Giải thưởng', startIndex: 6, groupIdx: 1 },
+  { label: 'Hoạt động cộng đồng', startIndex: 10, groupIdx: 2 },
+];
+
+const partnerCollaborations = [
   {
-    start: 0,
-    end: 6,
-    caption: 'Đội ngũ nhân sự tốt nghiệp và có chứng chỉ hành nghề tại Canada (Bấm vào để xem lớn)',
-    gridClass: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3',
-    aspectClass: 'aspect-[3/4]',
-    sizes: '(max-width: 768px) 50vw, 16vw',
+    src: '/images/company/partner-satisloh-canrx-2026.webp',
+    tag: 'Wetzlar, Germany',
+    title: 'Hợp tác công nghệ CanRx cùng Satisloh',
   },
   {
-    start: 6,
-    end: 10,
-    caption: 'Sản phẩm đạt Tiêu chuẩn quốc tế và vinh dự đạt giải thưởng chất lượng châu Á',
-    gridClass: 'grid-cols-2 sm:grid-cols-4 gap-4',
-    aspectClass: 'aspect-[3/4]',
-    sizes: '(max-width: 768px) 50vw, 25vw',
+    src: '/images/company/partner-ioves-2026.webp',
+    tag: 'TP.HCM • Italy',
+    title: 'Hợp tác chiến lược cùng IOVES Italy',
   },
   {
-    start: 10,
-    end: 12,
-    caption: 'Tích cực tham gia hoạt động vì cộng đồng',
-    gridClass: 'grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto',
-    aspectClass: 'aspect-[4/3]',
-    sizes: '(max-width: 768px) 100vw, 50vw',
+    src: '/images/events/vos-2026-da-nang-1.webp',
+    tag: 'VOS 2026 • Đà Nẵng',
+    title: 'Đồng hành cùng Bác sĩ & Đối tác toàn quốc',
   },
 ];
 
@@ -61,33 +58,59 @@ const partnerLogos = [
   { src: '/uploads/partners/partner_10.webp', alt: 'Đối tác Nhãn Khoa Đối Tác' },
 ];
 
+type LightboxState = {
+  items: { src: string; title: string }[];
+  index: number;
+} | null;
+
 export default function WhyRockySection() {
-  const [selectedCertIndex, setSelectedCertIndex] = useState<number | null>(null);
+  const [certSlide, setCertSlide] = useState(0);
+  const [isSliderHovered, setIsSliderHovered] = useState(false);
+  const [lightbox, setLightbox] = useState<LightboxState>(null);
   const { whyRocky } = homeContent;
 
-  const stepCert = (delta: number, e?: React.MouseEvent) => {
+  const activeCert = allCerts[certSlide];
+
+  const stepCertSlide = (delta: number) => {
+    setCertSlide((prev) => (prev + delta + allCerts.length) % allCerts.length);
+  };
+
+  useEffect(() => {
+    if (isSliderHovered || lightbox !== null) return;
+    const timer = window.setInterval(() => {
+      setCertSlide((prev) => (prev + 1) % allCerts.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [isSliderHovered, lightbox]);
+
+  const stepLightbox = (delta: number, e?: React.MouseEvent) => {
     e?.stopPropagation();
-    setSelectedCertIndex((prev) =>
-      prev === null ? null : (prev + delta + allCerts.length) % allCerts.length
+    setLightbox((prev) =>
+      prev === null
+        ? null
+        : {
+            ...prev,
+            index: (prev.index + delta + prev.items.length) % prev.items.length,
+          }
     );
   };
 
   useEffect(() => {
-    if (selectedCertIndex === null) return;
+    if (lightbox === null) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedCertIndex(null);
-      if (e.key === 'ArrowLeft') stepCert(-1);
-      if (e.key === 'ArrowRight') stepCert(1);
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedCertIndex]);
+  }, [lightbox]);
 
   return (
     <section id="vi-sao-rocky" className="relative py-20 px-6 bg-transparent overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-16 relative z-10">
-        {/* Part A: Brand Story & Certificates */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* Part A: Brand Story & Single-Image Certificate Slider */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div data-seo-geo="geo-entity-block" className="lg:col-span-5 space-y-6">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-heading tracking-tight">
               {whyRocky.title}
@@ -97,60 +120,158 @@ export default function WhyRockySection() {
                 <p key={idx}>{p}</p>
               ))}
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              {whyRocky.values.map((val, idx) => (
-                <div key={idx} className="p-4 rounded-2xl card-surface flex items-center gap-3 shadow-xs">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--button-middle)] shrink-0" />
-                  <span className="text-sm font-bold text-heading">{val}</span>
-                </div>
-              ))}
-            </div>
           </div>
 
-          <div data-seo-geo="geo-eeat-certs" className="lg:col-span-7 space-y-8">
-            {CERT_GROUPS.map((group) => (
-              <div key={group.caption} className="space-y-3">
-                <div className={`grid ${group.gridClass}`}>
-                  {allCerts.slice(group.start, group.end).map((cert, idx) => (
+          <div
+            data-seo-geo="geo-eeat-certs"
+            className="lg:col-span-7 space-y-4"
+            onMouseEnter={() => setIsSliderHovered(true)}
+            onMouseLeave={() => setIsSliderHovered(false)}
+          >
+            {/* Quick-Jump Group Pills */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {CERT_PILLS.map((pill) => {
+                  const isActive = activeCert.groupIdx === pill.groupIdx;
+                  return (
+                    <button
+                      key={pill.label}
+                      type="button"
+                      onClick={() => setCertSlide(pill.startIndex)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+                        isActive
+                          ? 'bg-[var(--button-middle)] text-white border-transparent shadow-sm'
+                          : 'bg-white/90 text-slate-700 border-slate-200 hover:border-[var(--button-middle)]/50 hover:text-[var(--button-middle)]'
+                      }`}
+                    >
+                      {pill.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="text-xs font-bold text-brand-muted px-3 py-1 rounded-full bg-white/80 border border-slate-200">
+                {certSlide + 1} / {allCerts.length}
+              </span>
+            </div>
+
+            {/* Single-Image Certificate Slider Frame */}
+            <div className="relative rounded-3xl bg-white/95 border border-slate-200/80 shadow-md p-4 sm:p-6">
+              <div className="relative h-[340px] sm:h-[400px] w-full rounded-2xl bg-slate-50/80 overflow-hidden flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={() => setLightbox({ items: allCerts, index: certSlide })}
+                  aria-label={`Xem phóng to ${activeCert.title}`}
+                  className="relative w-full h-full group cursor-pointer focus:outline-none"
+                >
+                  <Image
+                    src={assetUrl(activeCert.src)}
+                    alt={activeCert.title}
+                    fill
+                    className="object-contain p-2 sm:p-4 transition-transform duration-500 group-hover:scale-[1.03]"
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                  />
+                  <div className="absolute inset-0 bg-[var(--b2b-end)]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-2xl pointer-events-none">
+                    <div className="px-4 py-2 rounded-full bg-white/95 text-primary flex items-center gap-2 shadow-md text-xs font-bold">
+                      <ZoomIn className="w-4 h-4 text-primary" />
+                      <span>Bấm để phóng to</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => stepCertSlide(-1)}
+                  aria-label="Chứng nhận trước"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-[var(--button-middle)] text-slate-800 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-all cursor-pointer z-10"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => stepCertSlide(1)}
+                  aria-label="Chứng nhận tiếp theo"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-[var(--button-middle)] text-slate-800 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-all cursor-pointer z-10"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Caption & Indicator Dots */}
+              <div className="mt-4 text-center space-y-3">
+                <p className="text-sm font-bold text-heading min-h-[2.5rem] flex items-center justify-center px-2">
+                  {activeCert.title}
+                </p>
+                <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                  {allCerts.map((cert, idx) => (
                     <button
                       key={cert.src}
                       type="button"
-                      onClick={() => setSelectedCertIndex(group.start + idx)}
-                      aria-label={`Xem phóng to ${cert.title}`}
-                      className={`rounded-2xl shadow-xs ${group.aspectClass} w-full overflow-hidden group relative cursor-pointer hover:shadow-md transition-all duration-300 bg-slate-100 text-left`}
-                    >
-                      <Image
-                        src={assetUrl(cert.src)}
-                        alt={cert.title}
-                        fill
-                        className="object-cover rounded-xl group-hover:scale-105 transition-transform duration-300"
-                        sizes={group.sizes}
-                      />
-                      <div className="absolute inset-0 bg-[var(--b2b-end)]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-2xl pointer-events-none">
-                        <div className="w-9 h-9 rounded-full bg-white/95 text-primary flex items-center justify-center shadow-md transform scale-90 group-hover:scale-100 transition-transform">
-                          <ZoomIn className="w-5 h-5 text-primary" />
-                        </div>
-                      </div>
-                    </button>
+                      onClick={() => setCertSlide(idx)}
+                      aria-label={`Chứng nhận ${idx + 1}`}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        idx === certSlide
+                          ? 'w-6 bg-[var(--button-middle)]'
+                          : 'w-2 bg-slate-300 hover:bg-slate-400'
+                      }`}
+                    />
                   ))}
                 </div>
-                <p className="text-center text-sm font-bold text-heading">{group.caption}</p>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Part B: Dấu Ấn Hợp Tác */}
+        <div className="pt-8 space-y-5">
+          <div className="flex items-center gap-2 text-center sm:text-left">
+            <Handshake className="w-5 h-5 text-primary shrink-0" />
+            <h3 className="text-2xl sm:text-3xl font-black text-heading tracking-tight">
+              Dấu ấn hợp tác
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {partnerCollaborations.map((item, idx) => (
+              <button
+                key={item.src}
+                type="button"
+                onClick={() =>
+                  setLightbox({
+                    items: partnerCollaborations.map((c) => ({ src: c.src, title: c.title })),
+                    index: idx,
+                  })
+                }
+                className="group relative rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-xs hover:shadow-lg transition-all duration-300 text-left cursor-pointer"
+              >
+                <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                  <Image
+                    src={assetUrl(item.src)}
+                    alt={item.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-bold text-[var(--color-heading)] shadow-xs">
+                    {item.tag}
+                  </span>
+                </div>
+                <div className="p-3.5 sm:p-4 bg-white">
+                  <p className="text-xs sm:text-sm font-bold text-heading leading-snug line-clamp-2">
+                    {item.title}
+                  </p>
+                </div>
+              </button>
             ))}
           </div>
         </div>
 
-        {/* Part B: Đối tác của chúng tôi */}
-        <div className="pt-12 space-y-6">
-          <div className="text-center space-y-2">
-            <h3 className="text-2xl sm:text-3xl font-black text-heading tracking-tight">
-              Đối tác của chúng tôi
-            </h3>
-            <p className="text-brand-muted text-sm max-w-xl mx-auto">
-              Đồng hành cùng hệ thống các chuỗi mắt kính và phòng khám khúc xạ uy tín trên toàn quốc
-            </p>
-          </div>
+        {/* Part C: Đối tác của chúng tôi (Logos Marquee) */}
+        <div className="pt-4 space-y-4">
+          <h3 className="text-center text-2xl sm:text-3xl font-black text-heading tracking-tight">
+            Đối tác của chúng tôi
+          </h3>
 
           <div className="relative w-full overflow-hidden py-6 sm:py-8">
             <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-36 bg-gradient-to-r from-[var(--site-bg-start)] to-transparent z-10" />
@@ -181,17 +302,17 @@ export default function WhyRockySection() {
       </div>
 
       {/* Interactive Lightbox Modal */}
-      {selectedCertIndex !== null && (
+      {lightbox !== null && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={allCerts[selectedCertIndex].title}
+          aria-label={lightbox.items[lightbox.index].title}
           className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-          onClick={() => setSelectedCertIndex(null)}
+          onClick={() => setLightbox(null)}
         >
           <button
             type="button"
-            onClick={() => setSelectedCertIndex(null)}
+            onClick={() => setLightbox(null)}
             className="absolute top-5 right-5 sm:top-8 sm:right-8 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900/90 hover:bg-red-600 text-white border-2 border-white/40 shadow-2xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 z-50 cursor-pointer"
             aria-label="Đóng"
           >
@@ -200,18 +321,18 @@ export default function WhyRockySection() {
 
           <button
             type="button"
-            onClick={(e) => stepCert(-1, e)}
+            onClick={(e) => stepLightbox(-1, e)}
             className="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-slate-900/90 hover:bg-[var(--button-middle)] text-white border-2 border-white/40 shadow-2xl flex items-center justify-center transition-all duration-200 z-50 hover:scale-110 active:scale-95 cursor-pointer"
-            aria-label="Bằng khen trước"
+            aria-label="Ảnh trước"
           >
             <ChevronLeft className="w-7 h-7 sm:w-9 sm:h-9 stroke-[2.5]" />
           </button>
 
           <button
             type="button"
-            onClick={(e) => stepCert(1, e)}
+            onClick={(e) => stepLightbox(1, e)}
             className="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-slate-900/90 hover:bg-[var(--button-middle)] text-white border-2 border-white/40 shadow-2xl flex items-center justify-center transition-all duration-200 z-50 hover:scale-110 active:scale-95 cursor-pointer"
-            aria-label="Bằng khen tiếp theo"
+            aria-label="Ảnh tiếp theo"
           >
             <ChevronRight className="w-7 h-7 sm:w-9 sm:h-9 stroke-[2.5]" />
           </button>
@@ -222,17 +343,17 @@ export default function WhyRockySection() {
           >
             <div className="relative max-h-[75vh] w-auto max-w-full rounded-2xl overflow-hidden bg-black/60 flex items-center justify-center p-2 shadow-2xl border border-white/10">
               <img
-                src={assetUrl(allCerts[selectedCertIndex].src)}
-                alt={allCerts[selectedCertIndex].title}
+                src={assetUrl(lightbox.items[lightbox.index].src)}
+                alt={lightbox.items[lightbox.index].title}
                 className="max-h-[72vh] w-auto max-w-full object-contain rounded-xl shadow-lg"
               />
             </div>
             <div className="text-center space-y-1.5">
               <div className="text-base sm:text-lg font-bold text-white max-w-2xl px-4 drop-shadow-md">
-                {allCerts[selectedCertIndex].title}
+                {lightbox.items[lightbox.index].title}
               </div>
               <div className="inline-block px-3.5 py-1 rounded-full bg-slate-900/80 border border-white/20 text-xs sm:text-sm font-bold text-[var(--button-start)] shadow-md">
-                Chứng nhận {selectedCertIndex + 1} / {allCerts.length}
+                {lightbox.index + 1} / {lightbox.items.length}
               </div>
             </div>
           </div>

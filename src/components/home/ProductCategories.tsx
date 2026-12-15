@@ -8,18 +8,24 @@ import { assetUrl } from '@/lib/utils';
 
 const productSolutions = homeContent.products.items;
 
+function shortTitle(title: string) {
+  const cleaned = title.split(' (')[0].replace(/^Dành cho\s+/i, '').trim();
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
 export default function ProductCategories() {
   const [activeFilter, setActiveFilter] = useState('Tất cả');
 
-  const filtered = activeFilter === 'Tất cả'
-    ? productSolutions
-    : productSolutions.filter((item) => item.filter === activeFilter);
+  const filtered =
+    activeFilter === 'Tất cả'
+      ? productSolutions.slice(0, 6)
+      : productSolutions.filter((item) => item.filter === activeFilter);
 
   const { products } = homeContent;
 
   return (
     <section id="trong-kinh" className="relative py-16 sm:py-20 px-6 bg-transparent overflow-hidden">
-      <div className="max-w-7xl mx-auto space-y-8 relative z-10">
+      <div className="max-w-7xl mx-auto space-y-7 relative z-10">
         {/* Top Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-3xl space-y-2">
@@ -33,9 +39,6 @@ export default function ProductCategories() {
               </span>{' '}
               {products.suffix}
             </h2>
-            <p className="text-brand-muted text-sm sm:text-base leading-relaxed">
-              {products.desc}
-            </p>
           </div>
           <div className="shrink-0 pb-1">
             <Link
@@ -81,8 +84,8 @@ export default function ProductCategories() {
                       />
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-bold text-heading group-hover:text-primary transition-colors leading-snug line-clamp-2 min-h-[3rem] flex items-start mt-3">
-                      {item.title}
+                    <h3 className="text-base sm:text-lg font-bold text-heading group-hover:text-primary transition-colors leading-snug line-clamp-1 mt-3">
+                      {shortTitle(item.title)}
                     </h3>
                   </Link>
 
@@ -99,7 +102,7 @@ export default function ProductCategories() {
         </div>
 
         {/* Bottom CTA Button */}
-        <div className="text-center pt-3">
+        <div className="text-center pt-2">
           <Link
             href={products.bottomCTA.href}
             className="button-primary border-0 inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs sm:text-sm font-bold transition-all duration-300"
@@ -107,10 +110,6 @@ export default function ProductCategories() {
             <span>{products.bottomCTA.text}</span>
             <span>&rarr;</span>
           </Link>
-        </div>
-
-        <div className="text-[11px] sm:text-xs text-slate-500 pt-1 text-center">
-          Thông số kỹ thuật và các lựa chọn cụ thể có thể khác nhau theo từng sản phẩm. Vui lòng tham khảo trang chi tiết hoặc liên hệ để xác nhận.
         </div>
       </div>
     </section>
