@@ -6,7 +6,6 @@ import BrandPhilosophy from '@/components/home/BrandPhilosophy';
 import ProductCategories from '@/components/home/ProductCategories';
 import WhyRockySection from '@/components/home/WhyRockySection';
 import PartnerSection from '@/components/home/PartnerSection';
-import SeoGeoModeOverlay from '@/components/home/SeoGeoModeOverlay';
 import BlogSection from '@/components/home/BlogSection';
 import ScrollRevealSection from '@/components/shared/ScrollRevealSection';
 
@@ -66,9 +65,6 @@ export default function HomePage() {
 
       {/* SECTION 6 — PARTNER WITH ROCKY (FULL-BLEED 1-ROW CTA) */}
       <PartnerSection />
-
-      {/* HOME-ONLY SEO / GEO VISUAL AUDIT MODE */}
-      <SeoGeoModeOverlay />
     </div>
   );
 }
