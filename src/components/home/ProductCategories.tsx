@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import homeContent from '@/../content/home_content.json';
 import { assetUrl } from '@/lib/utils';
 
@@ -53,17 +53,31 @@ export default function ProductCategories() {
 
         {/* Standard Grid With Category Filter Tabs */}
         <div className="space-y-6">
-          <div data-seo-geo="ux-filter-tabs" className="flex flex-wrap items-center gap-2 pt-1 border-b border-slate-200/60 dark:border-white/10 pb-4">
-            {products.filterTabs.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                onClick={() => setActiveFilter(filter)}
-                className={`product-filter-btn ${activeFilter === filter ? 'active' : ''}`}
-              >
-                {filter}
-              </button>
-            ))}
+          <div data-seo-geo="ux-filter-tabs" className="flex flex-wrap items-center justify-between gap-3 pt-1 border-b border-slate-200/60 dark:border-white/10 pb-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {products.filterTabs.map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setActiveFilter(filter)}
+                  className={`product-filter-btn ${activeFilter === filter ? 'active' : ''}`}
+                >
+                  {filter}
+                </button>
+              ))}
+            </div>
+            <Link
+              href="/tim-hieu-nhu-cau/"
+              className="relative inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[var(--button-start)] via-[var(--button-middle)] to-[var(--button-end)] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full ring-2 ring-[var(--button-middle)]/60 rocky-breathe-ring pointer-events-none"
+              />
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Gợi ý theo nhu cầu</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
 
           <div data-seo-geo="media-solutions-webp" className="max-w-[1240px] mx-auto">
