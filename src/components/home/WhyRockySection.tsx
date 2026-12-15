@@ -128,95 +128,101 @@ export default function WhyRockySection() {
             onMouseEnter={() => setIsSliderHovered(true)}
             onMouseLeave={() => setIsSliderHovered(false)}
           >
-            {/* Quick-Jump Group Pills */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-between gap-2">
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                {CERT_PILLS.map((pill) => {
-                  const isActive = activeCert.groupIdx === pill.groupIdx;
-                  return (
-                    <button
-                      key={pill.label}
-                      type="button"
-                      onClick={() => setCertSlide(pill.startIndex)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
-                        isActive
-                          ? 'bg-[var(--button-middle)] text-white border-transparent shadow-sm'
-                          : 'bg-white/90 text-slate-700 border-slate-200 hover:border-[var(--button-middle)]/50 hover:text-[var(--button-middle)]'
-                      }`}
-                    >
-                      {pill.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <span className="text-xs font-bold text-brand-muted px-3 py-1 rounded-full bg-white/80 border border-slate-200">
-                {certSlide + 1} / {allCerts.length}
-              </span>
+            {/* Compact Group Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+              {CERT_PILLS.map((pill) => {
+                const isActive = activeCert.groupIdx === pill.groupIdx;
+                return (
+                  <button
+                    key={pill.label}
+                    type="button"
+                    onClick={() => setCertSlide(pill.startIndex)}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
+                      isActive
+                        ? 'bg-[var(--button-middle)] text-white border-transparent shadow-xs'
+                        : 'bg-white/75 text-slate-600 border-slate-200 hover:border-[var(--button-middle)]/50 hover:text-[var(--button-middle)]'
+                    }`}
+                  >
+                    {pill.label}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Single-Image Certificate Slider Frame */}
-            <div className="relative rounded-3xl bg-white/95 border border-slate-200/80 shadow-md p-4 sm:p-6">
-              <div className="relative h-[340px] sm:h-[400px] w-full rounded-2xl bg-slate-50/80 overflow-hidden flex items-center justify-center">
+            {/* Compact Editorial Auto-Slideshow (Image + Text, no bulky card) */}
+            <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 py-2">
+              <button
+                type="button"
+                onClick={() => setLightbox({ items: allCerts, index: certSlide })}
+                aria-label={`Xem phóng to ${activeCert.title}`}
+                className="relative h-[230px] sm:h-[260px] w-full sm:w-[220px] shrink-0 rounded-2xl bg-white border border-slate-200/80 shadow-sm overflow-hidden group cursor-pointer focus:outline-none"
+              >
+                <Image
+                  src={assetUrl(activeCert.src)}
+                  alt={activeCert.title}
+                  fill
+                  className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.04]"
+                  sizes="(max-width: 640px) 100vw, 220px"
+                />
+                <div className="absolute inset-0 bg-[var(--b2b-end)]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                  <div className="w-9 h-9 rounded-full bg-white/95 text-primary flex items-center justify-center shadow">
+                    <ZoomIn className="w-4 h-4 text-primary" />
+                  </div>
+                </div>
+              </button>
+
+              <div className="flex-1 text-center sm:text-left space-y-3 min-w-0">
+                <div className="text-[11px] font-bold text-primary uppercase tracking-wider">
+                  {CERT_PILLS[activeCert.groupIdx]?.label} • {certSlide + 1}/{allCerts.length}
+                </div>
+
+                <h3 className="text-lg sm:text-xl font-bold text-heading leading-snug min-h-[3.5rem] transition-opacity duration-300">
+                  {activeCert.title}
+                </h3>
+
+                <div className="flex items-center justify-center sm:justify-start gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => stepCertSlide(-1)}
+                    aria-label="Chứng nhận trước"
+                    className="w-8 h-8 rounded-full bg-white hover:bg-[var(--button-middle)] text-slate-700 hover:text-white border border-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+
+                  <div className="flex items-center gap-1">
+                    {allCerts.map((cert, idx) => (
+                      <button
+                        key={cert.src}
+                        type="button"
+                        onClick={() => setCertSlide(idx)}
+                        aria-label={`Chứng nhận ${idx + 1}`}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          idx === certSlide
+                            ? 'w-5 bg-[var(--button-middle)]'
+                            : 'w-1.5 bg-slate-300 hover:bg-slate-400'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => stepCertSlide(1)}
+                    aria-label="Chứng nhận tiếp theo"
+                    className="w-8 h-8 rounded-full bg-white hover:bg-[var(--button-middle)] text-slate-700 hover:text-white border border-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
                 <button
                   type="button"
                   onClick={() => setLightbox({ items: allCerts, index: certSlide })}
-                  aria-label={`Xem phóng to ${activeCert.title}`}
-                  className="relative w-full h-full group cursor-pointer focus:outline-none"
+                  className="text-xs font-semibold text-primary hover:underline cursor-pointer"
                 >
-                  <Image
-                    src={assetUrl(activeCert.src)}
-                    alt={activeCert.title}
-                    fill
-                    className="object-contain p-2 sm:p-4 transition-transform duration-500 group-hover:scale-[1.03]"
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                  />
-                  <div className="absolute inset-0 bg-[var(--b2b-end)]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-2xl pointer-events-none">
-                    <div className="px-4 py-2 rounded-full bg-white/95 text-primary flex items-center gap-2 shadow-md text-xs font-bold">
-                      <ZoomIn className="w-4 h-4 text-primary" />
-                      <span>Bấm để phóng to</span>
-                    </div>
-                  </div>
+                  Bấm để xem phóng to →
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => stepCertSlide(-1)}
-                  aria-label="Chứng nhận trước"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-[var(--button-middle)] text-slate-800 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-all cursor-pointer z-10"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => stepCertSlide(1)}
-                  aria-label="Chứng nhận tiếp theo"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-[var(--button-middle)] text-slate-800 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-all cursor-pointer z-10"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Caption & Indicator Dots */}
-              <div className="mt-4 text-center space-y-3">
-                <p className="text-sm font-bold text-heading min-h-[2.5rem] flex items-center justify-center px-2">
-                  {activeCert.title}
-                </p>
-                <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                  {allCerts.map((cert, idx) => (
-                    <button
-                      key={cert.src}
-                      type="button"
-                      onClick={() => setCertSlide(idx)}
-                      aria-label={`Chứng nhận ${idx + 1}`}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        idx === certSlide
-                          ? 'w-6 bg-[var(--button-middle)]'
-                          : 'w-2 bg-slate-300 hover:bg-slate-400'
-                      }`}
-                    />
-                  ))}
-                </div>
               </div>
             </div>
           </div>
