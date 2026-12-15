@@ -1,6 +1,6 @@
-:HL["/rockylens/_next/static/chunks/2_2esvhgqr-mp.css","style"]
+:HL["/rockylens/_next/static/chunks/1-rgdr0up9y5z.css","style"]
 :HL["/rockylens/images/articles/pin-cach-bao-quan-kinh-trong-doi-mau-giu-do-nhay-sang-lau.webp","image",{"fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"cach-bao-quan-kinh-trong-doi-mau-giu-do-nhay-sang-lau","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"-HltTXo9whEZ0i9duBlYA","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"8attJ3WFSkg_KvLPvPhoo","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
