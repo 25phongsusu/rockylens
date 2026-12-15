@@ -5,19 +5,16 @@ import React, { useEffect, useRef, useState } from 'react';
 interface ScrollRevealSectionProps {
   children: React.ReactNode;
   className?: string;
-  delayMs?: number;
 }
 
 /**
- * Intentional scroll-triggered reveal:
- * keeps each section hidden until it actually scrolls well into view
- * (~28% above the bottom edge of the viewport), then glides cleanly in.
- * Resets only when scrolled back above so re-scrolling down replays smoothly.
+ * Staggered sequential scroll reveal:
+ * waits until the section scrolls ~35% up into the viewport, then reveals
+ * its inner blocks from top-to-bottom and grid items from left-to-right.
  */
 export default function ScrollRevealSection({
   children,
   className = '',
-  delayMs = 0,
 }: ScrollRevealSectionProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -40,8 +37,6 @@ export default function ScrollRevealSection({
           if (entry.isIntersecting) {
             setIsVisible(true);
           } else if (entry.boundingClientRect.top > window.innerHeight * 0.85) {
-            // Reset only when the section is below the viewport so scrolling
-            // down again replays the reveal, without hiding sections already passed.
             setIsVisible(false);
           }
         });
@@ -59,12 +54,8 @@ export default function ScrollRevealSection({
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
-        isVisible
-          ? 'opacity-100 translate-y-0 scale-100'
-          : 'opacity-0 translate-y-14 scale-[0.98]'
-      } ${className}`}
+      data-scroll-reveal={isVisible ? 'true' : 'false'}
+      className={`scroll-reveal-scope ${className}`}
     >
       {children}
     </div>
