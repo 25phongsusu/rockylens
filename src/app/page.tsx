@@ -64,10 +64,8 @@ export default function HomePage() {
         </ScrollRevealSection>
       </div>
 
-      {/* SECTION 6 — PARTNER WITH ROCKY (COMPACT 1-ROW CTA) */}
-      <ScrollRevealSection>
-        <PartnerSection />
-      </ScrollRevealSection>
+      {/* SECTION 6 — PARTNER WITH ROCKY (FULL-BLEED 1-ROW CTA) */}
+      <PartnerSection />
 
       {/* HOME-ONLY SEO / GEO VISUAL AUDIT MODE */}
       <SeoGeoModeOverlay />

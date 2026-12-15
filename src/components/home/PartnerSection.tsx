@@ -35,7 +35,7 @@ export default function PartnerSection() {
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
-              {partner.title}
+              Trở thành đối tác phân phối cùng Rocky Lens
             </h2>
           </div>
 
@@ -45,7 +45,7 @@ export default function PartnerSection() {
               href="/danh-cho-doi-tac/"
               className="group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[var(--b2b-end)] font-bold text-xs sm:text-sm hover:bg-cyan-50 hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all shadow-sm"
             >
-              <span>Hợp tác đại lý</span>
+              <span>Đăng ký hợp tác</span>
               <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
               </svg>
@@ -56,7 +56,7 @@ export default function PartnerSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-white text-xs sm:text-sm font-bold transition-all"
             >
-              <span>Nhắn Zalo B2B</span>
+              <span>Nhắn Zalo tư vấn</span>
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
               </svg>
