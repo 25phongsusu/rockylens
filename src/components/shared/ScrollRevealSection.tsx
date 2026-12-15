@@ -48,7 +48,7 @@ export default function ScrollRevealSection({
       },
       {
         threshold: 0.06,
-        rootMargin: '0px 0px -28% 0px',
+        rootMargin: '0px 0px -35% 0px',
       }
     );
 
