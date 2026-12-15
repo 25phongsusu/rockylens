@@ -7,10 +7,10 @@ import homeContent from '@/../content/home_content.json';
 import { assetUrl } from '@/lib/utils';
 
 const allCerts = [
-  { src: '/images/bangkhen/11.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Thao Nguyen)', groupIdx: 0 },
-  { src: '/images/bangkhen/12.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Ha Vu)', groupIdx: 0 },
-  { src: '/images/bangkhen/13.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Tan Dang)', groupIdx: 0 },
-  { src: '/images/bangkhen/14.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Tiep Truong)', groupIdx: 0 },
+  { src: '/images/bangkhen/11.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Truc Nguyen)', groupIdx: 0 },
+  { src: '/images/bangkhen/12.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Hai Vu)', groupIdx: 0 },
+  { src: '/images/bangkhen/13.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Tho Dang)', groupIdx: 0 },
+  { src: '/images/bangkhen/14.webp', title: 'The College of Opticians of Ontario - Chứng chỉ hành nghề Optician Canada (Sujin Hong)', groupIdx: 0 },
   { src: '/images/bangkhen/15.webp', title: 'Georgian College of Applied Arts and Technology - Bằng tốt nghiệp Optician Canada', groupIdx: 0 },
   { src: '/images/bangkhen/16.webp', title: 'National Association of Canadian Optician Regulators (NACOR Certificate)', groupIdx: 0 },
   { src: '/images/bangkhen/1.webp', title: 'Giấy chứng nhận ISO 13485:2016 - Hệ thống quản lý chất lượng thiết bị y tế quốc tế', groupIdx: 1 },

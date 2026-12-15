@@ -10,25 +10,25 @@ export interface FAQItem {
 
 export const CANADIAN_OPTICIANS = [
   {
-    name: 'Thao Nguyen',
+    name: 'Truc Nguyen',
     role: 'Registered Optician (Canada)',
     credential: 'The College of Opticians of Ontario (COO)',
     certImage: '/images/bangkhen/11.webp',
   },
   {
-    name: 'Ha Vu',
+    name: 'Hai Vu',
     role: 'Registered Optician (Canada)',
     credential: 'The College of Opticians of Ontario (COO)',
     certImage: '/images/bangkhen/12.webp',
   },
   {
-    name: 'Tan Dang',
+    name: 'Tho Dang',
     role: 'Registered Optician (Canada)',
     credential: 'The College of Opticians of Ontario (COO)',
     certImage: '/images/bangkhen/13.webp',
   },
   {
-    name: 'Tiep Truong',
+    name: 'Sujin Hong',
     role: 'Registered Optician (Canada)',
     credential: 'The College of Opticians of Ontario (COO) & NACOR',
     certImage: '/images/bangkhen/14.webp',
@@ -286,7 +286,7 @@ export function articleSchema(article: Article) {
     dateModified: article.updatedAt || article.publishedAt,
     author: {
       '@type': 'Person',
-      name: 'Thao Nguyen',
+      name: 'Truc Nguyen',
       jobTitle: 'Registered Optician — The College of Opticians of Ontario (Canada)',
       url: `${baseUrl}/ve-chung-toi/#doi-ngu-chuyen-gia`,
       worksFor: {
@@ -295,7 +295,7 @@ export function articleSchema(article: Article) {
     },
     reviewedBy: {
       '@type': 'Person',
-      name: 'Tiep Truong',
+      name: 'Sujin Hong',
       jobTitle: 'Registered Optician — The College of Opticians of Ontario & NACOR',
       url: `${baseUrl}/ve-chung-toi/#doi-ngu-chuyen-gia`,
     },
