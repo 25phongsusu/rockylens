@@ -12,42 +12,91 @@ export interface NavItem {
 
 export const mainNavigation: NavItem[] = [
   {
-    title: 'Trang chủ',
-    href: '/',
-  },
-  {
-    title: 'Sản Phẩm',
+    title: 'Sản phẩm',
     href: '/trong-kinh/',
+    children: [
+      {
+        title: 'Tìm tròng kính phù hợp',
+        href: '/tim-hieu-nhu-cau/',
+        description: 'Trả lời 4 bước chọn đúng nhu cầu & chiết suất',
+      },
+      {
+        title: 'Tất cả tròng kính',
+        href: '/trong-kinh/',
+        description: 'Xem toàn bộ danh mục & bảng giá niêm yết',
+      },
+      {
+        title: 'Ánh sáng xanh & Văn phòng',
+        href: '/trong-kinh/?category=don-trong',
+      },
+      {
+        title: 'Đổi màu Trendy',
+        href: '/trong-kinh/?category=doi-mau',
+      },
+      {
+        title: 'Lái xe đêm DriveShield',
+        href: '/trong-kinh/?category=lai-xe',
+      },
+      {
+        title: 'Đa tròng & Kiểm soát cận thị',
+        href: '/trong-kinh/?category=da-trong',
+      },
+    ],
   },
   {
-    title: 'Về Chúng Tôi',
-    href: '/ve-chung-toi/',
-  },
-  {
-    title: 'RX & Lab',
-    href: '/rx-lab/',
-  },
-  {
-    title: 'Công Nghệ',
+    title: 'Công nghệ',
     href: '/cong-nghe/',
+    children: [
+      {
+        title: 'Công nghệ quang học',
+        href: '/cong-nghe/',
+        description: 'Lớp phủ SHMC, UV420, chiết suất & Freeform',
+      },
+      {
+        title: 'Trung tâm RX & Lab',
+        href: '/rx-lab/',
+        description: 'Gia công kỹ thuật số cá nhân hóa 24–48 giờ',
+      },
+    ],
   },
   {
-    title: 'Blog',
+    title: 'Kiến thức',
     href: '/blog/',
+    children: [
+      {
+        title: 'Blog & Cẩm nang',
+        href: '/blog/',
+        description: 'Kiến thức chọn tròng & bảo vệ thị lực',
+      },
+      {
+        title: 'Sự kiện & Hoạt động',
+        href: '/su-kien/',
+        description: 'Hội nghị nhãn khoa VOS & đối tác toàn quốc',
+      },
+    ],
   },
   {
-    title: 'Sự Kiện',
-    href: '/su-kien/',
-  },
-  {
-    title: 'Đối tác',
-    href: '/danh-cho-doi-tac/',
+    title: 'Về Rocky',
+    href: '/ve-chung-toi/',
+    children: [
+      {
+        title: 'Về chúng tôi',
+        href: '/ve-chung-toi/',
+        description: 'Hành trình thương hiệu Rocky Canada Opticians',
+      },
+      {
+        title: 'Hợp tác đối tác',
+        href: '/danh-cho-doi-tac/',
+        description: 'Chính sách B2B cho cửa hàng mắt kính',
+      },
+    ],
   },
 ];
 
 export const footerNavigation = {
   products: [
     { title: 'Tất cả tròng kính', href: '/trong-kinh/' },
+    { title: 'Tìm tròng kính phù hợp', href: '/tim-hieu-nhu-cau/' },
     { title: 'Tròng đơn tròng', href: '/trong-kinh/?category=don-trong' },
     { title: 'Tròng đa tròng Freeform', href: '/trong-kinh/?category=da-trong' },
     { title: 'Tròng đổi màu Trendy', href: '/trong-kinh/?category=doi-mau' },

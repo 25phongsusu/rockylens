@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ChevronRight, Phone, MessageSquare } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronRight, Phone, MessageSquare } from 'lucide-react';
 import { mainNavigation } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { assetUrl } from '@/lib/utils';
@@ -13,8 +13,9 @@ export default function Header() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const isActive = (href: string) => {
-    if (href === '/') return pathname === '/' || pathname === '';
-    return pathname.startsWith(href);
+    const clean = href.split('?')[0];
+    if (clean === '/') return pathname === '/' || pathname === '';
+    return pathname.startsWith(clean);
   };
 
   return (
@@ -25,140 +26,161 @@ export default function Header() {
       >
         Chuyển đến nội dung chính
       </a>
-      {/* TOP SLIM BAR: OFFICIAL IDENTITY & CONTACT */}
-      <div data-seo-geo="geo-topbar" className="bg-[var(--b2b-end)] text-white py-1 px-6 text-base">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="text-[var(--button-start)] font-semibold text-sm sm:text-base whitespace-nowrap">
-              Rocky Lens Canada
-            </span>
-            <span className="text-slate-300 font-medium text-sm hidden xl:inline truncate">
-              Phân phối độc quyền bởi {siteConfig.legalName}
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-xs sm:text-sm md:text-base font-medium shrink-0">
-            <a
-              href={`tel:${siteConfig.phones.south}`}
-              className="text-white hover:text-[var(--button-start)] transition-colors whitespace-nowrap"
-            >
-              Miền Nam: {siteConfig.phones.southDisplay}
-            </a>
-            <span className="text-slate-500 hidden sm:inline">|</span>
-            <a
-              href={`tel:${siteConfig.phones.north}`}
-              className="text-white hover:text-[var(--button-start)] transition-colors whitespace-nowrap hidden sm:inline"
-            >
-              Miền Bắc: {siteConfig.phones.northDisplay}
-            </a>
-            <a
-              href={siteConfig.zalo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--button-start)] hover:text-white transition-colors whitespace-nowrap"
-            >
-              Tư Vấn Zalo
-            </a>
-          </div>
-        </div>
-      </div>
 
-      {/* APPLE FLUID NAVIGATION: STICKY FROSTED GLASS */}
-      <header className="sticky top-0 z-40 bg-[var(--site-bg-start)]/90 backdrop-blur-md border-b border-[var(--color-border)] transition-shadow">
-        <div className="max-w-7xl mx-auto px-6 py-1 sm:py-1.5 flex items-center justify-between gap-6">
-          
-          {/* Brand Logo with Real Rocky Image */}
-          <Link href="/" className="flex items-center gap-3 group">
+      {/* SINGLE MINIMALIST STICKY HEADER (ESSILOR / APPLE STYLE) */}
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/70 transition-shadow">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-6">
+          {/* Brand Logo (click to go Home) */}
+          <Link href="/" className="flex items-center shrink-0 group" aria-label="Rocky Lens Canada - Trang chủ">
             <img
               src={assetUrl('/assets/logo_rocky_transparent.webp')}
               alt="Rocky Lens Canada"
-              className="h-16 sm:h-[76px] w-auto object-contain transition-transform group-hover:scale-105 logo-default"
+              className="h-12 sm:h-14 w-auto object-contain transition-transform group-hover:scale-[1.03] logo-default"
             />
             <img
               src={assetUrl('/assets/logo_rocky_white.webp')}
               alt="Rocky Lens Canada"
-              className="h-16 sm:h-[76px] w-auto object-contain transition-transform group-hover:scale-105 logo-dark hidden"
+              className="h-12 sm:h-14 w-auto object-contain transition-transform group-hover:scale-[1.03] logo-dark hidden"
             />
           </Link>
 
-          {/* Primary Multi-Page Navigation Items */}
-          <nav data-seo-geo="seo-nav" className="hidden lg:flex items-center gap-8 text-base font-semibold text-slate-800 dark:text-white">
+          {/* Desktop 4-Group Minimalist Navigation with Clean Dropdowns */}
+          <nav
+            data-seo-geo="seo-nav"
+            aria-label="Menu chính"
+            className="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-700 dark:text-white"
+          >
             {mainNavigation.map((item) => {
-              const active = isActive(item.href);
+              const groupActive =
+                isActive(item.href) ||
+                Boolean(item.children?.some((child) => isActive(child.href)));
+
+              if (!item.children?.length) {
+                return (
+                  <Link
+                    key={item.title}
+                    href={item.href}
+                    className={`py-2 transition-colors ${
+                      groupActive
+                        ? 'text-[var(--color-primary)] font-semibold'
+                        : 'hover:text-[var(--color-primary)]'
+                    }`}
+                  >
+                    {item.title}
+                  </Link>
+                );
+              }
+
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`transition-colors ${
-                    active ? 'text-[var(--color-primary)] font-bold' : 'hover:text-[var(--color-primary)]'
-                  }`}
-                >
-                  {item.title}
-                </Link>
+                <div key={item.title} className="relative group">
+                  <Link
+                    href={item.href}
+                    className={`inline-flex items-center gap-1 py-2 transition-colors ${
+                      groupActive
+                        ? 'text-[var(--color-primary)] font-semibold'
+                        : 'hover:text-[var(--color-primary)]'
+                    }`}
+                  >
+                    <span>{item.title}</span>
+                    <ChevronDown className="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 group-hover:rotate-180 group-hover:text-[var(--color-primary)]" />
+                  </Link>
+
+                  {/* Hover Dropdown Panel */}
+                  <div className="invisible opacity-0 translate-y-1.5 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 z-50 min-w-[270px]">
+                    <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xl shadow-slate-900/8 p-2 space-y-0.5">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          className="block rounded-xl px-3.5 py-2.5 hover:bg-slate-50 transition-colors"
+                        >
+                          <div className="text-sm font-semibold text-slate-800 hover:text-[var(--color-primary)] leading-snug">
+                            {child.title}
+                          </div>
+                          {child.description && (
+                            <div className="text-xs text-slate-500 mt-0.5 leading-snug">
+                              {child.description}
+                            </div>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </nav>
 
-          {/* Action Button: Tìm Đại Lý Gần Nhất */}
-          <div className="flex items-center gap-3">
+          {/* Compact Primary Action Button */}
+          <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/lien-he/"
-              className="button-primary hidden sm:inline-block px-5 py-2.5 rounded-full text-base transition-all text-center cursor-pointer active:scale-95"
+              className="button-primary hidden sm:inline-flex items-center px-5 py-2 rounded-full text-sm font-semibold transition-all text-center cursor-pointer active:scale-95"
             >
-              Tìm Đại Lý Gần Nhất
+              Tìm đại lý
             </Link>
 
             {/* Mobile Hamburger Toggle */}
             <button
               type="button"
               onClick={() => setIsMobileOpen(!isMobileOpen)}
-              className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-200/60 transition-colors"
+              className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
               aria-label={isMobileOpen ? 'Đóng menu' : 'Mở menu'}
               aria-expanded={isMobileOpen}
             >
               {isMobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-
         </div>
 
         {/* Mobile Navigation Drawer */}
         {isMobileOpen && (
-          <div className="lg:hidden border-t border-[var(--color-border)] bg-[var(--site-bg-start)] px-6 py-5 space-y-4 shadow-xl">
-            <nav className="flex flex-col space-y-3">
-              {mainNavigation.map((item) => {
-                const active = isActive(item.href);
-                return (
+          <div className="lg:hidden border-t border-slate-200/80 bg-white px-6 py-5 space-y-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
+            <nav className="flex flex-col space-y-4" aria-label="Menu di động">
+              {mainNavigation.map((item) => (
+                <div key={item.title} className="space-y-1.5">
                   <Link
-                    key={item.href}
                     href={item.href}
                     onClick={() => setIsMobileOpen(false)}
-                    className={`flex items-center justify-between py-2 text-base font-semibold ${
-                      active ? 'text-[var(--color-primary)] font-bold' : 'text-slate-800 dark:text-white'
-                    }`}
+                    className="flex items-center justify-between py-1 text-sm font-bold text-slate-900 uppercase tracking-wider"
                   >
                     <span>{item.title}</span>
                     <ChevronRight className="w-4 h-4 text-slate-400" />
                   </Link>
-                );
-              })}
+                  {item.children && (
+                    <div className="pl-3 border-l-2 border-slate-100 space-y-1">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          onClick={() => setIsMobileOpen(false)}
+                          className="block py-1.5 text-sm font-medium text-slate-600 hover:text-[var(--color-primary)]"
+                        >
+                          {child.title}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
             </nav>
 
-            <div className="pt-3 border-t border-[var(--color-border)] space-y-3">
+            <div className="pt-3 border-t border-slate-100 space-y-3">
               <Link
                 href="/lien-he/"
                 onClick={() => setIsMobileOpen(false)}
-                className="button-primary w-full py-3 rounded-full text-base text-center transition-all cursor-pointer block"
+                className="button-primary w-full py-2.5 rounded-full text-sm font-semibold text-center transition-all cursor-pointer block"
               >
-                Tìm Đại Lý Gần Nhất
+                Tìm đại lý
               </Link>
-              <div className="flex flex-col gap-2 text-sm font-medium text-slate-600 pt-1">
+              <div className="flex flex-col gap-2 text-xs font-medium text-slate-600 pt-1">
                 <div className="flex items-center justify-around">
                   <a href={`tel:${siteConfig.phones.south}`} className="flex items-center gap-1.5 hover:text-[var(--color-primary)]">
-                    <Phone className="w-4 h-4 text-[var(--color-primary)]" />
+                    <Phone className="w-3.5 h-3.5 text-[var(--color-primary)]" />
                     <span>MN: {siteConfig.phones.southDisplay}</span>
                   </a>
                   <a href={`tel:${siteConfig.phones.north}`} className="flex items-center gap-1.5 hover:text-[var(--color-primary)]">
-                    <Phone className="w-4 h-4 text-[var(--color-primary)]" />
+                    <Phone className="w-3.5 h-3.5 text-[var(--color-primary)]" />
                     <span>MB: {siteConfig.phones.northDisplay}</span>
                   </a>
                 </div>
@@ -166,9 +188,9 @@ export default function Header() {
                   href={siteConfig.zalo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
+                  className="flex items-center justify-center gap-1.5 text-[var(--color-primary)] font-semibold hover:underline"
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <MessageSquare className="w-3.5 h-3.5" />
                   <span>Tư Vấn Zalo</span>
                 </a>
               </div>
